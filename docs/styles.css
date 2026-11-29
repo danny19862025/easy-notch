@@ -1198,6 +1198,18 @@ code, pre {
   border-color: rgba(134, 239, 172, 0.24);
 }
 
+.bento-icon.indigo {
+  background: rgba(129, 140, 248, 0.14);
+  color: #a5b4fc;
+  border-color: rgba(129, 140, 248, 0.26);
+}
+
+.bento-icon.violet {
+  background: rgba(192, 132, 252, 0.14);
+  color: #d8b4fe;
+  border-color: rgba(192, 132, 252, 0.26);
+}
+
 .spotlight-card h3 {
   margin: 0 0 8px;
   font-size: 1.24rem;
@@ -1421,6 +1433,183 @@ code, pre {
   font-size: 1.04rem;
 }
 
+/* ==========================================================================
+   More Apps by Danny
+   ========================================================================== */
+.more-apps-section {
+  background:
+    radial-gradient(ellipse 65% 40% at 50% 0%, rgba(125, 211, 252, 0.06), transparent 72%);
+}
+
+.more-apps-group + .more-apps-group {
+  margin-top: 44px;
+}
+
+.more-apps-group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 18px;
+}
+
+.more-apps-group-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+
+.related-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 12px rgba(125, 211, 252, 0.85);
+}
+
+.more-apps-group-sub {
+  font-size: 0.88rem;
+  color: var(--faint);
+}
+
+.more-apps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.more-app-card {
+  padding: 24px;
+  gap: 16px;
+}
+
+.more-app-card.is-related {
+  border-color: rgba(125, 211, 252, 0.2);
+  background:
+    radial-gradient(ellipse 80% 60% at 100% 0%, rgba(125, 211, 252, 0.08), transparent 65%),
+    var(--card);
+}
+
+.more-app-card.is-related:hover {
+  border-color: rgba(125, 211, 252, 0.42);
+}
+
+.more-app-card-all {
+  border-style: dashed;
+  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(14, 14, 19, 0.52);
+}
+
+.more-app-card-all:hover {
+  border-style: solid;
+  border-color: rgba(125, 211, 252, 0.36);
+}
+
+.more-app-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.app-badge {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: var(--sub);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+}
+
+.app-badge.related {
+  color: var(--accent);
+  background: rgba(125, 211, 252, 0.12);
+  border-color: rgba(125, 211, 252, 0.32);
+}
+
+.more-app-body {
+  flex: 1;
+}
+
+.more-app-body h3 {
+  margin: 0 0 8px;
+  font-size: 1.16rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.more-app-primary-link {
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.more-app-primary-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.more-app-card:hover .more-app-primary-link {
+  color: var(--accent);
+}
+
+.more-app-body p {
+  font-size: 0.89rem;
+  line-height: 1.56;
+  color: var(--sub);
+}
+
+.more-app-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.more-app-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.more-app-repo {
+  position: relative;
+  z-index: 2;
+  color: var(--faint);
+  padding: 2px 4px;
+  border-radius: 6px;
+}
+
+.more-app-repo:hover {
+  color: var(--fg);
+}
+
+.more-app-visit {
+  color: var(--accent);
+  transition: transform 0.2s var(--ease-spring), color 0.2s ease;
+}
+
+.more-app-card:hover .more-app-visit {
+  color: #e0f2fe;
+  transform: translate(2px, -1px);
+}
+
 /* Footer */
 .site-footer {
   position: relative;
@@ -1464,9 +1653,15 @@ code, pre {
   .os-grid {
     grid-template-columns: 1fr;
   }
+  .more-apps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 680px) {
+  .more-apps-grid {
+    grid-template-columns: 1fr;
+  }
   .nav-links {
     display: none;
     position: absolute;
