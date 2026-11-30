@@ -143,20 +143,34 @@ public partial class IslandWindow : Window
     void BuildDots()
     {
         Dots.Children.Clear();
+        // One small icon per page (clock, weather, music…); the current page is lit
+        // and sits on a soft pill, the others are dimmed until hovered.
+        // Icons shrink a little when there are many pages so they always fit.
+        double size = _order.Count > 7 ? 13 : 14;
+        double step = _order.Count > 7 ? 23 : 26;
+        var faint = (Brush)FindResource("Faint");
+        var sub = (Brush)FindResource("Sub");
         foreach (var id in _order)
         {
             bool on = id == _current;
-            var dot = new Ellipse
+            var (glyph, name) = SettingsPage.PageInfo[id];
+            var icon = new TextBlock
             {
-                Width = 6, Height = 6, Margin = new Thickness(0, 4, 0, 4),
-                Fill = (Brush)FindResource(on ? "Fg" : "Faint"),
+                Text = glyph, FontFamily = (FontFamily)FindResource("Icons"), FontSize = size,
+                Foreground = on ? (Brush)FindResource("Fg") : faint,
+                HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
             };
-            // A larger invisible hit target around each dot.
             var hit = new Border
             {
-                Background = Brushes.Transparent, Padding = new Thickness(5, 0, 5, 0), Child = dot, Cursor = Cursors.Hand,
-                ToolTip = SettingsPage.PageInfo[id].Name,
+                Width = 28, Height = step - 2, Margin = new Thickness(0, 1, 0, 1), CornerRadius = new CornerRadius(8),
+                Background = on ? (Brush)FindResource("Press") : Brushes.Transparent,
+                Child = icon, Cursor = Cursors.Hand, ToolTip = name,
             };
+            if (!on)
+            {
+                hit.MouseEnter += (_, _) => icon.Foreground = sub;
+                hit.MouseLeave += (_, _) => icon.Foreground = faint;
+            }
             string target = id;
             hit.MouseLeftButtonUp += (_, e) => { GoTo(target); e.Handled = true; };
             Dots.Children.Add(hit);

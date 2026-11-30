@@ -55,12 +55,12 @@
                     <Border x:Name="Handle" Width="120" Height="7" CornerRadius="3.5" BorderThickness="1" BorderBrush="{StaticResource Faint}"
                             HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,6,0,0" Background="Transparent" Cursor="Hand"
                             ToolTip="Close (Esc)" MouseLeftButtonUp="Handle_Click"/>
-                    <ContentControl x:Name="PageHost" Margin="30,26,48,18" Focusable="False">
+                    <ContentControl x:Name="PageHost" Margin="30,26,56,18" Focusable="False">
                         <ContentControl.RenderTransform>
                             <TranslateTransform x:Name="PageSlide"/>
                         </ContentControl.RenderTransform>
                     </ContentControl>
-                    <StackPanel x:Name="Dots" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,18,0"/>
+                    <StackPanel x:Name="Dots" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,8,16,0"/>
                 </Grid>
             </Grid>
         </c:NotchBorder>
