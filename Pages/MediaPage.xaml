@@ -3,10 +3,10 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <Grid>
         <StackPanel x:Name="Empty" VerticalAlignment="Center" HorizontalAlignment="Center">
-            <TextBlock Text="&#xE8D6;" Style="{StaticResource Icon}" FontSize="28" Foreground="{StaticResource Faint}"/>
+            <TextBlock Text="&#xE8D6;" Style="{StaticResource Icon}" FontSize="28" Foreground="{DynamicResource Faint}"/>
             <TextBlock Text="Nothing's playing" FontSize="15" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,10,0,0"/>
             <TextBlock Text="Play music or a video in any app and it'll show up here." FontSize="13"
-                       Foreground="{StaticResource Sub}" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                       Foreground="{DynamicResource Sub}" HorizontalAlignment="Center" Margin="0,4,0,0"/>
         </StackPanel>
 
         <Grid x:Name="Body" VerticalAlignment="Center">
@@ -21,9 +21,9 @@
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
-                <Border Width="64" Height="64" CornerRadius="12" Background="{StaticResource FieldBg}">
+                <Border Width="64" Height="64" CornerRadius="12" Background="{DynamicResource FieldBg}">
                     <Grid>
-                        <TextBlock Style="{StaticResource Icon}" FontSize="22" Foreground="{StaticResource Faint}" Text="&#xE8D6;"/>
+                        <TextBlock Style="{StaticResource Icon}" FontSize="22" Foreground="{DynamicResource Faint}" Text="&#xE8D6;"/>
                         <Border CornerRadius="12">
                             <Border.Background>
                                 <ImageBrush x:Name="Art" Stretch="UniformToFill"/>
@@ -33,7 +33,7 @@
                 </Border>
                 <StackPanel Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center">
                     <TextBlock x:Name="Title" FontSize="19" FontWeight="Bold" TextTrimming="CharacterEllipsis"/>
-                    <TextBlock x:Name="Artist" FontSize="14" Foreground="{StaticResource Sub}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
+                    <TextBlock x:Name="Artist" FontSize="14" Foreground="{DynamicResource Sub}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
                 </StackPanel>
             </Grid>
 
@@ -43,10 +43,10 @@
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="48"/>
                 </Grid.ColumnDefinitions>
-                <TextBlock x:Name="Pos" FontSize="12" Foreground="{StaticResource Sub}" VerticalAlignment="Center" Typography.NumeralAlignment="Tabular"/>
+                <TextBlock x:Name="Pos" FontSize="12" Foreground="{DynamicResource Sub}" VerticalAlignment="Center" Typography.NumeralAlignment="Tabular"/>
                 <Slider x:Name="Seek" Grid.Column="1" Style="{StaticResource Seek}" Minimum="0" Margin="4,0"
                         PreviewMouseLeftButtonDown="Seek_Down" PreviewMouseLeftButtonUp="Seek_Up"/>
-                <TextBlock x:Name="Left" Grid.Column="2" FontSize="12" Foreground="{StaticResource Sub}" VerticalAlignment="Center"
+                <TextBlock x:Name="Left" Grid.Column="2" FontSize="12" Foreground="{DynamicResource Sub}" VerticalAlignment="Center"
                            HorizontalAlignment="Right" Typography.NumeralAlignment="Tabular"/>
             </Grid>
 

@@ -11,7 +11,7 @@
         <!-- Noise picker -->
         <Button x:Name="NoiseBtn" Style="{StaticResource TextBtn}" HorizontalAlignment="Center" Click="Noise_Click">
             <StackPanel Orientation="Horizontal">
-                <TextBlock Text="Noise: " FontSize="14" Foreground="{StaticResource Sub}"/>
+                <TextBlock Text="Noise: " FontSize="14" Foreground="{DynamicResource Sub}"/>
                 <TextBlock x:Name="NoiseText" FontSize="14" FontWeight="Bold"/>
                 <TextBlock Text="&#xE70D;" Style="{StaticResource Icon}" FontSize="10" Margin="6,2,0,0"/>
             </StackPanel>
@@ -25,14 +25,14 @@
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                     <TextBlock x:Name="Minutes" FontFamily="{StaticResource Display}" FontSize="72" FontWeight="Light"
                                Typography.NumeralAlignment="Tabular" Margin="0,-10,0,-10"/>
-                    <TextBlock Text="min" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource Sub}"
+                    <TextBlock Text="min" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource Sub}"
                                VerticalAlignment="Bottom" Margin="10,0,0,10"/>
                 </StackPanel>
                 <Button Style="{StaticResource IconBtn}" HorizontalAlignment="Right" Margin="0,0,60,0" Width="40" Height="40" FontSize="15"
                         Content="&#xE710;" ToolTip="5 minutes more" Click="Plus_Click"/>
             </Grid>
             <StackPanel x:Name="Running" HorizontalAlignment="Center" Visibility="Collapsed">
-                <TextBlock x:Name="Phase" FontSize="13" FontWeight="SemiBold" HorizontalAlignment="Center" Foreground="{StaticResource Focus}"/>
+                <TextBlock x:Name="Phase" FontSize="13" FontWeight="SemiBold" HorizontalAlignment="Center" Foreground="{DynamicResource Focus}"/>
                 <TextBlock x:Name="Countdown" FontFamily="{StaticResource Display}" FontSize="64" FontWeight="Light"
                            Typography.NumeralAlignment="Tabular" HorizontalAlignment="Center" Margin="0,-6,0,-8"/>
             </StackPanel>

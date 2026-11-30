@@ -7,17 +7,17 @@
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
-        <Border Width="72" Height="72" CornerRadius="18" Background="{StaticResource CardBg}" VerticalAlignment="Top">
+        <Border Width="72" Height="72" CornerRadius="18" Background="{DynamicResource CardBg}" VerticalAlignment="Top">
             <Image Source="/Assets/easynotch.ico" Width="52" Height="52" RenderOptions.BitmapScalingMode="HighQuality"/>
         </Border>
 
         <StackPanel Grid.Column="1" Margin="20,0,0,0">
             <StackPanel Orientation="Horizontal">
                 <TextBlock Text="Easy Notch" FontSize="20" FontWeight="Bold"/>
-                <TextBlock x:Name="VersionText" FontSize="13" Foreground="{StaticResource Sub}" VerticalAlignment="Bottom" Margin="10,0,0,3"/>
+                <TextBlock x:Name="VersionText" FontSize="13" Foreground="{DynamicResource Sub}" VerticalAlignment="Bottom" Margin="10,0,0,3"/>
             </StackPanel>
             <TextBlock Text="Clock, weather, music, focus, notes, clipboard and volume, tucked into the top of your screen."
-                       FontSize="12" Foreground="{StaticResource Sub}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                       FontSize="12" Foreground="{DynamicResource Sub}" TextWrapping="Wrap" Margin="0,4,0,0"/>
 
             <WrapPanel Margin="0,14,0,0">
                 <Button Style="{StaticResource PillBtn}" Margin="0,0,8,0" Click="GitHub_Click" ToolTip="{x:Static local:AboutPage.RepoUrl}"
@@ -71,8 +71,8 @@
             </WrapPanel>
 
             <StackPanel Orientation="Horizontal" Margin="2,10,0,0">
-                <TextBlock x:Name="UpdateStatus" FontSize="12" Foreground="{StaticResource Sub}" VerticalAlignment="Center"/>
-                <Button x:Name="GetUpdate" Style="{StaticResource TextBtn}" FontSize="12" Foreground="{StaticResource Accent}"
+                <TextBlock x:Name="UpdateStatus" FontSize="12" Foreground="{DynamicResource Sub}" VerticalAlignment="Center"/>
+                <Button x:Name="GetUpdate" Style="{StaticResource TextBtn}" FontSize="12" Foreground="{DynamicResource Accent}"
                         Padding="8,2" Margin="6,0,0,0" Visibility="Collapsed" Click="GetUpdate_Click"/>
             </StackPanel>
         </StackPanel>

@@ -22,10 +22,11 @@ public sealed class Knob : FrameworkElement
     const double Sweep = 270, Start = 135; // degrees, measured clockwise from +x
     const int Ticks = 27;
 
-    static readonly Brush TickOn = Frozen(Color.FromRgb(0xF5, 0xF5, 0xF7));
-    static readonly Brush TickOff = Frozen(Color.FromRgb(0x44, 0x44, 0x4A));
-    static readonly Brush Dial = Frozen(Color.FromRgb(0x24, 0x24, 0x28));
-    static readonly Brush DialEdge = Frozen(Color.FromRgb(0x30, 0x30, 0x36));
+    // Colors come from the current theme (see Themes.cs).
+    static Brush TickOn => EasyNotch.Services.Themes.Brush("KnobOn");
+    static Brush TickOff => EasyNotch.Services.Themes.Brush("KnobOff");
+    static Brush Dial => EasyNotch.Services.Themes.Brush("KnobDial");
+    static Brush DialEdge => EasyNotch.Services.Themes.Brush("KnobEdge");
 
     static SolidColorBrush Frozen(Color c) { var b = new SolidColorBrush(c); b.Freeze(); return b; }
 

@@ -14,7 +14,7 @@
                 <TextBox x:Name="Search" Style="{StaticResource Field}" Tag="Search" TextChanged="Search_Changed"/>
             </DockPanel>
             <TextBlock x:Name="Empty" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="13"
-                       Foreground="{StaticResource Sub}" TextAlignment="Center"
+                       Foreground="{DynamicResource Sub}" TextAlignment="Center"
                        Text="No notes yet. Press + to start one.&#10;Lines starting with [ ] become a checklist."/>
             <ScrollViewer x:Name="Scroller" Grid.Row="1" Margin="0,10,0,0" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
                 <StackPanel x:Name="Cards" Orientation="Horizontal" Margin="0,0,0,6"/>

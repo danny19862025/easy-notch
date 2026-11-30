@@ -41,9 +41,66 @@ public partial class SettingsPage : UserControl, IPage
         Magnet.IsChecked = _ctx.Settings.AutoHideWhenCovered;
         AutoUpdate.IsChecked = _ctx.Settings.CheckForUpdates;
         ShowUnit();
+        BuildThemes();
+        _loadingTransparency = true;
+        TransparencySlider.Value = Math.Round(_ctx.Settings.Transparency * 100);
+        _loadingTransparency = false;
+        TransparencyValue.Text = $"{TransparencySlider.Value:0}%";
     }
 
-    static readonly Brush OnAccent = new SolidColorBrush(Color.FromRgb(0x0B, 0x0B, 0x0C));
+    Brush OnAccent => (Brush)FindResource("OnAccent");
+
+    // ------------------------------------------------------------ look
+
+    bool _loadingTransparency;
+
+    /// <summary>One round swatch per theme: its background with an accent dot; the chosen one has a ring.</summary>
+    void BuildThemes()
+    {
+        ThemeSwatches.Children.Clear();
+        var current = Themes.Current; // what's actually showing (a --theme preview may differ from the saved one)
+        ThemeName.Text = current.Name;
+        foreach (var t in Themes.All)
+        {
+            bool on = t.Id == current.Id;
+            var face = new Grid { Width = 30, Height = 30 };
+            face.Children.Add(new System.Windows.Shapes.Ellipse
+            {
+                Fill = new SolidColorBrush(t["IslandBg"]), Stroke = new SolidColorBrush(t["IslandEdge"]), StrokeThickness = 1,
+            });
+            face.Children.Add(new System.Windows.Shapes.Ellipse
+            {
+                Width = 10, Height = 10, Fill = new SolidColorBrush(t["Accent"]),
+                HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
+            });
+            var ring = new Border
+            {
+                Width = 38, Height = 38, CornerRadius = new CornerRadius(19), Margin = new Thickness(0, 0, 4, 4),
+                BorderThickness = new Thickness(2), BorderBrush = on ? (Brush)FindResource("Fg") : Brushes.Transparent,
+                Background = Brushes.Transparent, Child = face, Cursor = System.Windows.Input.Cursors.Hand, ToolTip = t.Name,
+            };
+            string id = t.Id;
+            ring.MouseLeftButtonUp += (_, _) =>
+            {
+                _ctx.Settings.Theme = id;
+                _ctx.Settings.Save();
+                Themes.Apply(id, _ctx.Settings.Transparency);
+                BuildThemes();
+                ShowUnit();
+            };
+            ThemeSwatches.Children.Add(ring);
+        }
+    }
+
+    void Transparency_Changed(object sender, RoutedPropertyChangedEventArgs<double> e)
+    {
+        if (_loadingTransparency || TransparencyValue is null) return;
+        double t = Math.Round(e.NewValue) / 100;
+        TransparencyValue.Text = $"{t * 100:0}%";
+        _ctx.Settings.Transparency = t;
+        _ctx.Settings.Save();
+        Themes.Apply(_ctx.Settings.Theme, t);
+    }
 
     void ShowUnit()
     {

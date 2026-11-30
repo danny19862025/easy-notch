@@ -10,7 +10,7 @@
 
         <!-- Left: widgets -->
         <DockPanel>
-            <TextBlock DockPanel.Dock="Top" Text="Pages" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource Sub}" Margin="0,0,0,6"/>
+            <TextBlock DockPanel.Dock="Top" Text="Pages" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource Sub}" Margin="0,0,0,6"/>
             <ScrollViewer VerticalScrollBarVisibility="Auto">
                 <StackPanel x:Name="Widgets" Margin="0,0,6,0"/>
             </ScrollViewer>
@@ -19,13 +19,27 @@
         <!-- Right: places + general -->
         <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto">
             <StackPanel Margin="0,0,6,0">
-                <TextBlock Text="Clock places" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource Sub}" Margin="0,0,0,6"/>
+                <TextBlock Text="Clock places" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource Sub}" Margin="0,0,0,6"/>
                 <StackPanel x:Name="Places"/>
                 <TextBox x:Name="PlaceSearch" Style="{StaticResource Field}" FontSize="13" Padding="10,6" Tag="Add a city or time zone"
                          Margin="0,4,0,0" TextChanged="PlaceSearch_Changed"/>
                 <StackPanel x:Name="PlaceHits" Margin="0,2,0,0"/>
 
-                <TextBlock Text="General" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource Sub}" Margin="0,14,0,8"/>
+                <TextBlock Text="Look" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource Sub}" Margin="0,14,0,8"/>
+                <DockPanel Margin="0,0,0,6">
+                    <TextBlock x:Name="ThemeName" DockPanel.Dock="Right" FontSize="12" Foreground="{DynamicResource Sub}" VerticalAlignment="Center"/>
+                    <TextBlock Text="Theme" FontSize="13" VerticalAlignment="Center"/>
+                </DockPanel>
+                <WrapPanel x:Name="ThemeSwatches" Margin="0,0,0,10"/>
+                <DockPanel Margin="0,0,0,4">
+                    <TextBlock x:Name="TransparencyValue" DockPanel.Dock="Right" FontSize="12" Foreground="{DynamicResource Sub}" VerticalAlignment="Center"
+                               Typography.NumeralAlignment="Tabular"/>
+                    <TextBlock Text="Transparency" FontSize="13" VerticalAlignment="Center"/>
+                </DockPanel>
+                <Slider x:Name="TransparencySlider" Style="{StaticResource Seek}" Minimum="0" Maximum="70" Margin="0,0,0,4"
+                        ValueChanged="Transparency_Changed" ToolTip="How see-through the notch background is"/>
+
+                <TextBlock Text="General" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource Sub}" Margin="0,14,0,8"/>
                 <DockPanel Margin="0,0,0,12">
                     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
                         <Button x:Name="UnitC" Style="{StaticResource PillBtn}" Content="°C" Padding="12,4" Click="UnitC_Click"/>
@@ -43,7 +57,7 @@
                     <Button Style="{StaticResource PillBtn}" Content="Quit Easy Notch" Margin="8,0,0,0" Click="Quit_Click"/>
                 </StackPanel>
                 <TextBlock Text="Notes, clipboard and settings stay on this PC, in that folder." FontSize="11"
-                           Foreground="{StaticResource Faint}" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                           Foreground="{DynamicResource Faint}" TextWrapping="Wrap" Margin="0,8,0,0"/>
             </StackPanel>
         </ScrollViewer>
     </Grid>

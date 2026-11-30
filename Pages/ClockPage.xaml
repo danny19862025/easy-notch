@@ -8,14 +8,14 @@
         </Grid.ColumnDefinitions>
 
         <StackPanel VerticalAlignment="Center">
-            <TextBlock x:Name="DateText" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource Sub}"/>
+            <TextBlock x:Name="DateText" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource Sub}"/>
             <StackPanel Orientation="Horizontal" Margin="-4,-6,0,-8">
                 <TextBlock x:Name="TimeText" FontFamily="{StaticResource Display}" FontSize="88" FontWeight="Light"
                            Typography.NumeralAlignment="Tabular"/>
-                <TextBlock x:Name="AmPm" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource Sub}"
+                <TextBlock x:Name="AmPm" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource Sub}"
                            VerticalAlignment="Top" Margin="10,24,0,0"/>
             </StackPanel>
-            <TextBlock x:Name="ZoneText" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource Sub}"/>
+            <TextBlock x:Name="ZoneText" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource Sub}"/>
         </StackPanel>
 
         <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="24,0,0,0">

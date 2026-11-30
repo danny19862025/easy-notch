@@ -5,33 +5,31 @@ using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using EasyNotch.Pages;
+using EasyNotch.Services;
 
 namespace EasyNotch;
 
-/// <summary>Settings in a normal, movable window (dark, matching the notch).</summary>
+/// <summary>Settings in a normal, movable window, colored like the notch's current theme.</summary>
 public sealed class SettingsWindow : Window
 {
     public SettingsWindow(SettingsPage page)
     {
         Title = "Easy Notch Settings";
         Width = 660;
-        Height = 460;
+        Height = 560;
         MinWidth = 520;
-        MinHeight = 360;
+        MinHeight = 400;
         WindowStartupLocation = WindowStartupLocation.CenterScreen;
-        Background = (Brush)Application.Current.FindResource("IslandBg");
-        Foreground = (Brush)Application.Current.FindResource("Fg");
+        SetResourceReference(ForegroundProperty, "Fg");
         FontFamily = (FontFamily)Application.Current.FindResource("Ui");
         UseLayoutRounding = true;
         try { Icon = BitmapFrame.Create(new Uri("pack://application:,,,/Assets/easynotch.ico")); } catch { }
 
         var header = new StackPanel { Margin = new Thickness(0, 0, 0, 16) };
         header.Children.Add(new TextBlock { Text = "Settings", FontSize = 22, FontWeight = FontWeights.Bold });
-        header.Children.Add(new TextBlock
-        {
-            Text = "Changes apply right away.", FontSize = 12,
-            Foreground = (Brush)Application.Current.FindResource("Sub"), Margin = new Thickness(0, 2, 0, 0),
-        });
+        var hint = new TextBlock { Text = "Changes apply right away.", FontSize = 12, Margin = new Thickness(0, 2, 0, 0) };
+        hint.SetResourceReference(TextBlock.ForegroundProperty, "Sub");
+        header.Children.Add(hint);
         DockPanel.SetDock(header, Dock.Top);
 
         var root = new DockPanel { Margin = new Thickness(28, 22, 22, 22) };
@@ -39,21 +37,39 @@ public sealed class SettingsWindow : Window
         root.Children.Add(page);
         Content = root;
 
-        SourceInitialized += (_, _) => DarkTitleBar();
+        ApplyTheme();
+        Themes.Changed += ApplyTheme;
+        SourceInitialized += (_, _) => StyleTitleBar();
         Loaded += (_, _) => page.OnShown();
-        // The page is reused next time; release it from this window when closing.
-        Closed += (_, _) => root.Children.Remove(page);
+        Closed += (_, _) =>
+        {
+            Themes.Changed -= ApplyTheme;
+            // The page is reused next time; release it from this window.
+            root.Children.Remove(page);
+        };
+    }
+
+    /// <summary>The window stays solid even when the notch is see-through.</summary>
+    void ApplyTheme()
+    {
+        var bg = new SolidColorBrush(Themes.Current["IslandBg"]);
+        bg.Freeze();
+        Background = bg;
+        StyleTitleBar();
     }
 
     [DllImport("dwmapi.dll")]
     static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int value, int size);
 
-    void DarkTitleBar()
+    /// <summary>Title bar in the theme's background color, with light or dark caption text to match.</summary>
+    void StyleTitleBar()
     {
         var h = new WindowInteropHelper(this).Handle;
-        int on = 1;
-        DwmSetWindowAttribute(h, 20 /* DWMWA_USE_IMMERSIVE_DARK_MODE */, ref on, sizeof(int));
-        int black = 0x000B0A0A; // COLORREF 0x00BBGGRR: caption matches the notch
-        DwmSetWindowAttribute(h, 35 /* DWMWA_CAPTION_COLOR */, ref black, sizeof(int));
+        if (h == IntPtr.Zero) return;
+        int dark = Themes.IsLight ? 0 : 1;
+        DwmSetWindowAttribute(h, 20 /* DWMWA_USE_IMMERSIVE_DARK_MODE */, ref dark, sizeof(int));
+        var c = Themes.Current["IslandBg"];
+        int colorref = c.R | (c.G << 8) | (c.B << 16); // COLORREF is 0x00BBGGRR
+        DwmSetWindowAttribute(h, 35 /* DWMWA_CAPTION_COLOR */, ref colorref, sizeof(int));
     }
 }

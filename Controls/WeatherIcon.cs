@@ -19,11 +19,12 @@ public sealed class WeatherIcon : FrameworkElement
     public bool IsNight { get => (bool)GetValue(IsNightProperty); set => SetValue(IsNightProperty, value); }
 
     static readonly Brush Sun = Frozen(0xFC, 0xD3, 0x4D);
-    static readonly Brush Moon = Frozen(0xE5, 0xE7, 0xEB);
-    static readonly Brush Cloud = Frozen(0xE5, 0xE7, 0xEB);
-    static readonly Brush CloudBack = Frozen(0x9C, 0xA3, 0xAF);
+    // Clouds, snow and the moon must contrast with the background, so they follow the theme.
+    static Brush Moon => EasyNotch.Services.Themes.Brush("Moon");
+    static Brush Cloud => EasyNotch.Services.Themes.Brush("Cloud");
+    static Brush CloudBack => EasyNotch.Services.Themes.Brush("CloudBack");
     static readonly Brush Rain = Frozen(0x7D, 0xD3, 0xFC);
-    static readonly Brush Snow = Frozen(0xF5, 0xF5, 0xF7);
+    static Brush Snow => EasyNotch.Services.Themes.Brush("Snow");
     static readonly Brush Bolt = Frozen(0xFC, 0xD3, 0x4D);
 
     static SolidColorBrush Frozen(byte r, byte g, byte b) { var x = new SolidColorBrush(Color.FromRgb(r, g, b)); x.Freeze(); return x; }

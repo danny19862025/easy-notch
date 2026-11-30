@@ -19,6 +19,14 @@ public partial class App : Application
         if (!first) { Shutdown(); return; }
 
         var settings = Settings.Load();
+        // Colors first, so every window opens in the chosen theme.
+        // "--theme <id>" previews a theme for this run only (not saved).
+        int ti = Array.IndexOf(e.Args, "--theme");
+        int tr = Array.IndexOf(e.Args, "--transparency");
+        double transparency = tr >= 0 && tr + 1 < e.Args.Length
+            && double.TryParse(e.Args[tr + 1], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var t)
+            ? t : settings.Transparency;
+        Themes.Apply(ti >= 0 && ti + 1 < e.Args.Length ? e.Args[ti + 1] : settings.Theme, transparency);
         _island = new IslandWindow(settings);
         _island.Show();
         CreateTray();

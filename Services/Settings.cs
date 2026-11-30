@@ -34,6 +34,10 @@ public sealed class Settings
     public bool TuckOverFullScreen { get; set; } = true;
     /// <summary>Tuck into a thin line when the window in use overlaps the notch; the mouse at the top edge pulls it back out.</summary>
     public bool AutoHideWhenCovered { get; set; } = true;
+    /// <summary>Color theme id (see Themes.All).</summary>
+    public string Theme { get; set; } = Themes.DefaultId;
+    /// <summary>How see-through the notch background is: 0 = solid, up to 0.7.</summary>
+    public double Transparency { get; set; }
     /// <summary>"pomodoro": focus then break, repeating. "zen": one focus session.</summary>
     public string FocusMode { get; set; } = "pomodoro";
     public bool ClipboardPaused { get; set; }

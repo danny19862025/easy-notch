@@ -89,6 +89,7 @@ public partial class IslandWindow : Window
         _weather.Changed += () => UpdateCompact();
         _focus.PhaseEnded += _ => { if (!_expanded && IsOn("focus")) Expand("focus"); };
         _tick.Tick += (_, _) => OnTick();
+        Themes.Changed += OnThemeChanged;
         _magnet.Tick += (_, _) => CheckMagnet();
         _magnet.Start();
 
@@ -117,6 +118,26 @@ public partial class IslandWindow : Window
     {
         Left = (SystemParameters.PrimaryScreenWidth - Width) / 2;
         Top = 0;
+    }
+
+    /// <summary>
+    /// Layout colors update by themselves (DynamicResource); redraw the bits that paint
+    /// their own colors (knob, weather icons, page icons) and rebuild the current page.
+    /// </summary>
+    void OnThemeChanged()
+    {
+        BuildDots();
+        if (_expanded) _pages[_current].Page.OnShown();
+        UpdateCompact(force: true);
+        foreach (var page in _pages.Values) Redraw(page.View);
+        Notch.InvalidateVisual();
+
+        static void Redraw(DependencyObject d)
+        {
+            if (d is Knob or WeatherIcon) ((UIElement)d).InvalidateVisual();
+            int n = VisualTreeHelper.GetChildrenCount(d);
+            for (int i = 0; i < n; i++) Redraw(VisualTreeHelper.GetChild(d, i));
+        }
     }
 
     void OnTick()
