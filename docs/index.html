@@ -6,12 +6,12 @@
   <title>Easy Notch — Meet your desktop’s new notch</title>
   <meta
     name="description"
-    content="A sleek Dynamic Island-style notch for Windows and Linux. Scroll to reveal Clock, Weather, Now Playing, Focus Timer with ambient noise, Notes, Clipboard, and per-app Volume Mixer."
+    content="A sleek Dynamic Island-style notch for Windows and Linux with six live themes, adjustable transparency, icon navigation, Clock, Weather, Now Playing, Focus Timer, Notes, Clipboard, and per-app Volume Mixer."
   />
   <meta property="og:title" content="Easy Notch — Meet your desktop’s new notch" />
   <meta
     property="og:description"
-    content="Scroll to reveal Clock, Weather, Now Playing, Focus timer, Notes, Clipboard history, and per-app Volume Mixer. Native for Windows and Linux, 100% local."
+    content="Six live themes, adjustable transparency, icon pager, magnet auto-hide, Clock, Weather, Now Playing, Focus timer, Notes, Clipboard history, and per-app Volume Mixer. Native for Windows and Linux, 100% local."
   />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#050507" />
@@ -28,7 +28,7 @@
       <a class="brand" href="#top" aria-label="Easy Notch home">
         <img class="brand-icon" src="assets/easynotch.png" alt="Easy Notch icon" width="32" height="32" />
         <span>Easy Notch</span>
-        <span class="version-pill">v0.2.2</span>
+        <span class="version-pill">v0.2.4</span>
       </a>
 
       <nav class="nav-links" id="nav-links" aria-label="Primary">
@@ -91,7 +91,7 @@
       </div>
 
       <div class="container hero-inner">
-        <div class="hero-kicker reveal" data-delay="1">Introducing Easy Notch v0.2.2</div>
+        <div class="hero-kicker reveal" data-delay="1">Introducing Easy Notch v0.2.4 &middot; Themes, Transparency &amp; Page Icons</div>
 
         <h1 class="hero-title">
           <span class="reveal-mask"><span class="reveal-line" data-delay="1">Quiet at the top.</span></span><br />
@@ -99,8 +99,8 @@
         </h1>
 
         <p class="hero-sub reveal" data-delay="3">
-          A hardware-black notch for Windows and Linux that stays out of your way—until
-          you reveal your clock, weather, music, focus timer, notes, clipboard, and per-app volume mixer.
+          A customizable notch for Windows and Linux with six live themes and adjustable transparency—staying
+          out of your way until you reveal your clock, weather, music, focus timer, notes, clipboard, and per-app volume mixer.
         </p>
 
         <div class="hero-cta-row reveal" data-delay="4">
@@ -113,7 +113,7 @@
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"></path>
             </svg>
-            Download v0.2.2
+            Download v0.2.4
           </a>
           <a class="btn btn-glass btn-lg" href="#reveal-story">
             Experience the Reveal
@@ -134,8 +134,8 @@
           <span class="section-eyebrow">Scroll-Driven Interactive Reveal</span>
           <h2>One pill. Six live surfaces.</h2>
           <p>
-            Scroll down to watch Easy Notch morph automatically through its pages—or click,
-            scroll over the notch, and test every live control yourself.
+            Scroll down to watch Easy Notch morph automatically through its pages—or click the page icons,
+            switch between all six live themes, and slide notch transparency up to 70%.
           </p>
         </div>
 
@@ -273,14 +273,14 @@
                     <div class="notch-page" data-page="notes">
                       <div class="n-notes-grid">
                         <div class="n-note-card">
-                          <div class="n-note-title"><span>Today’s Tasks</span><span style="color:var(--accent)">Pinned</span></div>
-                          <label class="n-check-row"><input type="checkbox" checked /><span>Ship Easy Notch v0.2.2</span></label>
-                          <label class="n-check-row"><input type="checkbox" /><span>Try brown noise Pomodoro</span></label>
+                          <div class="n-note-title"><span>Today’s Tasks</span><span style="color:var(--n-accent, var(--accent))">Pinned</span></div>
+                          <label class="n-check-row"><input type="checkbox" checked /><span>Ship Easy Notch v0.2.4</span></label>
+                          <label class="n-check-row"><input type="checkbox" /><span>Try Ocean theme at 30% transparency</span></label>
                           <label class="n-check-row"><input type="checkbox" /><span>Pin favourite world cities</span></label>
                         </div>
                         <div class="n-note-card">
                           <div class="n-note-title"><span>Instant Checkboxes</span></div>
-                          <div style="color:var(--sub); line-height:1.5">
+                          <div style="color:var(--n-sub, var(--sub)); line-height:1.5">
                             Type <code>[ ]</code> at the start of any line to turn notes into clickable checklists stored 100% locally.
                           </div>
                         </div>
@@ -314,19 +314,50 @@
                     </div>
                     </div><!-- /.notch-pages-viewport -->
 
-                    <!-- Right Dots -->
+                    <!-- Right Page Icon Pager (v0.2.3+) -->
                     <div class="notch-dots" role="tablist" aria-label="Notch pages">
-                      <button class="notch-dot active" type="button" role="tab" aria-selected="true" data-dot="clock" title="Clock"></button>
-                      <button class="notch-dot" type="button" role="tab" aria-selected="false" data-dot="weather" title="Weather"></button>
-                      <button class="notch-dot" type="button" role="tab" aria-selected="false" data-dot="media" title="Now Playing"></button>
-                      <button class="notch-dot" type="button" role="tab" aria-selected="false" data-dot="focus" title="Focus"></button>
-                      <button class="notch-dot" type="button" role="tab" aria-selected="false" data-dot="notes" title="Notes"></button>
-                      <button class="notch-dot" type="button" role="tab" aria-selected="false" data-dot="mixer" title="Volume Mixer"></button>
+                      <button class="notch-dot active" type="button" role="tab" aria-selected="true" data-dot="clock" title="Clock" aria-label="Clock">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                      </button>
+                      <button class="notch-dot" type="button" role="tab" aria-selected="false" data-dot="weather" title="Weather" aria-label="Weather">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a5 5 0 1 1 1.2-9.85A6 6 0 0 1 21 12.5a3.5 3.5 0 0 1-3.5 6.5Z"/></svg>
+                      </button>
+                      <button class="notch-dot" type="button" role="tab" aria-selected="false" data-dot="media" title="Now Playing" aria-label="Now Playing">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                      </button>
+                      <button class="notch-dot" type="button" role="tab" aria-selected="false" data-dot="focus" title="Focus" aria-label="Focus">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/></svg>
+                      </button>
+                      <button class="notch-dot" type="button" role="tab" aria-selected="false" data-dot="notes" title="Notes" aria-label="Notes">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>
+                      </button>
+                      <button class="notch-dot" type="button" role="tab" aria-selected="false" data-dot="mixer" title="Volume Mixer" aria-label="Volume Mixer">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="2" y1="14" x2="6" y2="14"/><line x1="10" y1="8" x2="14" y2="8"/><line x1="18" y1="16" x2="22" y2="16"/></svg>
+                      </button>
                     </div>
                   </div>
                 </div>
                 <div class="notch-auto-bar" aria-hidden="true">
                   <div class="notch-auto-fill" id="notch-auto-fill"></div>
+                </div>
+              </div>
+
+              <!-- Live Look Controls: Themes & Transparency (v0.2.4) -->
+              <div class="monitor-look-bar" aria-label="Preview Easy Notch themes and transparency">
+                <div class="look-swatches-wrap">
+                  <span class="look-label">Theme <strong id="look-theme-name">Midnight</strong></span>
+                  <div class="look-swatches" role="radiogroup" aria-label="Notch color theme">
+                    <button class="theme-swatch active" type="button" role="radio" aria-checked="true" data-theme="midnight" title="Midnight" aria-label="Midnight theme" style="--sw-bg:#0a0a0b;--sw-edge:#26262b;--sw-accent:#7dd3fc"></button>
+                    <button class="theme-swatch" type="button" role="radio" aria-checked="false" data-theme="graphite" title="Graphite" aria-label="Graphite theme" style="--sw-bg:#1b1b1f;--sw-edge:#34343a;--sw-accent:#a5b4fc"></button>
+                    <button class="theme-swatch" type="button" role="radio" aria-checked="false" data-theme="ocean" title="Ocean" aria-label="Ocean theme" style="--sw-bg:#07131f;--sw-edge:#1c3350;--sw-accent:#38bdf8"></button>
+                    <button class="theme-swatch" type="button" role="radio" aria-checked="false" data-theme="forest" title="Forest" aria-label="Forest theme" style="--sw-bg:#0b1410;--sw-edge:#1f3a2b;--sw-accent:#86efac"></button>
+                    <button class="theme-swatch" type="button" role="radio" aria-checked="false" data-theme="rose" title="Rose" aria-label="Rose theme" style="--sw-bg:#160d12;--sw-edge:#3a2230;--sw-accent:#f9a8d4"></button>
+                    <button class="theme-swatch" type="button" role="radio" aria-checked="false" data-theme="light" title="Light" aria-label="Light theme" style="--sw-bg:#f6f6f8;--sw-edge:#d4d4da;--sw-accent:#2563eb"></button>
+                  </div>
+                </div>
+                <div class="look-transparency-wrap">
+                  <label class="look-label" for="look-transparency-slider">Transparency <strong id="look-transparency-val">0%</strong></label>
+                  <input id="look-transparency-slider" class="look-slider" type="range" min="0" max="70" step="1" value="0" aria-label="Notch background transparency" />
                 </div>
               </div>
 
@@ -347,22 +378,23 @@
           <!-- Right: Scroll Story Beats -->
           <div class="story-chapters">
             <article class="chapter-card is-active" data-chapter="pill">
-              <div class="chapter-num">01 / CLOSED PILL</div>
+              <div class="chapter-num">01 / CLOSED PILL &amp; MAGNET AUTO-HIDE</div>
               <h3>Invisible until you glance up.</h3>
               <p>
                 Resting at the top edge of your primary display, Easy Notch shows only your time,
-                temperature, live audio equalizer, or active focus countdown. Over full-screen games
-                and videos, it tucks into a hairline strip automatically.
+                temperature, live audio equalizer, or active focus countdown. When an active window
+                covers its spot—maximized, dragged to the top, or full screen—it tucks magnetically
+                into a hairline strip until your cursor touches the edge.
               </p>
             </article>
 
             <article class="chapter-card" data-chapter="clock">
-              <div class="chapter-num">02 / CLOCK &amp; WORLD PLACES</div>
-              <h3>Click to reveal. Scroll to glide.</h3>
+              <div class="chapter-num">02 / CLOCK &amp; ICON PAGER</div>
+              <h3>Click to reveal. Scroll or pick an icon.</h3>
               <p>
-                One click springs the notch open. Check big local time and date alongside pinned
-                world cities—London, New York, Tokyo, or any city worldwide—and click any place to
-                bring its time front and centre.
+                One click springs the notch open with crisp page icons along the right edge—lit on a
+                soft pill for the active page and dimmed until hovered. Check big local time and date
+                alongside pinned world cities—London, New York, Tokyo, or any city worldwide.
               </p>
             </article>
 
@@ -430,6 +462,55 @@
         <div class="bento-grid">
           <article class="spotlight-card span-7 reveal" data-delay="1">
             <div>
+              <div class="bento-icon violet" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+              </div>
+              <h3>Six Live Themes &amp; Notch Transparency</h3>
+              <p>
+                Pick from <strong>Midnight, Graphite, Ocean, Forest, Rose, and Light</strong> in
+                Settings &rarr; Look, and dial notch background transparency from <strong>0% to 70%</strong>.
+                Every brush swaps live via DynamicResource—including the Settings window, title bar,
+                volume knob, and weather icons—with no restart needed.
+              </p>
+            </div>
+            <div class="bento-theme-row">
+              <div class="bento-chips">
+                <span class="chip">6 Color Themes</span>
+                <span class="chip">0–70% Transparency</span>
+                <span class="chip">Instant Live Swap</span>
+              </div>
+              <div class="bento-swatches" aria-label="Try theme in live demo">
+                <button class="theme-swatch mini active" type="button" data-theme="midnight" title="Preview Midnight" style="--sw-bg:#0a0a0b;--sw-edge:#26262b;--sw-accent:#7dd3fc"></button>
+                <button class="theme-swatch mini" type="button" data-theme="graphite" title="Preview Graphite" style="--sw-bg:#1b1b1f;--sw-edge:#34343a;--sw-accent:#a5b4fc"></button>
+                <button class="theme-swatch mini" type="button" data-theme="ocean" title="Preview Ocean" style="--sw-bg:#07131f;--sw-edge:#1c3350;--sw-accent:#38bdf8"></button>
+                <button class="theme-swatch mini" type="button" data-theme="forest" title="Preview Forest" style="--sw-bg:#0b1410;--sw-edge:#1f3a2b;--sw-accent:#86efac"></button>
+                <button class="theme-swatch mini" type="button" data-theme="rose" title="Preview Rose" style="--sw-bg:#160d12;--sw-edge:#3a2230;--sw-accent:#f9a8d4"></button>
+                <button class="theme-swatch mini" type="button" data-theme="light" title="Preview Light" style="--sw-bg:#f6f6f8;--sw-edge:#d4d4da;--sw-accent:#2563eb"></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="spotlight-card span-5 reveal" data-delay="2">
+            <div>
+              <div class="bento-icon focus" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+              </div>
+              <h3>Magnet Auto-Hide &amp; Smart Tuck</h3>
+              <p>
+                Stays out of Alt+Tab and the taskbar, passes clicks through transparent edges, and
+                auto-hides like a magnet whenever an active maximized, top-edge, or full-screen window
+                covers its spot—popping right back out when your mouse touches the top edge.
+              </p>
+            </div>
+            <div class="bento-chips">
+              <span class="chip">Magnet Auto-Hide</span>
+              <span class="chip">Click-Through Edges</span>
+              <span class="chip">Reduced Motion Aware</span>
+            </div>
+          </article>
+
+          <article class="spotlight-card span-5 reveal" data-delay="1">
+            <div>
               <div class="bento-icon" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
               </div>
@@ -448,52 +529,42 @@
             </div>
           </article>
 
-          <article class="spotlight-card span-5 reveal" data-delay="2">
+          <article class="spotlight-card span-7 reveal" data-delay="2">
             <div>
-              <div class="bento-icon focus" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+              <div class="bento-icon indigo" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
               </div>
-              <h3>Full-Screen Smart Tuck</h3>
+              <h3>Page Icon Pager &amp; Custom Order</h3>
               <p>
-                Never intrudes on games, movies, or presentations. Easy Notch stays out of Alt+Tab
-                and the taskbar, passes clicks through transparent areas, and shrinks to a whisper-thin
-                line over full-screen apps until hovered.
+                Plain page dots are now crisp <strong>page icons</strong> along the right edge—active
+                page lit on a soft pill, others dimmed until hovered, scaling neatly when all eight
+                pages are enabled. Reorder pages, add world cities, and keep muted mixer levels
+                remembered across restarts.
               </p>
             </div>
             <div class="bento-chips">
-              <span class="chip">Click-Through Edges</span>
-              <span class="chip">Reduced Motion Aware</span>
+              <span class="chip">Icon Pager</span>
+              <span class="chip">Reorderable Pages</span>
+              <span class="chip">Persistent Mixer Mutes</span>
             </div>
           </article>
 
-          <article class="spotlight-card span-4 reveal" data-delay="1">
+          <article class="spotlight-card span-6 reveal" data-delay="1">
             <div>
               <div class="bento-icon rest" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>
               </div>
-              <h3>CLI &amp; Hotkey Ready</h3>
+              <h3>CLI, Hotkeys &amp; Theme Preview</h3>
               <p>
-                Bind any shortcut to <code>easy-notch --open mixer</code> (or <code>clock</code>,
-                <code>notes</code>, <code>clipboard</code>, <code>focus</code>) to pop straight to
-                that page on the running instance.
+                Bind any shortcut to <code>--open mixer</code> (or <code>clock</code>,
+                <code>notes</code>, <code>clipboard</code>, <code>focus</code>) to jump straight to
+                a page, or launch with <code>--theme ocean --transparency 0.35</code> to preview a
+                look for one run without saving it.
               </p>
             </div>
           </article>
 
-          <article class="spotlight-card span-4 reveal" data-delay="2">
-            <div>
-              <div class="bento-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
-              </div>
-              <h3>Custom Page Order</h3>
-              <p>
-                Open Settings from the tray icon or gear button to reorder pages, disable what you
-                don’t use, add world cities, and toggle login autostart.
-              </p>
-            </div>
-          </article>
-
-          <article class="spotlight-card span-4 reveal" data-delay="3">
+          <article class="spotlight-card span-6 reveal" data-delay="2">
             <div>
               <div class="bento-icon focus" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
@@ -530,10 +601,10 @@
               Built for 64-bit Windows 10 (1809+) and Windows 11 as a single portable executable.
             </p>
             <ul class="os-list">
-              <li>Windows Core Audio per-app mixer (including channel-volume fallback on newer builds)</li>
+              <li>Six live themes (including Light mode with matching title bar) &amp; 0–70% notch transparency</li>
+              <li>Windows Core Audio per-app mixer with persistent mutes across restarts</li>
               <li>GlobalSystemMediaTransportControls for instant Spotify &amp; browser playback</li>
-              <li>Follows Windows’ native “Animation effects” setting automatically</li>
-              <li>Clean system tray icon with Open, Settings, and Quit</li>
+              <li>Magnet auto-hide when covered, Animation effects awareness, and clean tray controls</li>
             </ul>
           </article>
 
@@ -560,7 +631,7 @@
     <section class="section section-border" id="install">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-eyebrow">Install v0.2.2</span>
+          <span class="section-eyebrow">Install v0.2.4</span>
           <h2>Ready in seconds.</h2>
           <p>
             Grab the self-contained release for your OS, or compile from source with the .NET 10 SDK.
@@ -594,7 +665,10 @@
               <div class="code-block">
                 <button class="copy-btn" type="button">Copy</button>
                 <pre># Jump straight to any page from terminal or shortcut
-EasyNotch.exe --open mixer</pre>
+EasyNotch.exe --open mixer
+
+# Preview a theme &amp; transparency (0-0.7) for one run without saving
+EasyNotch.exe --theme ocean --transparency 0.35</pre>
               </div>
               <div class="install-foot">
                 <span>Switch off <strong>Start with Windows</strong> any time in Settings.</span>
@@ -662,7 +736,7 @@ linux/publish.sh</pre>
           <p>Free, open-source, 100% local, and ready for Windows and Linux today.</p>
           <div class="hero-cta-row" style="margin-bottom:0">
             <a class="btn btn-primary btn-lg" href="https://github.com/danny19862025/easy-notch/releases/latest" target="_blank" rel="noopener noreferrer">
-              Download Easy Notch v0.2.2
+              Download Easy Notch v0.2.4
             </a>
             <a class="btn btn-glass btn-lg" href="https://github.com/danny19862025/easy-notch" target="_blank" rel="noopener noreferrer">
               Star on GitHub

@@ -299,6 +299,205 @@
   }
 
   // --------------------------------------------------------------------------
+  // 5b. Live Look Controls: 6 Themes & 0-70% Notch Transparency (v0.2.4)
+  // --------------------------------------------------------------------------
+  const themeSwatches = document.querySelectorAll(".theme-swatch[data-theme]");
+  const themeNameEl = document.getElementById("look-theme-name");
+  const transparencySlider = document.getElementById("look-transparency-slider");
+  const transparencyValEl = document.getElementById("look-transparency-val");
+
+  const NOTCH_THEMES = {
+    midnight: {
+      name: "Midnight",
+      bgRgb: "10, 10, 11",
+      edge: "#26262b",
+      fg: "#f5f5f7",
+      sub: "#9a9aa3",
+      faint: "#55555c",
+      field: "#1c1c1f",
+      card: "#1a1a1d",
+      border: "rgba(255, 255, 255, 0.1)",
+      accent: "#7dd3fc",
+      accentRgb: "125, 211, 252",
+      onAccent: "#0b0b0c",
+      focus: "#fdba74",
+      rest: "#86efac",
+      hover: "rgba(255, 255, 255, 0.1)",
+      press: "rgba(255, 255, 255, 0.18)",
+      handle: "#353540",
+      primaryBg: "#ffffff",
+      primaryFg: "#050507"
+    },
+    graphite: {
+      name: "Graphite",
+      bgRgb: "27, 27, 31",
+      edge: "#34343a",
+      fg: "#f2f2f5",
+      sub: "#a3a3ad",
+      faint: "#5f5f68",
+      field: "#28282e",
+      card: "#24242a",
+      border: "rgba(255, 255, 255, 0.11)",
+      accent: "#a5b4fc",
+      accentRgb: "165, 180, 252",
+      onAccent: "#111114",
+      focus: "#fdba74",
+      rest: "#86efac",
+      hover: "rgba(255, 255, 255, 0.1)",
+      press: "rgba(255, 255, 255, 0.18)",
+      handle: "#45454e",
+      primaryBg: "#f2f2f5",
+      primaryFg: "#111114"
+    },
+    ocean: {
+      name: "Ocean",
+      bgRgb: "7, 19, 31",
+      edge: "#1c3350",
+      fg: "#eaf4ff",
+      sub: "#8fa8c4",
+      faint: "#4a6380",
+      field: "#10233a",
+      card: "#0e1f33",
+      border: "rgba(56, 189, 248, 0.16)",
+      accent: "#38bdf8",
+      accentRgb: "56, 189, 248",
+      onAccent: "#04121f",
+      focus: "#fdba74",
+      rest: "#5eead4",
+      hover: "rgba(255, 255, 255, 0.1)",
+      press: "rgba(255, 255, 255, 0.18)",
+      handle: "#284668",
+      primaryBg: "#eaf4ff",
+      primaryFg: "#04121f"
+    },
+    forest: {
+      name: "Forest",
+      bgRgb: "11, 20, 16",
+      edge: "#1f3a2b",
+      fg: "#eef7f0",
+      sub: "#93ae9c",
+      faint: "#4e6a57",
+      field: "#13261b",
+      card: "#112117",
+      border: "rgba(134, 239, 172, 0.15)",
+      accent: "#86efac",
+      accentRgb: "134, 239, 172",
+      onAccent: "#06120b",
+      focus: "#fcd34d",
+      rest: "#a7f3d0",
+      hover: "rgba(255, 255, 255, 0.1)",
+      press: "rgba(255, 255, 255, 0.18)",
+      handle: "#2a4a37",
+      primaryBg: "#eef7f0",
+      primaryFg: "#06120b"
+    },
+    rose: {
+      name: "Rose",
+      bgRgb: "22, 13, 18",
+      edge: "#3a2230",
+      fg: "#fff1f6",
+      sub: "#c29aae",
+      faint: "#6e4b5c",
+      field: "#26151d",
+      card: "#21131a",
+      border: "rgba(249, 168, 212, 0.16)",
+      accent: "#f9a8d4",
+      accentRgb: "249, 168, 212",
+      onAccent: "#1a0710",
+      focus: "#fdba74",
+      rest: "#86efac",
+      hover: "rgba(255, 255, 255, 0.1)",
+      press: "rgba(255, 255, 255, 0.18)",
+      handle: "#4b2d3e",
+      primaryBg: "#fff1f6",
+      primaryFg: "#1a0710"
+    },
+    light: {
+      name: "Light",
+      bgRgb: "246, 246, 248",
+      edge: "#d4d4da",
+      fg: "#141417",
+      sub: "#5c5c66",
+      faint: "#a1a1aa",
+      field: "#eaeaee",
+      card: "#ffffff",
+      border: "rgba(20, 20, 23, 0.11)",
+      accent: "#2563eb",
+      accentRgb: "37, 99, 235",
+      onAccent: "#ffffff",
+      focus: "#ea580c",
+      rest: "#16a34a",
+      hover: "rgba(0, 0, 0, 0.07)",
+      press: "rgba(0, 0, 0, 0.12)",
+      handle: "#c4c4cc",
+      primaryBg: "#141417",
+      primaryFg: "#ffffff"
+    }
+  };
+
+  let currentThemeId = "midnight";
+  let currentTransparency = 0;
+
+  function applyNotchLook(themeId, transparencyPct) {
+    const t = NOTCH_THEMES[themeId] || NOTCH_THEMES.midnight;
+    currentThemeId = themeId in NOTCH_THEMES ? themeId : "midnight";
+    currentTransparency = Math.min(70, Math.max(0, Math.round(transparencyPct)));
+
+    if (notch) {
+      notch.style.setProperty("--n-bg-rgb", t.bgRgb);
+      notch.style.setProperty("--n-alpha", String((100 - currentTransparency) / 100));
+      notch.style.setProperty("--n-edge", t.edge);
+      notch.style.setProperty("--n-fg", t.fg);
+      notch.style.setProperty("--n-sub", t.sub);
+      notch.style.setProperty("--n-faint", t.faint);
+      notch.style.setProperty("--n-field", t.field);
+      notch.style.setProperty("--n-card", t.card);
+      notch.style.setProperty("--n-border", t.border);
+      notch.style.setProperty("--n-accent", t.accent);
+      notch.style.setProperty("--n-accent-rgb", t.accentRgb);
+      notch.style.setProperty("--n-on-accent", t.onAccent);
+      notch.style.setProperty("--n-focus", t.focus);
+      notch.style.setProperty("--n-rest", t.rest);
+      notch.style.setProperty("--n-hover", t.hover);
+      notch.style.setProperty("--n-press", t.press);
+      notch.style.setProperty("--n-handle", t.handle);
+      notch.style.setProperty("--n-btn-primary-bg", t.primaryBg);
+      notch.style.setProperty("--n-btn-primary-fg", t.primaryFg);
+      notch.dataset.notchTheme = currentThemeId;
+    }
+
+    if (themeNameEl) themeNameEl.textContent = t.name;
+    if (transparencyValEl) transparencyValEl.textContent = `${currentTransparency}%`;
+    if (transparencySlider && Number(transparencySlider.value) !== currentTransparency) {
+      transparencySlider.value = String(currentTransparency);
+    }
+
+    themeSwatches.forEach((sw) => {
+      const isAct = sw.dataset.theme === currentThemeId;
+      sw.classList.toggle("active", isAct);
+      if (sw.getAttribute("role") === "radio") {
+        sw.setAttribute("aria-checked", String(isAct));
+      }
+    });
+  }
+
+  themeSwatches.forEach((sw) => {
+    sw.addEventListener("click", (e) => {
+      e.stopPropagation();
+      applyNotchLook(sw.dataset.theme, currentTransparency);
+    });
+  });
+
+  if (transparencySlider) {
+    transparencySlider.addEventListener("input", (e) => {
+      e.stopPropagation();
+      applyNotchLook(currentThemeId, Number(transparencySlider.value));
+    });
+  }
+
+  applyNotchLook("midnight", 0);
+
+  // --------------------------------------------------------------------------
   // 6. Live Clocks (Hero Pill + Notch Pill + World Places)
   // --------------------------------------------------------------------------
   const heroTimeEl = document.getElementById("hero-pill-time");
