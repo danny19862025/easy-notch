@@ -651,7 +651,7 @@
               Linux (.tar.gz)
             </button>
             <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="distros">
-              Linux Audio Deps
+              Linux Dependencies
             </button>
             <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="source">
               Build from Source
@@ -711,7 +711,7 @@ tar -xzf EasyNotch-linux-x64.tar.gz
               </div>
               <ol class="install-steps" start="4">
                 <li>The notch appears at the top of your main screen. Open it later from the <strong>app menu</strong>, the <strong>tray icon</strong>, or by running <code>easy-notch</code>.</li>
-                <li>For the <strong>Volume Mixer</strong> and <strong>Focus noise</strong>, make sure the audio tools are installed (see the <em>Linux Audio Deps</em> tab).</li>
+                <li>For the <strong>Volume Mixer</strong> and <strong>Focus noise</strong>, make sure the audio tools are installed (see the <em>Linux Dependencies</em> tab, which also explains what each dependency is for).</li>
               </ol>
 
               <table class="distro-table">
@@ -750,7 +750,7 @@ tar -xzf EasyNotch-linux-x64.tar.gz
                 <ul>
                   <li><strong>Nothing appears:</strong> run <code>easy-notch</code> in a terminal to see errors, and check <code>echo $DISPLAY</code> prints something (XWayland is needed on Wayland: <code>xorg-xwayland</code> on Arch, <code>xwayland</code> elsewhere).</li>
                   <li><strong><code>easy-notch</code> not found:</strong> add <code>~/.local/bin</code> to your <code>PATH</code>, or log out and back in after the first install.</li>
-                  <li><strong>Missing library:</strong> on a minimal system install ICU, OpenSSL, fontconfig and the X11 libraries (<code>libx11</code>, <code>libxext</code>, <code>libxrandr</code>, <code>libxi</code>, <code>libxcursor</code>).</li>
+                  <li><strong>Missing library</strong> (<code>libicu</code>, <code>libssl</code>, <code>libX11</code>…): install the required packages from the <em>Linux Dependencies</em> tab.</li>
                   <li><strong>No tray icon on GNOME:</strong> enable the AppIndicator extension, or use <code>easy-notch --open settings</code>.</li>
                   <li><strong>Tiled on Sway / Hyprland / i3:</strong> add a float rule for window class <code>easy-notch</code>.</li>
                   <li><strong>Magnet auto-hide ignores a window:</strong> on Wayland it can only see X11/XWayland windows (most games, Steam, many Electron apps). On an X11 session it sees every window.</li>
@@ -766,11 +766,42 @@ tar -xzf EasyNotch-linux-x64.tar.gz
             </div>
 
             <div class="install-panel" data-install-panel="distros" role="tabpanel">
-              <p class="install-note">Optional audio tools for <strong>Volume Mixer</strong> and <strong>Focus noise</strong> (works with both PulseAudio and PipeWire):</p>
+              <p class="install-note">
+                The tarball is <strong>self-contained</strong>: it bundles the .NET runtime, Avalonia, SkiaSharp/HarfBuzz, the Inter font and
+                Material Icons. It only borrows a few standard pieces from your system, and a normal desktop install already has all
+                the required ones. Usually only the audio tools are missing.
+              </p>
+
+              <h4 class="install-subhead">Required <span>(present on every desktop install)</span></h4>
+              <table class="distro-table dep-table">
+                <thead><tr><th>Dependency</th><th>Used for</th></tr></thead>
+                <tbody>
+                  <tr><td><code>glibc</code> 2.27+, <code>libstdc++</code></td><td>The C/C++ runtime the bundled .NET and Skia run on.</td></tr>
+                  <tr><td>X11 or XWayland</td><td>The window system Easy Notch draws through. Wayland desktops (KDE, GNOME, Cinnamon, XFCE) ship XWayland by default.</td></tr>
+                  <tr><td><code>libX11</code>, <code>libXext</code>, <code>libXfixes</code>, <code>libXrandr</code>, <code>libXi</code>, <code>libXcursor</code></td><td>The window, click-through shape, clipboard notifications, screen layout &amp; scaling, input and cursors.</td></tr>
+                  <tr><td><code>fontconfig</code></td><td>System fonts for characters the bundled fonts lack (CJK, emoji in titles and notes).</td></tr>
+                  <tr><td>ICU (<code>libicu</code>)</td><td>Time zones, locale date/time formats and text handling.</td></tr>
+                  <tr><td>OpenSSL (<code>libssl</code>)</td><td>HTTPS for weather, place search, album art and update checks. Without it those stay offline.</td></tr>
+                </tbody>
+              </table>
+
+              <h4 class="install-subhead">Optional <span>(each adds a feature)</span></h4>
+              <table class="distro-table dep-table">
+                <thead><tr><th>Dependency</th><th>Gives you</th></tr></thead>
+                <tbody>
+                  <tr><td><code>pactl</code> (pulseaudio-utils / libpulse)</td><td><strong>Volume Mixer</strong>: master knob, per-app faders, speaker &amp; mic mute. Works with PulseAudio and PipeWire.</td></tr>
+                  <tr><td><code>pacat</code> or <code>pw-cat</code></td><td><strong>Focus noise</strong>: white, pink or brown noise.</td></tr>
+                  <tr><td><code>paplay</code> / <code>pw-play</code> + sound-theme-freedesktop</td><td>The chime when a focus or break phase ends.</td></tr>
+                  <tr><td>D-Bus session bus</td><td><strong>Now Playing</strong> via MPRIS and the <strong>tray icon</strong> (always present on desktops).</td></tr>
+                  <tr><td>AppIndicator extension (GNOME only)</td><td>The tray icon on GNOME. Built in on KDE, Cinnamon and XFCE.</td></tr>
+                  <tr><td><code>busctl</code> (systemd)</td><td>On KDE, keeps the notch on every virtual desktop and above windows.</td></tr>
+                  <tr><td><code>xdg-open</code> (xdg-utils)</td><td>Opening links and the <strong>Data folder</strong> button.</td></tr>
+                </tbody>
+              </table>
+
+              <h4 class="install-subhead">Usually all you need <span>(audio tools; check with <code>pactl info</code>)</span></h4>
               <table class="distro-table">
-                <thead>
-                  <tr><th>Distribution</th><th>Command</th></tr>
-                </thead>
+                <thead><tr><th>Distribution</th><th>Command</th></tr></thead>
                 <tbody>
                   <tr><td>Ubuntu, Mint, Pop!_OS, Debian</td><td><code>sudo apt install pulseaudio-utils</code></td></tr>
                   <tr><td>Fedora (Workstation, KDE)</td><td><code>sudo dnf install pulseaudio-utils</code></td></tr>
@@ -778,10 +809,36 @@ tar -xzf EasyNotch-linux-x64.tar.gz
                   <tr><td>openSUSE (Tumbleweed, Leap)</td><td><code>sudo zypper install pulseaudio-utils</code></td></tr>
                 </tbody>
               </table>
+
+              <details class="install-details">
+                <summary>Install everything (required + optional), e.g. on a minimal system</summary>
+                <p>Ubuntu / Mint / Pop!_OS / Debian (<code>icu-devtools</code> pulls in the right <code>libicuNN</code>):</p>
+                <div class="code-block">
+                  <button class="copy-btn" type="button">Copy</button>
+                  <pre>sudo apt install pulseaudio-utils sound-theme-freedesktop xdg-utils xwayland fontconfig openssl icu-devtools libx11-6 libxext6 libxfixes3 libxrandr2 libxi6 libxcursor1</pre>
+                </div>
+                <p>Fedora:</p>
+                <div class="code-block">
+                  <button class="copy-btn" type="button">Copy</button>
+                  <pre>sudo dnf install pulseaudio-utils sound-theme-freedesktop xdg-utils xorg-x11-server-Xwayland fontconfig openssl-libs libicu libX11 libXext libXfixes libXrandr libXi libXcursor</pre>
+                </div>
+                <p>Arch / Manjaro / EndeavourOS / CachyOS:</p>
+                <div class="code-block">
+                  <button class="copy-btn" type="button">Copy</button>
+                  <pre>sudo pacman -S --needed libpulse sound-theme-freedesktop xdg-utils xorg-xwayland fontconfig openssl icu libx11 libxext libxfixes libxrandr libxi libxcursor</pre>
+                </div>
+                <p>openSUSE:</p>
+                <div class="code-block">
+                  <button class="copy-btn" type="button">Copy</button>
+                  <pre>sudo zypper install pulseaudio-utils sound-theme-freedesktop xdg-utils xwayland fontconfig openssl icu libX11-6 libXext6 libXfixes3 libXrandr2 libXi6 libXcursor1</pre>
+                </div>
+              </details>
+
               <p class="install-note">GNOME only: the tray icon needs the AppIndicator extension (Ubuntu ships it on). Elsewhere install
                 <code>gnome-shell-extension-appindicator</code> with your package manager, log out and in, and turn it on in <strong>Extensions</strong>.</p>
               <div class="install-foot">
                 <span>On Sway, Hyprland, or i3: add a float rule for window class <code>easy-notch</code>.</span>
+                <a href="https://github.com/danny19862025/easy-notch#dependencies" target="_blank" rel="noopener noreferrer">Dependencies in the README &rarr;</a>
               </div>
             </div>
 

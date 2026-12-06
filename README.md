@@ -55,7 +55,7 @@ cd "$(mktemp -d)" \
 #### Step by step
 
 1. **Install the audio tools** for your distribution if you want the Volume Mixer and Focus noise (see
-   [Packages by distribution](#packages-by-distribution)). Most desktops already have them.
+   [Dependencies](#dependencies)). Most desktops already have them.
 2. **Download** `EasyNotch-linux-x64.tar.gz` from the
    [latest release](https://github.com/danny19862025/easy-notch/releases/latest) (under *Assets*).
 3. *(Optional)* **Check the download.** The release notes list its SHA-256; compare it with:
@@ -115,30 +115,57 @@ anything by itself). To update, download the new archive and run its `install.sh
 - **Nothing appears.** Run `easy-notch` from a terminal to see any error. Easy Notch needs X11 or XWayland:
   check that `echo $DISPLAY` prints something like `:0`. On a Wayland session without XWayland, install it
   (`xorg-xwayland` on Arch, `xwayland` on Debian/Ubuntu/Fedora/openSUSE).
-- **It complains about a missing library.** The app bundles .NET, but uses the system's basic libraries:
-  glibc, libstdc++, ICU, OpenSSL, fontconfig and the X11 client libraries. Any desktop install has them; on a
-  minimal one install `libicu`/`icu`, `openssl`, `fontconfig`, `libx11`, `libxext`, `libxrandr`, `libxi` and `libxcursor`
-  (package names vary slightly by distribution).
+- **It complains about a missing library** (e.g. `libicu`, `libssl`, `libX11`). Install the required
+  packages listed under [Dependencies](#dependencies); any desktop install already has them.
 - **No tray icon on GNOME.** Install and turn on the AppIndicator extension (see below), or open Settings with
   `easy-notch --open settings`.
 - **The window is tiled on Sway, Hyprland or i3.** Add a rule to float windows with class `easy-notch`.
-- **Volume Mixer is empty / Focus noise is silent.** Install the audio tools below and check `pactl info` works.
+- **Volume Mixer is empty / Focus noise is silent.** Install the audio tools (see [Dependencies](#dependencies)) and check `pactl info` works.
 - **Magnet auto-hide doesn't react to some windows.** On Wayland, Easy Notch can only see X11/XWayland windows,
   so it tucks away for those (most games, Steam, Electron apps run with X11) but not for native Wayland apps.
   On an X11 session it works for every window.
 
-#### Packages by distribution
+#### Dependencies
 
-Easy Notch runs without these, but the **Volume Mixer** and **Focus noise** need `pactl` and `pacat`
-(PulseAudio's tools, which also control PipeWire). Most desktops include them already; to check, run
-`pactl info`. On GNOME, the tray icon needs the AppIndicator extension.
+The tarball is **self-contained**: it bundles the .NET runtime, Avalonia (the UI toolkit), SkiaSharp/HarfBuzz
+(drawing and text), the Inter font and Material Icons, so you never install .NET. What it takes from your system:
+
+**Required** (already on every normal desktop install; only a minimal or server install may lack them):
+
+| Dependency | What Easy Notch uses it for |
+|---|---|
+| **glibc, libstdc++, libgcc** | The C/C++ runtime the bundled .NET and Skia are built against (glibc 2.27 or newer). |
+| **X11 or XWayland** | The window system Easy Notch draws through. On Wayland desktops it runs via XWayland, which KDE, GNOME, Cinnamon and XFCE ship by default. |
+| **libX11, libXext, libXfixes, libXrandr, libXi, libXcursor** | X11 client libraries: the window itself, the click-through shape (only the notch takes clicks), clipboard change notifications, screen layout and scaling, mouse/touch input and cursors. |
+| **fontconfig** | Finding system fonts for text the bundled fonts don't cover (e.g. CJK or emoji in song titles and notes). |
+| **ICU** (`libicu`) | Time zones, date/time formatting in your locale, and text handling. |
+| **OpenSSL** (`libssl`) | HTTPS for the weather forecast, place search, album art and the update check. Without it those show as offline; everything else works. |
+
+**Optional** (each adds a feature; Easy Notch runs fine without them):
+
+| Dependency | Gives you | Without it |
+|---|---|---|
+| **`pactl`** (pulseaudio-utils / libpulse) | The **Volume Mixer**: master volume, per-app faders, speaker and mic mute, output name. Works with PulseAudio and PipeWire (`pipewire-pulse`). | The Mixer page shows no volume (a dash) and no apps. |
+| **`pacat`** (same package) or **`pw-cat`** (PipeWire) | **Focus noise**: white, pink or brown noise streamed to your speakers. | Noise stays silent. |
+| **`paplay`** or **`pw-play`** + **sound-theme-freedesktop** | The chime at the end of a focus or break phase. | No chime (the notch still opens to tell you). |
+| **D-Bus session bus** (always present on desktops) | **Now Playing** via MPRIS (Spotify, Firefox, Chrome, VLC, mpv…) and the **tray icon** (StatusNotifierItem). | No Now Playing or tray icon. |
+| **AppIndicator extension** (GNOME only) | Shows the tray icon on GNOME. KDE, Cinnamon and XFCE have it built in. | Open Easy Notch from the app menu or `easy-notch --open settings`. |
+| **`busctl`** (systemd) | On KDE Plasma, asks KWin to keep the notch on every virtual desktop and above other windows. | On KDE with several virtual desktops, the notch may stay on one desktop. |
+| **`xdg-open`** (xdg-utils) | Opening links from the clipboard and About page, and the **Data folder** button. | Those buttons do nothing. |
+
+Install everything (required + optional) for your distribution:
 
 | Distribution | Command |
 |---|---|
-| **Ubuntu, Linux Mint, Pop!_OS, Zorin, elementary, Debian** | `sudo apt install pulseaudio-utils` |
-| **Fedora** (Workstation, KDE) | `sudo dnf install pulseaudio-utils` |
-| **Arch, Manjaro, EndeavourOS, CachyOS** | `sudo pacman -S --needed libpulse` |
-| **openSUSE** (Tumbleweed, Leap) | `sudo zypper install pulseaudio-utils` |
+| **Ubuntu, Linux Mint, Pop!_OS, Zorin, elementary, Debian** | `sudo apt install pulseaudio-utils sound-theme-freedesktop xdg-utils xwayland fontconfig openssl icu-devtools libx11-6 libxext6 libxfixes3 libxrandr2 libxi6 libxcursor1` |
+| **Fedora** (Workstation, KDE) | `sudo dnf install pulseaudio-utils sound-theme-freedesktop xdg-utils xorg-x11-server-Xwayland fontconfig openssl-libs libicu libX11 libXext libXfixes libXrandr libXi libXcursor` |
+| **Arch, Manjaro, EndeavourOS, CachyOS** | `sudo pacman -S --needed libpulse sound-theme-freedesktop xdg-utils xorg-xwayland fontconfig openssl icu libx11 libxext libxfixes libxrandr libxi libxcursor` |
+| **openSUSE** (Tumbleweed, Leap) | `sudo zypper install pulseaudio-utils sound-theme-freedesktop xdg-utils xwayland fontconfig openssl icu libX11-6 libXext6 libXfixes3 libXrandr2 libXi6 libXcursor1` |
+
+On a normal desktop only the first package (the audio tools) is usually missing, so this is enough:
+`sudo apt install pulseaudio-utils`, `sudo dnf install pulseaudio-utils`, `sudo pacman -S --needed libpulse`
+or `sudo zypper install pulseaudio-utils`. To check: `pactl info` should print your sound server.
+(On Debian/Ubuntu, `icu-devtools` is just an easy way to pull in the right `libicuNN` version for your release.)
 
 Notes for each desktop:
 

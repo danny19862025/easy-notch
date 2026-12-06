@@ -1879,3 +1879,8 @@ code, pre {
     animation: none !important;
   }
 }
+
+.dep-table td:first-child { width: 38%; color: var(--fg); }
+.dep-table td { vertical-align: top; color: var(--sub); }
+.dep-table td code { white-space: nowrap; }
+.install-details .code-block pre { white-space: pre-wrap; word-break: break-word; }
