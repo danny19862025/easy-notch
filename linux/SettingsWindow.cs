@@ -2,7 +2,7 @@ using EasyNotch.Pages;
 
 namespace EasyNotch;
 
-/// <summary>Settings in a normal, movable window (dark, matching the notch).</summary>
+/// <summary>Settings in a normal, movable window (in the notch's theme).</summary>
 public sealed class SettingsWindow : Window
 {
     public SettingsWindow(SettingsPage page)
@@ -13,7 +13,7 @@ public sealed class SettingsWindow : Window
         MinWidth = 520;
         MinHeight = 360;
         WindowStartupLocation = WindowStartupLocation.CenterScreen;
-        Background = Res.Brush("IslandBg");
+        Background = Res.Brush("SolidBg");
         Icon = App.AppIcon;
 
         var header = new StackPanel { Margin = new Thickness(0, 0, 0, 16) };

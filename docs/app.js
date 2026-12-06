@@ -663,6 +663,23 @@
     });
   });
 
+  // "#install-linux" (hero button, shared links) opens the Linux tab of the install box.
+  const openInstallTabFromHash = (e) => {
+    if (location.hash !== "#install-linux") return;
+    e?.preventDefault?.();
+    document.querySelector('[data-install-tab="linux"]')?.click();
+    document.getElementById("install")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+  window.addEventListener("hashchange", openInstallTabFromHash);
+  document.querySelectorAll('a[href="#install-linux"]').forEach((a) =>
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      if (location.hash === "#install-linux") openInstallTabFromHash();
+      else location.hash = "install-linux";
+    })
+  );
+  openInstallTabFromHash();
+
   document.querySelectorAll(".copy-btn").forEach((btn) => {
     btn.addEventListener("click", async () => {
       const code = btn.closest(".code-block")?.querySelector("pre")?.innerText;

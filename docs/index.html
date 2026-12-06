@@ -115,6 +115,9 @@
             </svg>
             Download v0.2.4
           </a>
+          <a class="btn btn-glass btn-lg" href="#install-linux">
+            Linux install
+          </a>
           <a class="btn btn-glass btn-lg" href="#reveal-story">
             Experience the Reveal
           </a>
@@ -617,9 +620,10 @@
               Tested on KDE Plasma 6 (Wayland) and ready for GNOME, Cinnamon, XFCE, Hyprland, and Sway.
             </p>
             <ul class="os-list">
+              <li>Same six live themes, transparency slider, page icons and magnet auto-hide as Windows</li>
               <li>MPRIS D-Bus integration with automatic album art fetching</li>
               <li>PulseAudio &amp; PipeWire per-app faders via <code>pactl</code> and live noise via <code>pacat</code></li>
-              <li>Per-user install to <code>~/.local/opt/easy-notch</code> with zero <code>sudo</code> needed</li>
+              <li>One-command install from a self-contained <code>.tar.gz</code> to <code>~/.local/opt/easy-notch</code>, zero <code>sudo</code> needed</li>
               <li>Works out of the box on immutable distros like Fedora Silverblue &amp; Bazzite</li>
             </ul>
           </article>
@@ -678,17 +682,84 @@ EasyNotch.exe --theme ocean --transparency 0.35</pre>
               </div>
             </div>
 
-            <div class="install-panel" data-install-panel="linux" role="tabpanel">
-              <p class="install-note">Installs per-user under <code>~/.local/opt/easy-notch</code> with menu entry and login autostart.</p>
+            <div class="install-panel" data-install-panel="linux" role="tabpanel" id="install-linux">
+              <p class="install-note">
+                64-bit (x86-64) Linux with X11, or Wayland with XWayland (KDE Plasma, GNOME, Cinnamon, XFCE…).
+                Self-contained: <strong>no .NET install and no <code>sudo</code></strong>. Everything goes into your home folder.
+              </p>
+
+              <h4 class="install-subhead">Quick install <span>(downloads the latest release, installs and starts it)</span></h4>
+              <div class="code-block">
+                <button class="copy-btn" type="button">Copy</button>
+                <pre>cd "$(mktemp -d)" \
+  &amp;&amp; curl -fLO https://github.com/danny19862025/easy-notch/releases/latest/download/EasyNotch-linux-x64.tar.gz \
+  &amp;&amp; tar -xzf EasyNotch-linux-x64.tar.gz \
+  &amp;&amp; ./EasyNotch-linux-x64/install.sh</pre>
+              </div>
+
+              <h4 class="install-subhead">Or step by step</h4>
+              <ol class="install-steps">
+                <li><strong>Download</strong> <a href="https://github.com/danny19862025/easy-notch/releases/latest/download/EasyNotch-linux-x64.tar.gz">EasyNotch-linux-x64.tar.gz</a> (about 40&nbsp;MB) from the latest release.</li>
+                <li><em>Optional:</em> check it with <code>sha256sum EasyNotch-linux-x64.tar.gz</code> against the SHA-256 in the release notes.</li>
+                <li><strong>Unpack and run the installer</strong> in a terminal:</li>
+              </ol>
               <div class="code-block">
                 <button class="copy-btn" type="button">Copy</button>
                 <pre>cd ~/Downloads
 tar -xzf EasyNotch-linux-x64.tar.gz
 ./EasyNotch-linux-x64/install.sh</pre>
               </div>
+              <ol class="install-steps" start="4">
+                <li>The notch appears at the top of your main screen. Open it later from the <strong>app menu</strong>, the <strong>tray icon</strong>, or by running <code>easy-notch</code>.</li>
+                <li>For the <strong>Volume Mixer</strong> and <strong>Focus noise</strong>, make sure the audio tools are installed (see the <em>Linux Audio Deps</em> tab).</li>
+              </ol>
+
+              <table class="distro-table">
+                <thead><tr><th>Installer option</th><th>What it does</th></tr></thead>
+                <tbody>
+                  <tr><td><em>(none)</em></td><td>Install or upgrade, start at login, and start it now</td></tr>
+                  <tr><td><code>--no-autostart</code></td><td>Don't start at login (also a switch in Settings)</td></tr>
+                  <tr><td><code>--no-start</code></td><td>Install without starting it now</td></tr>
+                </tbody>
+              </table>
+
+              <details class="install-details">
+                <summary>What gets installed</summary>
+                <ul>
+                  <li><code>~/.local/opt/easy-notch/</code>: the app (one <code>easy-notch</code> file), licences, <code>uninstall.sh</code></li>
+                  <li><code>~/.local/bin/easy-notch</code>: terminal command</li>
+                  <li><code>~/.local/share/applications/easy-notch.desktop</code> and an icon: app-menu entry</li>
+                  <li><code>~/.config/autostart/easy-notch.desktop</code>: start at login</li>
+                  <li><code>~/.local/share/easy-notch/</code>: your notes, clipboard history and settings</li>
+                </ul>
+              </details>
+              <details class="install-details">
+                <summary>Update &amp; uninstall</summary>
+                <p>To update, run the quick install again, or download the new archive and run its <code>install.sh</code>. It closes the running copy and keeps your notes and settings. The About page tells you when a new version is out.</p>
+                <div class="code-block">
+                  <button class="copy-btn" type="button">Copy</button>
+                  <pre># Remove the app, keep notes, clipboard and settings
+~/.local/opt/easy-notch/uninstall.sh
+
+# Also delete notes, clipboard and settings
+~/.local/opt/easy-notch/uninstall.sh --purge</pre>
+                </div>
+              </details>
+              <details class="install-details">
+                <summary>Troubleshooting</summary>
+                <ul>
+                  <li><strong>Nothing appears:</strong> run <code>easy-notch</code> in a terminal to see errors, and check <code>echo $DISPLAY</code> prints something (XWayland is needed on Wayland: <code>xorg-xwayland</code> on Arch, <code>xwayland</code> elsewhere).</li>
+                  <li><strong><code>easy-notch</code> not found:</strong> add <code>~/.local/bin</code> to your <code>PATH</code>, or log out and back in after the first install.</li>
+                  <li><strong>Missing library:</strong> on a minimal system install ICU, OpenSSL, fontconfig and the X11 libraries (<code>libx11</code>, <code>libxext</code>, <code>libxrandr</code>, <code>libxi</code>, <code>libxcursor</code>).</li>
+                  <li><strong>No tray icon on GNOME:</strong> enable the AppIndicator extension, or use <code>easy-notch --open settings</code>.</li>
+                  <li><strong>Tiled on Sway / Hyprland / i3:</strong> add a float rule for window class <code>easy-notch</code>.</li>
+                  <li><strong>Magnet auto-hide ignores a window:</strong> on Wayland it can only see X11/XWayland windows (most games, Steam, many Electron apps). On an X11 session it sees every window.</li>
+                </ul>
+              </details>
+
               <div class="install-foot">
-                <span>Pass <code>--no-autostart</code> to skip login launch. Uninstall with <code>~/.local/opt/easy-notch/uninstall.sh</code>.</span>
-                <a class="btn btn-primary btn-sm" href="https://github.com/danny19862025/easy-notch/releases/latest" target="_blank" rel="noopener noreferrer">
+                <span>Full guide with every distribution: <a href="https://github.com/danny19862025/easy-notch#linux" target="_blank" rel="noopener noreferrer">README &rarr; Linux</a></span>
+                <a class="btn btn-primary btn-sm" href="https://github.com/danny19862025/easy-notch/releases/latest/download/EasyNotch-linux-x64.tar.gz">
                   Download Linux Tarball &rarr;
                 </a>
               </div>
@@ -707,6 +778,8 @@ tar -xzf EasyNotch-linux-x64.tar.gz
                   <tr><td>openSUSE (Tumbleweed, Leap)</td><td><code>sudo zypper install pulseaudio-utils</code></td></tr>
                 </tbody>
               </table>
+              <p class="install-note">GNOME only: the tray icon needs the AppIndicator extension (Ubuntu ships it on). Elsewhere install
+                <code>gnome-shell-extension-appindicator</code> with your package manager, log out and in, and turn it on in <strong>Extensions</strong>.</p>
               <div class="install-foot">
                 <span>On Sway, Hyprland, or i3: add a float rule for window class <code>easy-notch</code>.</span>
               </div>

@@ -20,6 +20,19 @@ public partial class SettingsPage : UserControl, IPage
         ["about"] = "About",
     };
 
+    /// <summary>Each page's icon (Material Icons), shown in the notch's pager.</summary>
+    public static readonly Dictionary<string, string> PageIcons = new()
+    {
+        ["clock"] = "\ue8b5",     // schedule
+        ["weather"] = "\ue430",   // wb_sunny
+        ["media"] = "\ue405",     // music_note
+        ["focus"] = "\ue425",     // timer
+        ["notes"] = "\uf1fc",     // sticky_note_2
+        ["clipboard"] = "\ue14f", // content_paste
+        ["mixer"] = "\ue429",     // tune
+        ["about"] = "\ue88e",     // info
+    };
+
     readonly PageContext _ctx;
     readonly DispatcherTimer _searchDelay = new() { Interval = TimeSpan.FromMilliseconds(400) };
     int _searchVersion;
@@ -32,6 +45,7 @@ public partial class SettingsPage : UserControl, IPage
         InitializeComponent();
         _ctx = ctx;
         _searchDelay.Tick += async (_, _) => { _searchDelay.Stop(); await SearchPlaces(); };
+        TransparencySlider.PropertyChanged += (_, e) => { if (e.Property == Avalonia.Controls.Primitives.RangeBase.ValueProperty) Transparency_Changed(TransparencySlider.Value); };
         DataNote.Text = $"Notes, clipboard and settings stay on this computer, in {Settings.Dir.Replace(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "~")}.";
     }
 
@@ -41,17 +55,83 @@ public partial class SettingsPage : UserControl, IPage
         BuildPlaces();
         Startup.IsChecked = LinuxDesktop.StartsAtLogin;
         Tuck.IsChecked = _ctx.Settings.TuckOverFullScreen;
+        Magnet.IsChecked = _ctx.Settings.AutoHideWhenCovered;
         AutoUpdate.IsChecked = _ctx.Settings.CheckForUpdates;
         ShowUnit();
+        BuildThemes();
+        _loadingTransparency = true;
+        TransparencySlider.Value = Math.Round(Themes.Transparency * 100);
+        _loadingTransparency = false;
+        TransparencyValue.Text = $"{TransparencySlider.Value:0}%";
+    }
+
+    // ------------------------------------------------------------ look
+
+    bool _loadingTransparency;
+
+    /// <summary>One round swatch per theme: its background with an accent dot; the chosen one has a ring.</summary>
+    void BuildThemes()
+    {
+        ThemeSwatches.Children.Clear();
+        var current = Themes.Current; // what's actually showing (a --theme preview may differ from the saved one)
+        ThemeName.Text = current.Name;
+        foreach (var t in Themes.All)
+        {
+            bool on = t.Id == current.Id;
+            var face = new Grid { Width = 30, Height = 30 };
+            face.Children.Add(new Avalonia.Controls.Shapes.Ellipse
+            {
+                Fill = new ImmutableSolidColorBrush(t["IslandBg"]), Stroke = new ImmutableSolidColorBrush(t["IslandEdge"]), StrokeThickness = 1,
+            });
+            face.Children.Add(new Avalonia.Controls.Shapes.Ellipse
+            {
+                Width = 10, Height = 10, Fill = new ImmutableSolidColorBrush(t["Accent"]),
+                HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
+            });
+            var ring = new Border
+            {
+                Width = 38, Height = 38, CornerRadius = new CornerRadius(19), Margin = new Thickness(0, 0, 4, 4),
+                BorderThickness = new Thickness(2), BorderBrush = on ? Res.Brush("Fg") : Brushes.Transparent,
+                Background = Brushes.Transparent, Child = face, Cursor = new Avalonia.Input.Cursor(Avalonia.Input.StandardCursorType.Hand),
+            };
+            ToolTip.SetTip(ring, t.Name);
+            string id = t.Id;
+            ring.PointerReleased += (_, _) =>
+            {
+                _ctx.Settings.Theme = id;
+                _ctx.Settings.Save();
+                Themes.Apply(id, _ctx.Settings.Transparency);
+                BuildThemes();
+                ShowUnit();
+            };
+            ThemeSwatches.Children.Add(ring);
+        }
+    }
+
+    void Transparency_Changed(double value)
+    {
+        if (_loadingTransparency) return;
+        double t = Math.Round(value) / 100;
+        TransparencyValue.Text = $"{t * 100:0}%";
+        if (Math.Abs(t - _ctx.Settings.Transparency) < 0.001 && Math.Abs(t - Themes.Transparency) < 0.001) return;
+        _ctx.Settings.Transparency = t;
+        _ctx.Settings.Save();
+        Themes.Apply(_ctx.Settings.Theme, t);
+    }
+
+    void Magnet_Click(object? sender, RoutedEventArgs e)
+    {
+        _ctx.Settings.AutoHideWhenCovered = Magnet.IsChecked == true;
+        _ctx.Settings.Save();
     }
 
     void ShowUnit()
     {
         bool f = _ctx.Weather.Unit == "F";
         UnitC.Background = Res.Brush(f ? "FieldBg" : "Accent");
-        UnitC.Foreground = f ? Res.Brush("Fg") : new ImmutableSolidColorBrush(Color.FromRgb(0x0B, 0x0B, 0x0C));
+        UnitC.Foreground = f ? Res.Brush("Fg") : Res.Brush("OnAccent");
         UnitF.Background = Res.Brush(f ? "Accent" : "FieldBg");
-        UnitF.Foreground = f ? new ImmutableSolidColorBrush(Color.FromRgb(0x0B, 0x0B, 0x0C)) : Res.Brush("Fg");
+        UnitF.Foreground = f ? Res.Brush("OnAccent") : Res.Brush("Fg");
     }
 
     async void UnitC_Click(object? sender, RoutedEventArgs e) { var t = _ctx.Weather.SetUnitAsync("C"); ShowUnit(); await t; }

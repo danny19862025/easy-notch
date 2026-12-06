@@ -84,8 +84,11 @@ public partial class IslandWindow : Window
         AddHandler(KeyDownEvent, OnKey, RoutingStrategies.Tunnel);
         Notch.AddHandler(PointerWheelChangedEvent, OnWheel, RoutingStrategies.Bubble, handledEventsToo: true);
         Notch.PointerReleased += Notch_Click;
-        Notch.PointerEntered += (_, _) => { _hovering = true; if (_tucked) UpdateCompact(force: true); };
-        Notch.PointerExited += (_, _) => { _hovering = false; if (_tucked) UpdateCompact(force: true); };
+        // The magnet poll decides when a tucked notch is revealed; these just react sooner.
+        // (XQueryPointer isn't kept current under XWayland, so the window's own pointer events are the source.)
+        PointerEntered += (_, e) => { _pointer = e.GetPosition(this); CheckMagnet(); };
+        PointerMoved += (_, e) => { _pointer = e.GetPosition(this); if (_tucked) CheckMagnet(); };
+        PointerExited += (_, _) => { _pointer = null; CheckMagnet(); };
         Handle.PointerReleased += (_, e) => { Collapse(); e.Handled = true; };
         Notch.PropertyChanged += (_, e) => { if (e.Property == BoundsProperty) UpdateInputRegion(); };
         Screens.Changed += (_, _) => Dispatcher.UIThread.Post(Reposition);
@@ -96,6 +99,9 @@ public partial class IslandWindow : Window
         _weather.Changed += () => UpdateCompact();
         _focus.PhaseEnded += _ => { if (!_expanded && IsOn("focus")) Expand("focus"); };
         _tick.Tick += (_, _) => OnTick();
+        _magnet.Tick += (_, _) => CheckMagnet();
+        _magnet.Start();
+        Themes.Changed += OnThemeChanged;
 
         BuildOrder();
         _current = _order.FirstOrDefault() ?? "about";
@@ -122,14 +128,40 @@ public partial class IslandWindow : Window
     void UpdateInputRegion()
     {
         double s = RenderScaling;
+        if (_tucked && !_hovering && !_expanded)
+        {
+            // Tucked: a thin strip along the top edge, wider than the notch, so touching the edge near it pulls it out.
+            var (left, right) = MagnetZone();
+            LinuxDesktop.SetInputRegion(this, new PixelRect((int)Math.Floor((left - MagnetGrab) * s), 0,
+                (int)Math.Ceiling((right - left + 2 * MagnetGrab) * s), (int)Math.Ceiling(MagnetEdge * s)));
+            return;
+        }
         var r = Notch.Bounds;
         int height = (int)Math.Ceiling(Math.Max(r.Height, 6) * s); // a tucked notch is a thin line; keep it easy to hover
         LinuxDesktop.SetInputRegion(this, new PixelRect((int)Math.Floor(r.X * s), (int)Math.Floor(r.Y * s), (int)Math.Ceiling(r.Width * s), height));
     }
 
+    /// <summary>
+    /// Brushes change color in place (Services/Themes.cs), so most of the UI follows by itself;
+    /// redraw what paints its own colors (knob, faders, weather icons) and rebuild the current page.
+    /// </summary>
+    void OnThemeChanged()
+    {
+        BuildDots();
+        if (_expanded) _pages[_current].Page.OnShown();
+        UpdateCompact(force: true);
+        foreach (var page in _pages.Values) Redraw(page.View);
+        Notch.InvalidateVisual();
+
+        static void Redraw(Visual v)
+        {
+            v.InvalidateVisual();
+            foreach (var child in v.GetVisualChildren()) Redraw(child);
+        }
+    }
+
     void OnTick()
     {
-        CheckFullScreen();
         if (_expanded) _pages[_current].Page.OnTick();
         else if (!_focus.IsRunning) UpdateCompact(); // keeps the compact clock current
     }
@@ -152,12 +184,30 @@ public partial class IslandWindow : Window
     void BuildDots()
     {
         Dots.Children.Clear();
+        // One small icon per page (clock, weather, music…); the current page is lit
+        // and sits on a soft pill, the others are dimmed until hovered.
+        // Icons shrink a little when there are many pages so they always fit.
+        double size = _order.Count > 7 ? 15 : 16;
+        double step = _order.Count > 7 ? 23 : 26;
         foreach (var id in _order)
         {
             bool on = id == _current;
-            var dot = new Ellipse { Width = 6, Height = 6, Margin = new Thickness(0, 4, 0, 4), Fill = Res.Brush(on ? "Fg" : "Faint") };
-            // A larger invisible hit target around each dot.
-            var hit = new Border { Background = Brushes.Transparent, Padding = new Thickness(5, 0, 5, 0), Child = dot, Cursor = Hand };
+            var icon = new TextBlock
+            {
+                Text = SettingsPage.PageIcons[id], FontFamily = Res.Icons, FontSize = size,
+                Foreground = Res.Brush(on ? "Fg" : "Faint"),
+                HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center, VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center,
+            };
+            var hit = new Border
+            {
+                Width = 28, Height = step - 2, Margin = new Thickness(0, 1, 0, 1), CornerRadius = new CornerRadius(8),
+                Background = on ? Res.Brush("Press") : Brushes.Transparent, Child = icon, Cursor = Hand,
+            };
+            if (!on)
+            {
+                hit.PointerEntered += (_, _) => icon.Foreground = Res.Brush("Sub");
+                hit.PointerExited += (_, _) => icon.Foreground = Res.Brush("Faint");
+            }
             ToolTip.SetTip(hit, SettingsPage.PageNames[id]);
             string target = id;
             hit.PointerReleased += (_, e) => { GoTo(target); e.Handled = true; };
@@ -283,12 +333,62 @@ public partial class IslandWindow : Window
         if (e.InitialPressMouseButton == MouseButton.Left && !_expanded) Expand();
     }
 
-    // ---------------------------------------------------------------- full-screen tuck
+    // ---------------------------------------------------------------- magnet auto-hide
+    //
+    // The notch tucks itself into a thin line at the top edge when the window you're using
+    // overlaps its spot (a maximized window, one dragged to the top) or is full screen.
+    // Bringing the mouse to the top edge near it pulls it back out like a magnet; it tucks
+    // away again shortly after the mouse leaves. Same behaviour as the Windows app; on Wayland
+    // it sees X11 / XWayland windows only (see LinuxDesktop.TryGetActiveWindow).
 
-    void CheckFullScreen()
+    const double MagnetGrab = 140, MagnetEdge = 4;
+    readonly DispatcherTimer _magnet = new() { Interval = TimeSpan.FromMilliseconds(120) };
+    DateTime _lastNear;
+    Point? _pointer; // window units, while the mouse is over the notch's input area
+
+    /// <summary>Left and right edge (window units) of the notch's compact spot.</summary>
+    (double Left, double Right) MagnetZone()
     {
-        bool full = _settings.TuckOverFullScreen && !_expanded && LinuxDesktop.ActiveWindowIsFullScreen(this);
-        if (full != _tucked) { _tucked = full; UpdateCompact(force: true); }
+        double half = Math.Max(_compactW, 170) / 2 + NotchBorder.Shoulder;
+        return (Bounds.Width / 2 - half, Bounds.Width / 2 + half);
+    }
+
+    void CheckMagnet()
+    {
+        if (_expanded) return;
+        double s = RenderScaling;
+        var (left, right) = MagnetZone();
+
+        // 1) Is the window being used covering that spot (or full screen)?
+        bool covered = false;
+        if ((_settings.TuckOverFullScreen || _settings.AutoHideWhenCovered) && LinuxDesktop.TryGetActiveWindow(this, out var r, out bool full))
+        {
+            var zone = new PixelRect(Position.X + (int)(left * s), Position.Y, (int)((right - left) * s), (int)((CompactH + 4) * s));
+            var screen = Screens.ScreenFromPoint(Position) ?? Screens.Primary;
+            bool sameScreen = screen is null || screen.Bounds.Intersects(r);
+            bool overlaps = r.Intersects(zone);
+            covered = sameScreen && ((full && _settings.TuckOverFullScreen) || (overlaps && _settings.AutoHideWhenCovered));
+        }
+
+        // 2) Is the mouse pulling it out? Touching the top edge near it reveals; staying
+        //    over the revealed notch keeps it out; it tucks back ~0.4 s after leaving.
+        bool near = false;
+        if (covered && _pointer is { } p)
+        {
+            bool atEdge = p.Y <= MagnetEdge + 1 && p.X >= left - MagnetGrab && p.X <= right + MagnetGrab;
+            bool overNotch = p.X >= left - 12 && p.X <= right + 12 && p.Y <= CompactH + 10;
+            near = atEdge || (_hovering && overNotch);
+            if (near) _lastNear = DateTime.UtcNow;
+        }
+        bool reveal = near || (_hovering && covered && (DateTime.UtcNow - _lastNear).TotalMilliseconds < 400);
+
+        if (covered != _tucked || reveal != _hovering)
+        {
+            _tucked = covered;
+            _hovering = reveal;
+            UpdateCompact(force: true);
+            UpdateInputRegion();
+        }
     }
 
     // ---------------------------------------------------------------- compact view

@@ -13,11 +13,12 @@ public sealed class WeatherIcon : Control
     public bool IsNight { get => GetValue(IsNightProperty); set => SetValue(IsNightProperty, value); }
 
     static readonly IBrush Sun = Solid(0xFC, 0xD3, 0x4D);
-    static readonly IBrush Moon = Solid(0xE5, 0xE7, 0xEB);
-    static readonly IBrush Cloud = Solid(0xE5, 0xE7, 0xEB);
-    static readonly IBrush CloudBack = Solid(0x9C, 0xA3, 0xAF);
+    // Clouds, snow and the moon must contrast with the background, so they follow the theme.
+    static IBrush Moon => Res.Brush("Moon");
+    static IBrush Cloud => Res.Brush("Cloud");
+    static IBrush CloudBack => Res.Brush("CloudBack");
     static readonly IBrush Rain = Solid(0x7D, 0xD3, 0xFC);
-    static readonly IBrush Snow = Solid(0xF5, 0xF5, 0xF7);
+    static IBrush Snow => Res.Brush("Snow");
     static readonly IBrush Bolt = Solid(0xFC, 0xD3, 0x4D);
 
     static IBrush Solid(byte r, byte g, byte b) => new ImmutableSolidColorBrush(Color.FromRgb(r, g, b));

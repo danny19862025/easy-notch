@@ -29,6 +29,12 @@ public sealed class Settings
     public int BreakMinutes { get; set; } = 5;
     public string Noise { get; set; } = "off";
     public bool TuckOverFullScreen { get; set; } = true;
+    /// <summary>Tuck into a thin line when the window in use overlaps the notch; the mouse at the top edge pulls it back out.</summary>
+    public bool AutoHideWhenCovered { get; set; } = true;
+    /// <summary>Color theme id (see Themes.All).</summary>
+    public string Theme { get; set; } = Themes.DefaultId;
+    /// <summary>How see-through the notch background is, 0 (solid) to 0.7.</summary>
+    public double Transparency { get; set; }
     /// <summary>"pomodoro": focus then break, repeating. "zen": one focus session.</summary>
     public string FocusMode { get; set; } = "pomodoro";
     public bool ClipboardPaused { get; set; }
@@ -40,9 +46,9 @@ public sealed class Settings
     public WeatherPlace? WeatherPlace { get; set; }
     /// <summary>Set once "Start when I log in" has been switched on by default, so turning it off sticks.</summary>
     public bool StartupDefaulted { get; set; }
-    /// <summary>Check GitHub for a newer release (at most once a day).</summary>
     /// <summary>Weather temperature unit: "C" or "F". Starts from the system region.</summary>
     public string TempUnit { get; set; } = System.Globalization.RegionInfo.CurrentRegion.IsMetric ? "C" : "F";
+    /// <summary>Check GitHub for a newer release (at most once a day).</summary>
     public bool CheckForUpdates { get; set; } = true;
     public DateTime LastUpdateCheck { get; set; }
 
@@ -93,6 +99,7 @@ public sealed class Settings
             s.Save();
         }
         if (s.TempUnit is not ("C" or "F")) s.TempUnit = System.Globalization.RegionInfo.CurrentRegion.IsMetric ? "C" : "F";
+        s.Transparency = double.IsFinite(s.Transparency) ? Math.Clamp(s.Transparency, 0, 0.7) : 0;
         s.FocusMinutes = Math.Clamp(s.FocusMinutes, 1, 180);
         s.BreakMinutes = Math.Clamp(s.BreakMinutes, 1, 60);
         return s;

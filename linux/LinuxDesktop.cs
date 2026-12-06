@@ -5,7 +5,7 @@ namespace EasyNotch;
 
 /// <summary>
 /// Linux desktop integration: X11 window hints (Avalonia runs through X11 / XWayland),
-/// the click-through input shape, full-screen detection, XDG autostart and opening things.
+/// the click-through input shape, the active window (magnet auto-hide), XDG autostart and opening things.
 /// Everything fails quietly: without X11 extensions the notch still works, just with fewer niceties.
 /// </summary>
 internal static class LinuxDesktop
@@ -21,6 +21,10 @@ internal static class LinuxDesktop
     [DllImport("libX11.so.6")]
     static extern int XGetWindowProperty(IntPtr display, IntPtr window, IntPtr property, IntPtr offset, IntPtr length, bool delete,
         IntPtr reqType, out IntPtr actualType, out int actualFormat, out IntPtr items, out IntPtr bytesAfter, out IntPtr data);
+    [DllImport("libX11.so.6")]
+    static extern int XGetGeometry(IntPtr display, IntPtr drawable, out IntPtr root, out int x, out int y, out uint width, out uint height, out uint border, out uint depth);
+    [DllImport("libX11.so.6")]
+    static extern bool XTranslateCoordinates(IntPtr display, IntPtr src, IntPtr dest, int srcX, int srcY, out int destX, out int destY, out IntPtr child);
     [DllImport("libXext.so.6")] static extern void XShapeCombineRectangles(IntPtr display, IntPtr window, int kind, int x, int y, ref XRectangle rect, int count, int operation, int ordering);
 
     [StructLayout(LayoutKind.Sequential)]
@@ -143,22 +147,35 @@ internal static class LinuxDesktop
     }
 
     /// <summary>
-    /// True while another window is active and full screen (games, videos, presentations).
-    /// Works for X11 / XWayland apps; on Wayland, KDE and GNOME already stack an active
-    /// full-screen window above the notch.
+    /// Where the active window is (screen pixels) and whether it is full screen, for the magnet
+    /// auto-hide. Ignores Easy Notch's own windows, minimized windows, the desktop and panels.
+    /// Sees X11 / XWayland windows only: on Wayland, native Wayland apps aren't visible to X11.
     /// </summary>
-    internal static bool ActiveWindowIsFullScreen(Window self)
+    internal static bool TryGetActiveWindow(Window self, out PixelRect rect, out bool fullScreen)
     {
+        rect = default;
+        fullScreen = false;
         IntPtr d = Connection();
         if (d == IntPtr.Zero) return false;
         try
         {
             IntPtr root = XDefaultRootWindow(d);
             var active = Longs(d, root, XInternAtom(d, "_NET_ACTIVE_WINDOW", false), 1);
-            if (active.Length == 0 || active[0] == 0 || (IntPtr)active[0] == Xid(self)) return false;
-            var state = Longs(d, (IntPtr)active[0], XInternAtom(d, "_NET_WM_STATE", false), 32);
-            long full = XInternAtom(d, "_NET_WM_STATE_FULLSCREEN", false);
-            return state.Contains(full);
+            if (active.Length == 0 || active[0] == 0) return false;
+            var w = (IntPtr)active[0];
+            if (w == Xid(self)) return false;
+            var pid = Longs(d, w, XInternAtom(d, "_NET_WM_PID", false), 1);
+            if (pid.Length == 1 && pid[0] == Environment.ProcessId) return false;
+            var types = Longs(d, w, XInternAtom(d, "_NET_WM_WINDOW_TYPE", false), 16);
+            if (types.Contains(XInternAtom(d, "_NET_WM_WINDOW_TYPE_DESKTOP", false)) || types.Contains(XInternAtom(d, "_NET_WM_WINDOW_TYPE_DOCK", false)))
+                return false;
+            var state = Longs(d, w, XInternAtom(d, "_NET_WM_STATE", false), 32);
+            if (state.Contains(XInternAtom(d, "_NET_WM_STATE_HIDDEN", false))) return false;
+            fullScreen = state.Contains(XInternAtom(d, "_NET_WM_STATE_FULLSCREEN", false));
+            if (XGetGeometry(d, w, out _, out _, out _, out uint width, out uint height, out _, out _) == 0) return false;
+            if (!XTranslateCoordinates(d, w, root, 0, 0, out int x, out int y, out _)) return false;
+            rect = new PixelRect(x, y, (int)width, (int)height);
+            return true;
         }
         catch (Exception e) when (e is DllNotFoundException or EntryPointNotFoundException) { return false; }
     }

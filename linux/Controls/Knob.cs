@@ -20,10 +20,11 @@ public sealed class Knob : Control
     const double Sweep = 270, Start = 135; // degrees, clockwise from +x
     const int Ticks = 27;
 
-    static readonly IBrush TickOn = new ImmutableSolidColorBrush(Color.FromRgb(0xF5, 0xF5, 0xF7));
-    static readonly IBrush TickOff = new ImmutableSolidColorBrush(Color.FromRgb(0x44, 0x44, 0x4A));
-    static readonly IBrush Dial = new ImmutableSolidColorBrush(Color.FromRgb(0x24, 0x24, 0x28));
-    static readonly IBrush DialEdge = new ImmutableSolidColorBrush(Color.FromRgb(0x30, 0x30, 0x36));
+    // Colors follow the theme (see Services/Themes.cs).
+    static IBrush TickOn => Res.Brush("KnobOn");
+    static IBrush TickOff => Res.Brush("KnobOff");
+    static IBrush Dial => Res.Brush("KnobDial");
+    static IBrush DialEdge => Res.Brush("KnobEdge");
 
     static Knob() => AffectsRender<Knob>(ValueProperty);
 

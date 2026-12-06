@@ -32,11 +32,39 @@ Easy Notch starts with Windows from then on. Switch that off in Settings → **S
 
 ### Linux
 
-Needs a 64-bit desktop running X11, or Wayland with XWayland (installed by default on KDE Plasma and GNOME).
-No root is needed for Easy Notch itself; only the optional packages below use `sudo`.
+Needs a 64-bit (x86-64) desktop running X11, or Wayland with XWayland (installed by default on KDE Plasma,
+GNOME, Cinnamon and XFCE). Everything goes into your home folder: **no root and no .NET install needed**.
+Only the optional audio packages below use `sudo`.
 
-1. Install the packages for your distribution (see below).
-2. Download **EasyNotch-linux-x64.tar.gz** and install it from a terminal:
+**Download:** [EasyNotch-linux-x64.tar.gz](https://github.com/danny19862025/easy-notch/releases/latest/download/EasyNotch-linux-x64.tar.gz)
+(always the newest version; about 40 MB, 47 MB unpacked).
+
+#### Quick install
+
+Paste this into a terminal. It downloads the latest release, unpacks it in a temporary folder, installs and starts Easy Notch:
+
+```sh
+cd "$(mktemp -d)" \
+  && curl -fLO https://github.com/danny19862025/easy-notch/releases/latest/download/EasyNotch-linux-x64.tar.gz \
+  && tar -xzf EasyNotch-linux-x64.tar.gz \
+  && ./EasyNotch-linux-x64/install.sh
+```
+
+(No `curl`? Use `wget https://github.com/danny19862025/easy-notch/releases/latest/download/EasyNotch-linux-x64.tar.gz` instead.)
+
+#### Step by step
+
+1. **Install the audio tools** for your distribution if you want the Volume Mixer and Focus noise (see
+   [Packages by distribution](#packages-by-distribution)). Most desktops already have them.
+2. **Download** `EasyNotch-linux-x64.tar.gz` from the
+   [latest release](https://github.com/danny19862025/easy-notch/releases/latest) (under *Assets*).
+3. *(Optional)* **Check the download.** The release notes list its SHA-256; compare it with:
+
+   ```sh
+   sha256sum ~/Downloads/EasyNotch-linux-x64.tar.gz
+   ```
+
+4. **Unpack and install** from a terminal:
 
    ```sh
    cd ~/Downloads
@@ -44,16 +72,60 @@ No root is needed for Easy Notch itself; only the optional packages below use `s
    ./EasyNotch-linux-x64/install.sh
    ```
 
-   This installs to `~/.local/opt/easy-notch`, adds **Easy Notch** to your app menu, makes it start when
-   you log in, and starts it. Use `./install.sh --no-autostart` to skip starting at login, or
-   `--no-start` to install without starting it now.
-3. Run `easy-notch` from a terminal or open it from the app menu any time. If `easy-notch` isn't found,
-   add `~/.local/bin` to your `PATH` (most distributions already do).
+   The notch appears at the top centre of your main screen. You can delete the downloaded archive and the
+   `EasyNotch-linux-x64` folder afterwards: the installer copies everything it needs.
+5. **Open it any time** from your application menu (**Easy Notch**), the tray icon, or a terminal: `easy-notch`.
+   If the terminal says `easy-notch` isn't found, add `~/.local/bin` to your `PATH`
+   (most distributions already do; log out and back in after a first install).
 
-- **Update:** download the new archive and run its `install.sh` again. It closes the running copy,
-  replaces it, and keeps your notes and settings.
-- **Uninstall:** `~/.local/opt/easy-notch/uninstall.sh`. Add `--purge` to also delete your notes,
-  clipboard history and settings (`~/.local/share/easy-notch`).
+`install.sh` options:
+
+| Option | What it does |
+|---|---|
+| *(none)* | Install or upgrade, start Easy Notch at login, and start it now |
+| `--no-autostart` | Don't start Easy Notch when you log in (you can switch this in Settings later) |
+| `--no-start` | Install without starting it now |
+
+What gets installed (all in your home folder):
+
+| Path | What |
+|---|---|
+| `~/.local/opt/easy-notch/` | The app (a single `easy-notch` file), licences and `uninstall.sh` |
+| `~/.local/bin/easy-notch` | A link so `easy-notch` works in a terminal |
+| `~/.local/share/applications/easy-notch.desktop` | The application-menu entry |
+| `~/.local/share/icons/hicolor/256x256/apps/easy-notch.png` | The icon |
+| `~/.config/autostart/easy-notch.desktop` | Start at login (unless `--no-autostart`; Settings → *Start when I log in*) |
+| `~/.local/share/easy-notch/` | Your notes, clipboard history and settings, created on first run |
+
+#### Update
+
+Easy Notch checks GitHub once a day and the **About** page tells you when a new version is out (it never downloads
+anything by itself). To update, download the new archive and run its `install.sh` again, or just run the
+[quick install](#quick-install) command again. It closes the running copy, replaces it, and keeps your notes and settings.
+
+#### Uninstall
+
+```sh
+~/.local/opt/easy-notch/uninstall.sh          # remove the app, keep your notes, clipboard and settings
+~/.local/opt/easy-notch/uninstall.sh --purge  # also delete them (~/.local/share/easy-notch)
+```
+
+#### Troubleshooting
+
+- **Nothing appears.** Run `easy-notch` from a terminal to see any error. Easy Notch needs X11 or XWayland:
+  check that `echo $DISPLAY` prints something like `:0`. On a Wayland session without XWayland, install it
+  (`xorg-xwayland` on Arch, `xwayland` on Debian/Ubuntu/Fedora/openSUSE).
+- **It complains about a missing library.** The app bundles .NET, but uses the system's basic libraries:
+  glibc, libstdc++, ICU, OpenSSL, fontconfig and the X11 client libraries. Any desktop install has them; on a
+  minimal one install `libicu`/`icu`, `openssl`, `fontconfig`, `libx11`, `libxext`, `libxrandr`, `libxi` and `libxcursor`
+  (package names vary slightly by distribution).
+- **No tray icon on GNOME.** Install and turn on the AppIndicator extension (see below), or open Settings with
+  `easy-notch --open settings`.
+- **The window is tiled on Sway, Hyprland or i3.** Add a rule to float windows with class `easy-notch`.
+- **Volume Mixer is empty / Focus noise is silent.** Install the audio tools below and check `pactl info` works.
+- **Magnet auto-hide doesn't react to some windows.** On Wayland, Easy Notch can only see X11/XWayland windows,
+  so it tucks away for those (most games, Steam, Electron apps run with X11) but not for native Wayland apps.
+  On an X11 session it works for every window.
 
 #### Packages by distribution
 
@@ -107,7 +179,7 @@ The tray icon has Open, Settings and Quit.
 
 ## Your data
 
-Everything is stored only in `%LOCALAPPDATA%\EasyNotch` (settings, notes, clipboard history)
+Everything is stored only in `%LOCALAPPDATA%\EasyNotch` on Windows or `~/.local/share/easy-notch` on Linux (settings, notes, clipboard history)
 and never leaves your PC. Network use is limited to:
 
 - **Weather**: the chosen place's name (when searching) and coordinates go to
@@ -152,6 +224,7 @@ dotnet publish -c Release -o out
 
 The Linux version has the same pages, settings and look, built with [Avalonia](https://avaloniaui.net).
 It runs through X11 or XWayland, so it works on Wayland desktops too. It was tested on KDE Plasma 6 (Wayland).
+Since 0.2.4 it matches the Windows version: themes, transparency, page icons and magnet auto-hide.
 
 See [Install → Linux](#linux) for setup on each distribution.
 
@@ -163,7 +236,8 @@ See [Install → Linux](#linux) for setup on each distribution.
 | **Volume Mixer** | `pactl`, for PulseAudio or PipeWire (`pipewire-pulse`). Per-app faders show each app's icon when its theme has a PNG. |
 | **Focus noise** | Streamed to the sound server with `pacat` (or `pw-cat`). The end-of-phase chime is the freedesktop "complete" sound. |
 | **Clipboard** | Notices copies through XWayland/X11. Skips anything password managers mark as secret (`x-kde-passwordManagerHint`, which KeePassXC and others set). |
-| **Full-screen tuck** | Works for X11/XWayland apps (most games). On Wayland, KDE and GNOME already show an active full-screen window above the notch. |
+| **Themes and transparency** | The same six themes and transparency slider as on Windows (Settings → *Look*), applied live. `--theme <id>` and `--transparency <0-0.7>` preview a look for one run without saving it. |
+| **Magnet auto-hide and full-screen tuck** | Watches the active window through X11, so it works for every window on an X11 session and for X11/XWayland apps (most games) on Wayland. On Wayland, KDE and GNOME already show an active full-screen window above the notch. |
 | **Tray icon** | StatusNotifierItem (KDE, and GNOME with the AppIndicator extension). |
 
 Data lives in `~/.local/share/easy-notch` (same files as on Windows). Network use is the same as on Windows,
@@ -180,6 +254,7 @@ Needs the .NET 10 SDK.
 ```sh
 dotnet run --project linux
 linux/publish.sh            # artifacts/EasyNotch-linux-x64.tar.gz (self-contained, no .NET needed)
+linux/publish.sh linux-arm64  # the same for 64-bit ARM (untested)
 ```
 
 Notes, Weather and update checks share their code with the Windows app (`Services/`); the window,

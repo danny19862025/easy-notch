@@ -9,7 +9,7 @@
     <AssemblyName>easy-notch</AssemblyName>
     <RootNamespace>EasyNotch</RootNamespace>
     <Product>Easy Notch</Product>
-    <Version>0.2.0</Version>
+    <Version>0.2.4</Version>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
     <BuiltInComInteropSupport>false</BuiltInComInteropSupport>
     <!-- Pages take a PageContext, so the runtime XAML loader (which needs a parameterless constructor) is never used. -->

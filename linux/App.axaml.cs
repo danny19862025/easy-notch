@@ -28,6 +28,15 @@ public partial class App : Application
         Anim.Enabled = LinuxDesktop.AnimationsEnabled();
 
         var settings = Settings.Load();
+        // Colors first, so every window opens in the chosen theme.
+        // "--theme <id>" and "--transparency <0-0.7>" preview a look for this run only (not saved).
+        var args = desktop.Args ?? [];
+        int ti = Array.IndexOf(args, "--theme");
+        int tr = Array.IndexOf(args, "--transparency");
+        double transparency = tr >= 0 && tr + 1 < args.Length
+            && double.TryParse(args[tr + 1], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var t)
+            ? t : settings.Transparency;
+        Themes.Apply(ti >= 0 && ti + 1 < args.Length ? args[ti + 1] : settings.Theme, transparency);
         _island = new IslandWindow(settings);
         _island.Show();
         CreateTray();
