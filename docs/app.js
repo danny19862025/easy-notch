@@ -22,6 +22,26 @@
     });
   }
 
+  // The About doors start apart and close as the section scrolls up into view.
+  const doors = document.querySelector(".doors");
+  if (doors && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let queued = false;
+    const updateDoors = () => {
+      queued = false;
+      const vh = window.innerHeight;
+      const progress = Math.min(1, Math.max(0, (vh - doors.getBoundingClientRect().top) / (vh * 0.85)));
+      doors.style.setProperty("--split", Math.pow(1 - progress, 1.6).toFixed(3));
+    };
+    const queueDoors = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(updateDoors);
+    };
+    window.addEventListener("scroll", queueDoors, { passive: true });
+    window.addEventListener("resize", queueDoors);
+    updateDoors();
+  }
+
   const tabs = document.querySelectorAll("[data-install-tab]");
   const panels = document.querySelectorAll("[data-install-panel]");
   function selectTab(name) {
