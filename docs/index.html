@@ -3,63 +3,54 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Easy Notch — Meet your desktop’s new notch</title>
+  <title>Easy Notch — a notch for the top of your screen</title>
   <meta
     name="description"
-    content="A sleek Dynamic Island-style notch for Windows and Linux with six live themes, adjustable transparency, icon navigation, Clock, Weather, Now Playing, Focus Timer, Notes, Clipboard, and per-app Volume Mixer."
+    content="Easy Notch is a free, open-source notch for Windows and Linux: clock, weather, now playing, focus timer, notes, clipboard history and a per-app volume mixer, with six themes and adjustable transparency."
   />
-  <meta property="og:title" content="Easy Notch — Meet your desktop’s new notch" />
+  <meta property="og:title" content="Easy Notch — a notch for the top of your screen" />
   <meta
     property="og:description"
-    content="Six live themes, adjustable transparency, icon pager, magnet auto-hide, Clock, Weather, Now Playing, Focus timer, Notes, Clipboard history, and per-app Volume Mixer. Native for Windows and Linux, 100% local."
+    content="Clock, weather, now playing, focus timer, notes, clipboard history and a per-app volume mixer in a notch that hides until you need it. Six themes, 0–70% transparency, magnet auto-hide. Windows and Linux."
   />
   <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#050507" />
+  <meta name="theme-color" content="#09090b" />
   <link rel="icon" type="image/png" href="assets/easynotch.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="notch.css" />
+  <link rel="stylesheet" href="sections.css" />
 </head>
 <body>
-  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
-  <div class="ambient-grid" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- Navigation -->
   <header class="site-header">
     <div class="container nav-inner">
       <a class="brand" href="#top" aria-label="Easy Notch home">
-        <img class="brand-icon" src="assets/easynotch.png" alt="Easy Notch icon" width="32" height="32" />
+        <img class="brand-icon" src="assets/easynotch.png" alt="" width="28" height="28" />
         <span>Easy Notch</span>
-        <span class="version-pill">v0.2.4</span>
+        <span class="brand-version">v0.2.4</span>
       </a>
 
       <nav class="nav-links" id="nav-links" aria-label="Primary">
-        <a href="#reveal-story">The Reveal</a>
-        <a href="#bento">Capabilities</a>
-        <a href="#platforms">Windows &amp; Linux</a>
+        <a href="#reveal-story">Tour</a>
+        <a href="#features">Features</a>
+        <a href="#platforms">Platforms</a>
         <a href="#install">Install</a>
+        <a href="#more-apps">More apps</a>
       </nav>
 
       <div class="nav-actions">
-        <a
-          class="btn btn-glass btn-sm"
-          href="https://github.com/danny19862025/easy-notch"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <a class="nav-github" href="https://github.com/danny19862025/easy-notch" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
           </svg>
-          GitHub
+          <span>GitHub</span>
         </a>
-
-        <a class="btn btn-primary btn-sm nav-download-btn" href="#install">Download</a>
-
-        <button
-          class="mobile-menu-btn"
-          id="mobile-menu-btn"
-          type="button"
-          aria-label="Toggle navigation menu"
-          aria-expanded="false"
-        >
+        <a class="btn btn-primary btn-sm" href="#install">Download</a>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <path d="M4 7h16M4 12h16M4 17h16"></path>
           </svg>
@@ -68,92 +59,127 @@
     </div>
   </header>
 
-  <main id="top">
-    <!-- ACT I: Keynote Opening Reveal -->
-    <section class="hero-reveal">
-      <div class="aurora-field" aria-hidden="true">
-        <div class="aurora-orb one"></div>
-        <div class="aurora-orb two"></div>
-        <div class="aurora-orb three"></div>
-      </div>
+  <main id="main">
+    <section class="hero-tour" id="reveal-story" aria-labelledby="hero-title">
+      <div class="container hero-grid" id="top">
+        <div class="hero-col">
+          <div class="hero-copy">
+            <p class="kicker"><span class="kicker-dot" aria-hidden="true"></span>v0.2.4 · Windows 10/11 and Linux · free and open source</p>
+            <h1 class="hero-title" id="hero-title">Quiet at the top.<br />Alive when you click.</h1>
+            <p class="hero-sub">
+              A notch for Windows and Linux that stays out of your way until you click it. Then it opens into
+              your clock, weather, music, focus timer, notes, clipboard and a per-app volume mixer.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="https://github.com/danny19862025/easy-notch/releases/latest" target="_blank" rel="noopener noreferrer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"></path>
+                </svg>
+                Download v0.2.4
+              </a>
+              <a class="text-link" href="#install-linux">Install on Linux</a>
+            </div>
+            <dl class="stat-row">
+              <div><dt>Pages</dt><dd>8</dd></div>
+              <div><dt>Themes</dt><dd>6</dd></div>
+              <div><dt>Transparency</dt><dd>0–70%</dd></div>
+              <div><dt>Account needed</dt><dd>None</dd></div>
+            </dl>
+          </div>
 
-      <div class="hero-pill-drop">
-        <button class="hero-mini-notch" id="hero-mini-notch" type="button" title="Jump to interactive notch reveal">
-          <span class="mini-notch-time" id="hero-pill-time">16:14</span>
-          <span class="mini-notch-sep"></span>
-          <span class="mini-notch-temp" id="hero-pill-temp">21°</span>
-          <span class="mini-notch-sep"></span>
-          <span class="eq-bars" aria-hidden="true">
-            <span></span><span></span><span></span><span></span>
-          </span>
-          <span class="mini-notch-status">REVEAL ↓</span>
-        </button>
-      </div>
-
-      <div class="container hero-inner">
-        <div class="hero-kicker reveal" data-delay="1">Introducing Easy Notch v0.2.4 &middot; Themes, Transparency &amp; Page Icons</div>
-
-        <h1 class="hero-title">
-          <span class="reveal-mask"><span class="reveal-line" data-delay="1">Quiet at the top.</span></span><br />
-          <span class="reveal-mask"><span class="reveal-line shimmer-text" data-delay="2">Alive when you click.</span></span>
-        </h1>
-
-        <p class="hero-sub reveal" data-delay="3">
-          A customizable notch for Windows and Linux with six live themes and adjustable transparency—staying
-          out of your way until you reveal your clock, weather, music, focus timer, notes, clipboard, and per-app volume mixer.
-        </p>
-
-        <div class="hero-cta-row reveal" data-delay="4">
-          <a
-            class="btn btn-primary btn-lg"
-            href="https://github.com/danny19862025/easy-notch/releases/latest"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"></path>
-            </svg>
-            Download v0.2.4
-          </a>
-          <a class="btn btn-glass btn-lg" href="#install-linux">
-            Linux install
-          </a>
-          <a class="btn btn-glass btn-lg" href="#reveal-story">
-            Experience the Reveal
-          </a>
+          <div class="tour" aria-label="Tour of the notch">
+            <p class="section-label">The tour · scroll, or click a step</p>
+            <ol class="chapter-list">
+              <li class="chapter-card is-active" data-chapter="pill" tabindex="0">
+                <span class="chapter-num">01</span>
+                <div>
+                  <h3>Invisible until you glance up.</h3>
+                  <p>
+                    Closed, it shows only the time, the temperature, a small equalizer while music plays,
+                    or your focus countdown. When the window you're using covers its spot (maximized, dragged
+                    to the top, or full screen) it tucks into a thin line until your cursor touches the top edge.
+                  </p>
+                </div>
+              </li>
+              <li class="chapter-card" data-chapter="clock" tabindex="0">
+                <span class="chapter-num">02</span>
+                <div>
+                  <h3>Click to open. Scroll or pick an icon.</h3>
+                  <p>
+                    One click opens it, with page icons along the right edge: the current page lit, the rest
+                    dimmed until hovered. The clock shows your time and date next to the places you pin,
+                    such as London, New York, Tokyo or any city worldwide.
+                  </p>
+                </div>
+              </li>
+              <li class="chapter-card" data-chapter="weather" tabindex="0">
+                <span class="chapter-num">03</span>
+                <div>
+                  <h3>Seven hours and six days at a glance.</h3>
+                  <p>
+                    Weather from Open-Meteo, with no account or key, cached for offline use. Current
+                    conditions, feels-like, high and low, wind and rain chance, in °C or °F.
+                  </p>
+                </div>
+              </li>
+              <li class="chapter-card" data-chapter="media" tabindex="0">
+                <span class="chapter-num">04</span>
+                <div>
+                  <h3>Controls for whatever is playing.</h3>
+                  <p>
+                    Album art, a seek bar with time remaining, shuffle, repeat and transport controls for
+                    Spotify, browsers, VLC and other players, through Windows media sessions or Linux MPRIS.
+                  </p>
+                </div>
+              </li>
+              <li class="chapter-card" data-chapter="focus" tabindex="0">
+                <span class="chapter-num">05</span>
+                <div>
+                  <h3>Pomodoro, Zen and background noise.</h3>
+                  <p>
+                    Set the minutes and start. White, pink or brown noise is generated on your PC, with no
+                    browser tab or stream, and a chime plays when the session ends.
+                  </p>
+                </div>
+              </li>
+              <li class="chapter-card" data-chapter="notes" tabindex="0">
+                <span class="chapter-num">06</span>
+                <div>
+                  <h3>Notes and clipboard, without leaving your window.</h3>
+                  <p>
+                    Searchable note cards with pinning and <code>[ ]</code> checkboxes, plus a history of the
+                    text, links, images and files you copy. Entries that password managers mark as private are skipped.
+                  </p>
+                </div>
+              </li>
+              <li class="chapter-card" data-chapter="mixer" tabindex="0">
+                <span class="chapter-num">07</span>
+                <div>
+                  <h3>A master knob and a fader for every app.</h3>
+                  <p>
+                    Drag or scroll the master volume, turn down one noisy browser tab or Discord on its own,
+                    mute your mic or speakers in one click, and see which output device is active.
+                  </p>
+                </div>
+              </li>
+            </ol>
+          </div>
         </div>
 
-        <a class="scroll-cue reveal" data-delay="5" href="#reveal-story">
-          <span>Scroll to morph</span>
-          <span class="scroll-cue-line" aria-hidden="true"></span>
-        </a>
-      </div>
-    </section>
-
-    <!-- ACT II: Scroll-Driven Sticky Notch Morphing Story -->
-    <section class="story-section" id="reveal-story">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow">Scroll-Driven Interactive Reveal</span>
-          <h2>One pill. Six live surfaces.</h2>
-          <p>
-            Scroll down to watch Easy Notch morph automatically through its pages—or click the page icons,
-            switch between all six live themes, and slide notch transparency up to 70%.
-          </p>
-        </div>
-
-        <div class="story-layout">
-          <!-- Left: Sticky Live Desktop Monitor with Morphing Notch -->
-          <div class="story-sticky">
+        <div class="stage-col">
+          <div class="stage-sticky">
             <div class="monitor-stage" id="monitor-stage">
-              <div
-                class="notch-shell"
-                id="live-notch"
-                role="region"
-                aria-label="Live Easy Notch simulator"
-                aria-expanded="false"
-              >
-                <!-- Closed Pill -->
+              <span class="stage-corner tl" aria-hidden="true"></span>
+              <span class="stage-corner tr" aria-hidden="true"></span>
+              <span class="stage-corner bl" aria-hidden="true"></span>
+              <span class="stage-corner br" aria-hidden="true"></span>
+
+              <div class="stage-desktop" aria-hidden="true">
+                <div class="mock-window w1"><span></span><span></span><span></span></div>
+                <div class="mock-window w2"><span></span><span></span></div>
+              </div>
+
+              <div class="notch-shell" id="live-notch" role="region" aria-label="Live Easy Notch demo" aria-expanded="false">
                 <div class="notch-closed">
                   <div class="notch-closed-left">
                     <span id="notch-closed-time">16:14</span>
@@ -164,160 +190,150 @@
                   </div>
                 </div>
 
-                <!-- Expanded Notch -->
                 <div class="notch-open">
                   <div class="notch-handle-row">
                     <span class="notch-page-label" id="notch-page-label">Clock</span>
-                    <button class="notch-handle-btn" id="notch-handle-btn" type="button" aria-label="Collapse notch">
+                    <button class="notch-handle-btn" id="notch-handle-btn" type="button" aria-label="Close notch">
                       <span></span>
                     </button>
-                    <span class="notch-close-hint">Esc / Handle</span>
+                    <span class="notch-close-hint">Esc</span>
                   </div>
 
                   <div class="notch-body-row">
                     <div class="notch-pages-viewport">
-                    <!-- Clock -->
-                    <div class="notch-page active" data-page="clock">
-                      <div class="n-clock-grid">
-                        <div>
-                          <div class="n-big-time" id="n-big-time">16:14</div>
-                          <div class="n-date" id="n-date">Tuesday, Nov 24</div>
-                          <div class="n-city-badge" id="n-city-label">Local Time</div>
-                        </div>
-                        <div class="n-cities">
-                          <button class="n-city-btn active" type="button" data-tz="" data-city="Local Time">
-                            <span>Local</span><span class="city-time">--:--</span>
-                          </button>
-                          <button class="n-city-btn" type="button" data-tz="Europe/London" data-city="London">
-                            <span>London</span><span class="city-time">--:--</span>
-                          </button>
-                          <button class="n-city-btn" type="button" data-tz="America/New_York" data-city="New York">
-                            <span>New York</span><span class="city-time">--:--</span>
-                          </button>
-                          <button class="n-city-btn" type="button" data-tz="Asia/Tokyo" data-city="Tokyo">
-                            <span>Tokyo</span><span class="city-time">--:--</span>
-                          </button>
+                      <div class="notch-page active" data-page="clock">
+                        <div class="n-clock-grid">
+                          <div>
+                            <div class="n-date" id="n-date">Tuesday, Nov 24</div>
+                            <div class="n-big-time" id="n-big-time">16:14</div>
+                            <div class="n-city-badge" id="n-city-label">Local Time</div>
+                          </div>
+                          <div class="n-cities">
+                            <button class="n-city-btn active" type="button" data-tz="" data-city="Local Time">
+                              <span>Local</span><span class="city-time">--:--</span>
+                            </button>
+                            <button class="n-city-btn" type="button" data-tz="Europe/London" data-city="London">
+                              <span>London</span><span class="city-time">--:--</span>
+                            </button>
+                            <button class="n-city-btn" type="button" data-tz="America/New_York" data-city="New York">
+                              <span>New York</span><span class="city-time">--:--</span>
+                            </button>
+                            <button class="n-city-btn" type="button" data-tz="Asia/Tokyo" data-city="Tokyo">
+                              <span>Tokyo</span><span class="city-time">--:--</span>
+                            </button>
+                          </div>
                         </div>
                       </div>
-                    </div>
 
-                    <!-- Weather -->
-                    <div class="notch-page" data-page="weather">
-                      <div class="n-weather-top">
-                        <div class="n-weather-main">
-                          <span class="n-weather-temp" id="n-weather-temp">21°</span>
-                          <button class="n-unit-btn" id="n-unit-btn" type="button" title="Toggle °C / °F">°C</button>
+                      <div class="notch-page" data-page="weather">
+                        <div class="n-weather-top">
+                          <div class="n-weather-main">
+                            <span class="n-weather-temp" id="n-weather-temp">21°</span>
+                            <button class="n-unit-btn" id="n-unit-btn" type="button" title="Switch between °C and °F">°C</button>
+                          </div>
+                          <div class="n-weather-meta">
+                            <strong>Partly cloudy</strong>
+                            <span>Feels 20° · H 24° L 14° · 12 km/h</span>
+                          </div>
                         </div>
-                        <div class="n-weather-meta">
-                          <strong>Partly Cloudy</strong><br />
-                          Feels 20° &middot; H: 24° L: 14° &middot; 12 km/h
+                        <div class="n-weather-strip">
+                          <div class="n-hour-card"><div class="h-t">Now</div><div class="h-v" data-temp-c="21">21°</div><div class="h-r">5%</div></div>
+                          <div class="n-hour-card"><div class="h-t">+1h</div><div class="h-v" data-temp-c="22">22°</div><div class="h-r">10%</div></div>
+                          <div class="n-hour-card"><div class="h-t">+2h</div><div class="h-v" data-temp-c="23">23°</div><div class="h-r">15%</div></div>
+                          <div class="n-hour-card"><div class="h-t">+3h</div><div class="h-v" data-temp-c="22">22°</div><div class="h-r">20%</div></div>
+                          <div class="n-hour-card"><div class="h-t">+4h</div><div class="h-v" data-temp-c="19">19°</div><div class="h-r">10%</div></div>
+                          <div class="n-hour-card"><div class="h-t">+5h</div><div class="h-v" data-temp-c="17">17°</div><div class="h-r">5%</div></div>
                         </div>
                       </div>
-                      <div class="n-weather-strip">
-                        <div class="n-hour-card"><div class="h-t">Now</div><div class="h-v" data-temp-c="21">21°</div><div class="h-r">5%</div></div>
-                        <div class="n-hour-card"><div class="h-t">+1h</div><div class="h-v" data-temp-c="22">22°</div><div class="h-r">10%</div></div>
-                        <div class="n-hour-card"><div class="h-t">+2h</div><div class="h-v" data-temp-c="23">23°</div><div class="h-r">15%</div></div>
-                        <div class="n-hour-card"><div class="h-t">+3h</div><div class="h-v" data-temp-c="22">22°</div><div class="h-r">20%</div></div>
-                        <div class="n-hour-card"><div class="h-t">+4h</div><div class="h-v" data-temp-c="19">19°</div><div class="h-r">10%</div></div>
-                        <div class="n-hour-card"><div class="h-t">+5h</div><div class="h-v" data-temp-c="17">17°</div><div class="h-r">5%</div></div>
-                      </div>
-                    </div>
 
-                    <!-- Now Playing -->
-                    <div class="notch-page" data-page="media">
-                      <div class="n-media-wrap">
-                        <div class="n-album-art" aria-hidden="true">
-                          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M9 18V5l12-2v13"></path>
-                            <circle cx="6" cy="18" r="3"></circle>
-                            <circle cx="18" cy="16" r="3"></circle>
-                          </svg>
+                      <div class="notch-page" data-page="media">
+                        <div class="n-media-wrap">
+                          <div class="n-album-art" aria-hidden="true">
+                            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                              <path d="M9 18V5l12-2v13"></path>
+                              <circle cx="6" cy="18" r="3"></circle>
+                              <circle cx="18" cy="16" r="3"></circle>
+                            </svg>
+                          </div>
+                          <div class="n-media-info">
+                            <div class="n-track-title">Midnight City Lights</div>
+                            <div class="n-track-artist">Synthwave Focus · Spotify / MPRIS</div>
+                            <div class="n-seek-bar"><div class="n-seek-fill" id="n-seek-fill"></div></div>
+                            <div class="n-seek-times"><span>1:52</span><span>-2:14</span></div>
+                            <div class="n-media-controls">
+                              <button class="n-ctrl-btn" type="button" aria-label="Previous">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="19,20 9,12 19,4"/><rect x="5" y="4" width="2.5" height="16"/></svg>
+                              </button>
+                              <button class="n-ctrl-btn primary" id="n-play-btn" type="button" aria-label="Play or pause">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+                              </button>
+                              <button class="n-ctrl-btn" type="button" aria-label="Next">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5,4 15,12 5,20"/><rect x="16.5" y="4" width="2.5" height="16"/></svg>
+                              </button>
+                            </div>
+                          </div>
                         </div>
-                        <div class="n-media-info">
-                          <div class="n-track-title">Midnight City Lights</div>
-                          <div class="n-track-artist">Synthwave Focus &middot; Spotify / MPRIS</div>
-                          <div class="n-seek-bar"><div class="n-seek-fill" id="n-seek-fill"></div></div>
-                          <div class="n-seek-times"><span>1:52</span><span>-2:14</span></div>
-                          <div class="n-media-controls">
-                            <button class="n-ctrl-btn" type="button" aria-label="Previous">
-                              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="19,20 9,12 19,4"/><rect x="5" y="4" width="2.5" height="16"/></svg>
-                            </button>
-                            <button class="n-ctrl-btn primary" id="n-play-btn" type="button" aria-label="Play or pause">
-                              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
-                            </button>
-                            <button class="n-ctrl-btn" type="button" aria-label="Next">
-                              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,4 15,12 5,20"/><rect x="16.5" y="4" width="2.5" height="16"/></svg>
-                            </button>
+                      </div>
+
+                      <div class="notch-page" data-page="focus">
+                        <div class="n-focus-grid">
+                          <div>
+                            <div class="n-focus-timer" id="n-focus-timer">25:00</div>
+                            <div class="n-focus-sub">Pomodoro · white, pink or brown noise</div>
+                          </div>
+                          <div class="n-focus-actions">
+                            <div class="n-pill-group">
+                              <button class="n-mini-pill active" type="button" data-noise="off">Silent</button>
+                              <button class="n-mini-pill" type="button" data-noise="white">White</button>
+                              <button class="n-mini-pill" type="button" data-noise="pink">Pink</button>
+                              <button class="n-mini-pill" type="button" data-noise="brown">Brown</button>
+                            </div>
+                            <button class="n-start-btn" id="n-focus-toggle" type="button">Start focus</button>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="notch-page" data-page="notes">
+                        <div class="n-notes-grid">
+                          <div class="n-note-card">
+                            <div class="n-note-title"><span>Today’s tasks</span><span class="n-note-pin">Pinned</span></div>
+                            <label class="n-check-row"><input type="checkbox" checked /><span>Ship Easy Notch v0.2.4</span></label>
+                            <label class="n-check-row"><input type="checkbox" /><span>Try Ocean theme at 30% transparency</span></label>
+                            <label class="n-check-row"><input type="checkbox" /><span>Pin favourite world cities</span></label>
+                          </div>
+                          <div class="n-note-card">
+                            <div class="n-note-title"><span>Checkboxes</span></div>
+                            <p class="n-note-text">Start any line with <code>[ ]</code> and it becomes a checkbox you can tick. Notes are stored on your PC.</p>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="notch-page" data-page="mixer">
+                        <div class="n-mixer-list">
+                          <div class="n-mixer-row">
+                            <strong>Master</strong>
+                            <input type="range" min="0" max="100" value="78" aria-label="Master volume" />
+                            <span class="n-mixer-val">78%</span>
+                          </div>
+                          <div class="n-mixer-row">
+                            <span>Spotify</span>
+                            <input type="range" min="0" max="100" value="62" aria-label="Spotify volume" />
+                            <span class="n-mixer-val">62%</span>
+                          </div>
+                          <div class="n-mixer-row">
+                            <span>Browser</span>
+                            <input type="range" min="0" max="100" value="85" aria-label="Browser volume" />
+                            <span class="n-mixer-val">85%</span>
+                          </div>
+                          <div class="n-mixer-row">
+                            <span>Discord</span>
+                            <input type="range" min="0" max="100" value="90" aria-label="Discord volume" />
+                            <span class="n-mixer-val">90%</span>
                           </div>
                         </div>
                       </div>
                     </div>
 
-                    <!-- Focus -->
-                    <div class="notch-page" data-page="focus">
-                      <div class="n-focus-grid">
-                        <div>
-                          <div class="n-focus-timer" id="n-focus-timer">25:00</div>
-                          <div class="n-focus-sub">Pomodoro &middot; Live white / pink / brown noise</div>
-                        </div>
-                        <div class="n-focus-actions">
-                          <div class="n-pill-group">
-                            <button class="n-mini-pill active" type="button" data-noise="off">Silent</button>
-                            <button class="n-mini-pill" type="button" data-noise="white">White</button>
-                            <button class="n-mini-pill" type="button" data-noise="pink">Pink</button>
-                            <button class="n-mini-pill" type="button" data-noise="brown">Brown</button>
-                          </div>
-                          <button class="btn btn-accent btn-sm" id="n-focus-toggle" type="button">Start Focus</button>
-                        </div>
-                      </div>
-                    </div>
-
-                    <!-- Notes -->
-                    <div class="notch-page" data-page="notes">
-                      <div class="n-notes-grid">
-                        <div class="n-note-card">
-                          <div class="n-note-title"><span>Today’s Tasks</span><span style="color:var(--n-accent, var(--accent))">Pinned</span></div>
-                          <label class="n-check-row"><input type="checkbox" checked /><span>Ship Easy Notch v0.2.4</span></label>
-                          <label class="n-check-row"><input type="checkbox" /><span>Try Ocean theme at 30% transparency</span></label>
-                          <label class="n-check-row"><input type="checkbox" /><span>Pin favourite world cities</span></label>
-                        </div>
-                        <div class="n-note-card">
-                          <div class="n-note-title"><span>Instant Checkboxes</span></div>
-                          <div style="color:var(--n-sub, var(--sub)); line-height:1.5">
-                            Type <code>[ ]</code> at the start of any line to turn notes into clickable checklists stored 100% locally.
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
-                    <!-- Mixer -->
-                    <div class="notch-page" data-page="mixer">
-                      <div class="n-mixer-list">
-                        <div class="n-mixer-row">
-                          <strong>Master</strong>
-                          <input type="range" min="0" max="100" value="78" aria-label="Master volume" />
-                          <span class="n-mixer-val">78%</span>
-                        </div>
-                        <div class="n-mixer-row">
-                          <span>Spotify</span>
-                          <input type="range" min="0" max="100" value="62" aria-label="Spotify volume" />
-                          <span class="n-mixer-val">62%</span>
-                        </div>
-                        <div class="n-mixer-row">
-                          <span>Browser</span>
-                          <input type="range" min="0" max="100" value="85" aria-label="Browser volume" />
-                          <span class="n-mixer-val">85%</span>
-                        </div>
-                        <div class="n-mixer-row">
-                          <span>Discord</span>
-                          <input type="range" min="0" max="100" value="90" aria-label="Discord volume" />
-                          <span class="n-mixer-val">90%</span>
-                        </div>
-                      </div>
-                    </div>
-                    </div><!-- /.notch-pages-viewport -->
-
-                    <!-- Right Page Icon Pager (v0.2.3+) -->
                     <div class="notch-dots" role="tablist" aria-label="Notch pages">
                       <button class="notch-dot active" type="button" role="tab" aria-selected="true" data-dot="clock" title="Clock" aria-label="Clock">
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
@@ -345,9 +361,15 @@
                 </div>
               </div>
 
-              <!-- Live Look Controls: Themes & Transparency (v0.2.4) -->
-              <div class="monitor-look-bar" aria-label="Preview Easy Notch themes and transparency">
-                <div class="look-swatches-wrap">
+              <div class="stage-readout" aria-hidden="true">
+                <span id="stage-page">page · clock</span>
+                <span id="stage-look">midnight · 0%</span>
+              </div>
+            </div>
+
+            <div class="stage-controls">
+              <div class="monitor-look-bar" aria-label="Preview themes and transparency">
+                <div class="look-group">
                   <span class="look-label">Theme <strong id="look-theme-name">Midnight</strong></span>
                   <div class="look-swatches" role="radiogroup" aria-label="Notch color theme">
                     <button class="theme-swatch active" type="button" role="radio" aria-checked="true" data-theme="midnight" title="Midnight" aria-label="Midnight theme" style="--sw-bg:#0a0a0b;--sw-edge:#26262b;--sw-accent:#7dd3fc"></button>
@@ -358,304 +380,160 @@
                     <button class="theme-swatch" type="button" role="radio" aria-checked="false" data-theme="light" title="Light" aria-label="Light theme" style="--sw-bg:#f6f6f8;--sw-edge:#d4d4da;--sw-accent:#2563eb"></button>
                   </div>
                 </div>
-                <div class="look-transparency-wrap">
+                <div class="look-group look-group-slider">
                   <label class="look-label" for="look-transparency-slider">Transparency <strong id="look-transparency-val">0%</strong></label>
-                  <input id="look-transparency-slider" class="look-slider" type="range" min="0" max="70" step="1" value="0" aria-label="Notch background transparency" />
+                  <input id="look-transparency-slider" class="look-slider" type="range" min="0" max="70" step="1" value="0" />
                 </div>
               </div>
 
-              <!-- Quick Dock Switcher -->
-              <div class="monitor-dock" aria-label="Jump to notch state">
-                <button class="dock-pill" type="button" data-dock="pill">Pill</button>
+              <div class="monitor-dock" aria-label="Jump to a notch page">
+                <button class="dock-pill" type="button" data-dock="pill">Closed</button>
                 <button class="dock-pill active" type="button" data-dock="clock">Clock</button>
                 <button class="dock-pill" type="button" data-dock="weather">Weather</button>
                 <button class="dock-pill" type="button" data-dock="media">Media</button>
                 <button class="dock-pill" type="button" data-dock="focus">Focus</button>
                 <button class="dock-pill" type="button" data-dock="notes">Notes</button>
                 <button class="dock-pill" type="button" data-dock="mixer">Mixer</button>
-                <button class="dock-pill active" id="auto-slide-btn" type="button" title="Toggle auto-slide">Auto ●</button>
+                <button class="dock-pill dock-auto active" id="auto-slide-btn" type="button" aria-pressed="true">Auto-play</button>
               </div>
             </div>
-          </div>
-
-          <!-- Right: Scroll Story Beats -->
-          <div class="story-chapters">
-            <article class="chapter-card is-active" data-chapter="pill">
-              <div class="chapter-num">01 / CLOSED PILL &amp; MAGNET AUTO-HIDE</div>
-              <h3>Invisible until you glance up.</h3>
-              <p>
-                Resting at the top edge of your primary display, Easy Notch shows only your time,
-                temperature, live audio equalizer, or active focus countdown. When an active window
-                covers its spot—maximized, dragged to the top, or full screen—it tucks magnetically
-                into a hairline strip until your cursor touches the edge.
-              </p>
-            </article>
-
-            <article class="chapter-card" data-chapter="clock">
-              <div class="chapter-num">02 / CLOCK &amp; ICON PAGER</div>
-              <h3>Click to reveal. Scroll or pick an icon.</h3>
-              <p>
-                One click springs the notch open with crisp page icons along the right edge—lit on a
-                soft pill for the active page and dimmed until hovered. Check big local time and date
-                alongside pinned world cities—London, New York, Tokyo, or any city worldwide.
-              </p>
-            </article>
-
-            <article class="chapter-card" data-chapter="weather">
-              <div class="chapter-num">03 / WEATHER</div>
-              <h3>Seven hours and six days at a glance.</h3>
-              <p>
-                Powered by keyless Open-Meteo and cached offline. See current conditions, feels-like,
-                high/low, wind, and rain chance—then click °C or °F to toggle units instantaneously.
-              </p>
-            </article>
-
-            <article class="chapter-card" data-chapter="media">
-              <div class="chapter-num">04 / NOW PLAYING</div>
-              <h3>Media controls that follow every player.</h3>
-              <p>
-                Album art, seek bar with time remaining, shuffle, repeat, and transport controls for
-                Spotify, browsers, VLC, and native players via Windows Media sessions or Linux MPRIS.
-              </p>
-            </article>
-
-            <article class="chapter-card" data-chapter="focus" data-accent="focus">
-              <div class="chapter-num">05 / FOCUS &amp; AMBIENT NOISE</div>
-              <h3>Pomodoro, Zen, and live noise synthesis.</h3>
-              <p>
-                Set your session minutes and generate soothing white, pink, or brown noise on the fly—no
-                browser tabs, no streaming loops, and a calm chime when your session completes.
-              </p>
-            </article>
-
-            <article class="chapter-card" data-chapter="notes" data-accent="rest">
-              <div class="chapter-num">06 / NOTES &amp; CLIPBOARD</div>
-              <h3>Capture thoughts without leaving your window.</h3>
-              <p>
-                Pin searchable note cards with interactive <code>[ ]</code> checkboxes, and browse
-                your clipboard history of text, links, images, and files—while automatically skipping
-                password-manager secrets.
-              </p>
-            </article>
-
-            <article class="chapter-card" data-chapter="mixer" data-accent="rest">
-              <div class="chapter-num">07 / PER-APP VOLUME MIXER</div>
-              <h3>Master knob and per-app faders in one drop-down.</h3>
-              <p>
-                Drag or scroll the master volume, dial down noisy browser tabs or Discord individually,
-                mute your mic or speakers in one click, and see your active audio output device.
-              </p>
-            </article>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ACT III: Cursor-Spotlight Bento Grid -->
-    <section class="section section-border" id="bento">
+    <section class="section" id="features" aria-labelledby="features-title">
+      <span class="anchor-alias" id="bento" aria-hidden="true"></span>
       <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow">Crafted for Flow</span>
-          <h2>Thoughtful down to the last pixel.</h2>
-          <p>
-            Every detail is engineered to stay fast, private, and completely out of your way.
-          </p>
+        <div class="section-head">
+          <p class="section-label">Features</p>
+          <h2 id="features-title">Built to stay out of your way.</h2>
+          <p class="section-sub">Small, fast, and quiet by default. Here's what's inside version 0.2.4.</p>
         </div>
 
-        <div class="bento-grid">
-          <article class="spotlight-card span-7 reveal" data-delay="1">
-            <div>
-              <div class="bento-icon violet" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
-              </div>
-              <h3>Six Live Themes &amp; Notch Transparency</h3>
-              <p>
-                Pick from <strong>Midnight, Graphite, Ocean, Forest, Rose, and Light</strong> in
-                Settings &rarr; Look, and dial notch background transparency from <strong>0% to 70%</strong>.
-                Every brush swaps live via DynamicResource—including the Settings window, title bar,
-                volume knob, and weather icons—with no restart needed.
-              </p>
-            </div>
-            <div class="bento-theme-row">
-              <div class="bento-chips">
-                <span class="chip">6 Color Themes</span>
-                <span class="chip">0–70% Transparency</span>
-                <span class="chip">Instant Live Swap</span>
-              </div>
-              <div class="bento-swatches" aria-label="Try theme in live demo">
-                <button class="theme-swatch mini active" type="button" data-theme="midnight" title="Preview Midnight" style="--sw-bg:#0a0a0b;--sw-edge:#26262b;--sw-accent:#7dd3fc"></button>
-                <button class="theme-swatch mini" type="button" data-theme="graphite" title="Preview Graphite" style="--sw-bg:#1b1b1f;--sw-edge:#34343a;--sw-accent:#a5b4fc"></button>
-                <button class="theme-swatch mini" type="button" data-theme="ocean" title="Preview Ocean" style="--sw-bg:#07131f;--sw-edge:#1c3350;--sw-accent:#38bdf8"></button>
-                <button class="theme-swatch mini" type="button" data-theme="forest" title="Preview Forest" style="--sw-bg:#0b1410;--sw-edge:#1f3a2b;--sw-accent:#86efac"></button>
-                <button class="theme-swatch mini" type="button" data-theme="rose" title="Preview Rose" style="--sw-bg:#160d12;--sw-edge:#3a2230;--sw-accent:#f9a8d4"></button>
-                <button class="theme-swatch mini" type="button" data-theme="light" title="Preview Light" style="--sw-bg:#f6f6f8;--sw-edge:#d4d4da;--sw-accent:#2563eb"></button>
-              </div>
+        <div class="feature-grid">
+          <article class="feature">
+            <svg class="feature-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+            <h3>Six themes and transparency</h3>
+            <p>
+              Midnight, Graphite, Ocean, Forest, Rose and Light in Settings → Look, plus a slider that makes
+              the notch background 0–70% see-through. Everything switches live, Settings window included.
+            </p>
+            <div class="feature-swatches" aria-label="Preview a theme in the demo above">
+              <button class="theme-swatch mini active" type="button" data-theme="midnight" title="Preview Midnight" aria-label="Preview Midnight" style="--sw-bg:#0a0a0b;--sw-edge:#26262b;--sw-accent:#7dd3fc"></button>
+              <button class="theme-swatch mini" type="button" data-theme="graphite" title="Preview Graphite" aria-label="Preview Graphite" style="--sw-bg:#1b1b1f;--sw-edge:#34343a;--sw-accent:#a5b4fc"></button>
+              <button class="theme-swatch mini" type="button" data-theme="ocean" title="Preview Ocean" aria-label="Preview Ocean" style="--sw-bg:#07131f;--sw-edge:#1c3350;--sw-accent:#38bdf8"></button>
+              <button class="theme-swatch mini" type="button" data-theme="forest" title="Preview Forest" aria-label="Preview Forest" style="--sw-bg:#0b1410;--sw-edge:#1f3a2b;--sw-accent:#86efac"></button>
+              <button class="theme-swatch mini" type="button" data-theme="rose" title="Preview Rose" aria-label="Preview Rose" style="--sw-bg:#160d12;--sw-edge:#3a2230;--sw-accent:#f9a8d4"></button>
+              <button class="theme-swatch mini" type="button" data-theme="light" title="Preview Light" aria-label="Preview Light" style="--sw-bg:#f6f6f8;--sw-edge:#d4d4da;--sw-accent:#2563eb"></button>
             </div>
           </article>
 
-          <article class="spotlight-card span-5 reveal" data-delay="2">
-            <div>
-              <div class="bento-icon focus" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-              </div>
-              <h3>Magnet Auto-Hide &amp; Smart Tuck</h3>
-              <p>
-                Stays out of Alt+Tab and the taskbar, passes clicks through transparent edges, and
-                auto-hides like a magnet whenever an active maximized, top-edge, or full-screen window
-                covers its spot—popping right back out when your mouse touches the top edge.
-              </p>
-            </div>
-            <div class="bento-chips">
-              <span class="chip">Magnet Auto-Hide</span>
-              <span class="chip">Click-Through Edges</span>
-              <span class="chip">Reduced Motion Aware</span>
-            </div>
+          <article class="feature">
+            <svg class="feature-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            <h3>Magnet auto-hide</h3>
+            <p>
+              Stays out of Alt+Tab and the taskbar, lets clicks pass through its transparent edges, and tucks
+              away when a maximized, top-edge or full-screen window covers it. Touch the top edge and it's back.
+            </p>
           </article>
 
-          <article class="spotlight-card span-5 reveal" data-delay="1">
-            <div>
-              <div class="bento-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
-              </div>
-              <h3>100% Local &amp; Password-Manager Safe</h3>
-              <p>
-                Notes, clipboard history, and preferences never leave your PC—stored transparently in
-                <code>%LOCALAPPDATA%\EasyNotch</code> or <code>~/.local/share/easy-notch</code>.
-                Clipboard monitoring automatically skips private entries marked by password managers
-                like KeePassXC.
-              </p>
-            </div>
-            <div class="bento-chips">
-              <span class="chip">Zero Telemetry</span>
-              <span class="chip">No Account Needed</span>
-              <span class="chip">Offline Weather Cache</span>
-            </div>
+          <article class="feature">
+            <svg class="feature-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+            <h3>Your notes stay on your PC</h3>
+            <p>
+              Notes, clipboard history and settings live in <code>%LOCALAPPDATA%\EasyNotch</code> or
+              <code>~/.local/share/easy-notch</code>. No account, no telemetry. Only weather, place search,
+              album art and update checks go online.
+            </p>
           </article>
 
-          <article class="spotlight-card span-7 reveal" data-delay="2">
-            <div>
-              <div class="bento-icon indigo" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
-              </div>
-              <h3>Page Icon Pager &amp; Custom Order</h3>
-              <p>
-                Plain page dots are now crisp <strong>page icons</strong> along the right edge—active
-                page lit on a soft pill, others dimmed until hovered, scaling neatly when all eight
-                pages are enabled. Reorder pages, add world cities, and keep muted mixer levels
-                remembered across restarts.
-              </p>
-            </div>
-            <div class="bento-chips">
-              <span class="chip">Icon Pager</span>
-              <span class="chip">Reorderable Pages</span>
-              <span class="chip">Persistent Mixer Mutes</span>
-            </div>
+          <article class="feature">
+            <svg class="feature-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            <h3>Page icons, your order</h3>
+            <p>
+              Each page has its own icon on the right edge. Turn pages on or off, reorder them, add world
+              cities, and muted mixer levels are remembered across restarts.
+            </p>
           </article>
 
-          <article class="spotlight-card span-6 reveal" data-delay="1">
-            <div>
-              <div class="bento-icon rest" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>
-              </div>
-              <h3>CLI, Hotkeys &amp; Theme Preview</h3>
-              <p>
-                Bind any shortcut to <code>--open mixer</code> (or <code>clock</code>,
-                <code>notes</code>, <code>clipboard</code>, <code>focus</code>) to jump straight to
-                a page, or launch with <code>--theme ocean --transparency 0.35</code> to preview a
-                look for one run without saving it.
-              </p>
-            </div>
+          <article class="feature">
+            <svg class="feature-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>
+            <h3>Shortcuts and theme preview</h3>
+            <p>
+              Bind a hotkey to <code>--open mixer</code> (or <code>clock</code>, <code>notes</code>,
+              <code>clipboard</code>, <code>focus</code>) to jump to a page, or try a look for one run with
+              <code>--theme ocean --transparency 0.35</code>.
+            </p>
           </article>
 
-          <article class="spotlight-card span-6 reveal" data-delay="2">
-            <div>
-              <div class="bento-icon focus" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
-              </div>
-              <h3>Zero-Bloat Self-Contained</h3>
-              <p>
-                No Electron runtime and no separate .NET install required. Ships as a single
-                <code>EasyNotch.exe</code> on Windows or a per-user tarball on Linux.
-              </p>
-            </div>
+          <article class="feature">
+            <svg class="feature-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+            <h3>One file, nothing else to install</h3>
+            <p>
+              No Electron and no separate .NET install. A single <code>EasyNotch.exe</code> on Windows,
+              or a per-user tarball on Linux that needs no <code>sudo</code>.
+            </p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ACT IV: Windows & Linux Native Split -->
-    <section class="section section-border" id="platforms">
+    <section class="section" id="platforms" aria-labelledby="platforms-title">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow">Two Platforms, One Soul</span>
-          <h2>Native on Windows and Linux.</h2>
-          <p>
-            Shared core services wrapped in purpose-built native UIs for each operating system.
-          </p>
+        <div class="section-head">
+          <p class="section-label">Platforms</p>
+          <h2 id="platforms-title">Native on Windows and Linux.</h2>
+          <p class="section-sub">Shared core services, with a native interface on each system.</p>
         </div>
 
         <div class="os-grid">
-          <article class="spotlight-card os-card reveal" data-delay="1">
+          <article class="os-card">
             <div class="os-head">
               <h3>Windows</h3>
-              <span class="version-pill">WPF &middot; .NET 10</span>
+              <span class="tag">WPF · .NET 10</span>
             </div>
-            <p>
-              Built for 64-bit Windows 10 (1809+) and Windows 11 as a single portable executable.
-            </p>
+            <p>64-bit Windows 10 (1809+) and Windows 11, as a single portable executable.</p>
             <ul class="os-list">
-              <li>Six live themes (including Light mode with matching title bar) &amp; 0–70% notch transparency</li>
-              <li>Windows Core Audio per-app mixer with persistent mutes across restarts</li>
-              <li>GlobalSystemMediaTransportControls for instant Spotify &amp; browser playback</li>
-              <li>Magnet auto-hide when covered, Animation effects awareness, and clean tray controls</li>
+              <li>Six live themes (Light mode gets a matching title bar) and 0–70% notch transparency</li>
+              <li>Windows Core Audio per-app mixer, with mutes remembered across restarts</li>
+              <li>Windows media sessions for Spotify and browser playback</li>
+              <li>Magnet auto-hide, Windows animation settings respected, and tray controls</li>
             </ul>
           </article>
 
-          <article class="spotlight-card os-card linux reveal" data-delay="2">
+          <article class="os-card">
             <div class="os-head">
               <h3>Linux</h3>
-              <span class="version-pill" style="color:var(--rest);border-color:rgba(134,239,172,.3);background:rgba(134,239,172,.1)">Avalonia &middot; X11 / Wayland</span>
+              <span class="tag">Avalonia · X11 / Wayland</span>
             </div>
-            <p>
-              Tested on KDE Plasma 6 (Wayland) and ready for GNOME, Cinnamon, XFCE, Hyprland, and Sway.
-            </p>
+            <p>Tested on KDE Plasma 6 (Wayland), and ready for GNOME, Cinnamon, XFCE, Hyprland and Sway.</p>
             <ul class="os-list">
-              <li>Same six live themes, transparency slider, page icons and magnet auto-hide as Windows</li>
-              <li>MPRIS D-Bus integration with automatic album art fetching</li>
-              <li>PulseAudio &amp; PipeWire per-app faders via <code>pactl</code> and live noise via <code>pacat</code></li>
-              <li>One-command install from a self-contained <code>.tar.gz</code> to <code>~/.local/opt/easy-notch</code>, zero <code>sudo</code> needed</li>
-              <li>Works out of the box on immutable distros like Fedora Silverblue &amp; Bazzite</li>
+              <li>The same six themes, transparency slider, page icons and magnet auto-hide as on Windows</li>
+              <li>MPRIS over D-Bus, with album art fetched automatically</li>
+              <li>PulseAudio and PipeWire per-app faders via <code>pactl</code>, and focus noise via <code>pacat</code></li>
+              <li>One-command install from a self-contained <code>.tar.gz</code> to <code>~/.local/opt/easy-notch</code>, no <code>sudo</code></li>
+              <li>Works on immutable distros such as Fedora Silverblue and Bazzite</li>
             </ul>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ACT V: Install & Closing Reveal -->
-    <section class="section section-border" id="install">
+    <section class="section" id="install" aria-labelledby="install-title">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow">Install v0.2.4</span>
-          <h2>Ready in seconds.</h2>
-          <p>
-            Grab the self-contained release for your OS, or compile from source with the .NET 10 SDK.
-          </p>
+        <div class="section-head">
+          <p class="section-label">Install v0.2.4</p>
+          <h2 id="install-title">Install</h2>
+          <p class="section-sub">Download the self-contained release for your system, or build it from source with the .NET 10 SDK.</p>
         </div>
 
-        <div class="install-box reveal reveal-zoom">
+        <div class="install-box">
           <div class="install-tabs" role="tablist" aria-label="Install methods">
-            <button class="install-tab active" type="button" role="tab" aria-selected="true" data-install-tab="windows">
-              Windows (.exe)
-            </button>
-            <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="linux">
-              Linux (.tar.gz)
-            </button>
-            <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="distros">
-              Linux Dependencies
-            </button>
-            <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="source">
-              Build from Source
-            </button>
+            <button class="install-tab active" type="button" role="tab" aria-selected="true" data-install-tab="windows">Windows (.exe)</button>
+            <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="linux">Linux (.tar.gz)</button>
+            <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="distros">Linux dependencies</button>
+            <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="source">Build from source</button>
           </div>
 
           <div class="install-body">
@@ -861,300 +739,91 @@ linux/publish.sh</pre>
           </div>
         </div>
 
-        <div class="closing-cta reveal reveal-zoom">
+        <div class="closing-cta">
           <h2>Give the top of your screen a purpose.</h2>
-          <p>Free, open-source, 100% local, and ready for Windows and Linux today.</p>
-          <div class="hero-cta-row" style="margin-bottom:0">
-            <a class="btn btn-primary btn-lg" href="https://github.com/danny19862025/easy-notch/releases/latest" target="_blank" rel="noopener noreferrer">
-              Download Easy Notch v0.2.4
-            </a>
-            <a class="btn btn-glass btn-lg" href="https://github.com/danny19862025/easy-notch" target="_blank" rel="noopener noreferrer">
-              Star on GitHub
-            </a>
+          <p>Free, open source, and ready for Windows and Linux today.</p>
+          <div class="closing-actions">
+            <a class="btn btn-primary" href="https://github.com/danny19862025/easy-notch/releases/latest" target="_blank" rel="noopener noreferrer">Download Easy Notch v0.2.4</a>
+            <a class="btn btn-quiet" href="https://github.com/danny19862025/easy-notch" target="_blank" rel="noopener noreferrer">Star on GitHub</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- More Apps by Danny -->
-    <section class="section section-border more-apps-section" id="more-apps" aria-labelledby="more-apps-title">
+    <section class="section" id="more-apps" aria-labelledby="more-apps-title">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow">More by Danny</span>
+        <div class="section-head">
+          <p class="section-label">More by Danny</p>
           <h2 id="more-apps-title">Find more apps I built.</h2>
-          <p>
-            Every project below is free, open-source, and has its own dedicated website &mdash; starting
-            with the desktop companions that pair best with Easy Notch.
-          </p>
+          <p class="section-sub">Every project below is free, open source and has its own website, starting with the desktop companions that pair best with Easy Notch.</p>
         </div>
 
-        <!-- Related Websites -->
-        <div class="more-apps-group">
-          <div class="more-apps-group-head reveal">
-            <span class="more-apps-group-label">
-              <span class="related-dot" aria-hidden="true"></span>
-              Related &middot; Desktop Companions
-            </span>
-            <span class="more-apps-group-sub">Native widgets that pair right alongside Easy Notch</span>
-          </div>
+        <h3 class="apps-group-title">Desktop companions <span>Widgets that sit well next to Easy Notch</span></h3>
+        <ul class="app-list">
+          <li class="app-row">
+            <a class="app-name" href="https://danny19862025.github.io/still-clock/" target="_blank" rel="noopener noreferrer">Still</a>
+            <p class="app-desc">Quiet, deeply customizable desktop clock widget with 16 presets, zero telemetry, and no admin rights.</p>
+            <span class="app-tags">Windows · Linux</span>
+            <a class="app-repo" href="https://github.com/danny19862025/still-clock" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </li>
+          <li class="app-row">
+            <a class="app-name" href="https://danny19862025.github.io/sidestage/" target="_blank" rel="noopener noreferrer">Sidestage</a>
+            <p class="app-desc">Favourite apps and minimized window preview cards tucked cleanly into one edge sidebar, inspired by Stage Manager.</p>
+            <span class="app-tags">Windows · Linux</span>
+            <a class="app-repo" href="https://github.com/danny19862025/sidestage" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </li>
+          <li class="app-row">
+            <a class="app-name" href="https://danny19862025.github.io/prism-monitor/" target="_blank" rel="noopener noreferrer">Prism Monitor</a>
+            <p class="app-desc">Always-on-top quiet telemetry widget showing game FPS, CPU &amp; GPU temps, fan speeds, and Bluetooth batteries.</p>
+            <span class="app-tags">Windows · Linux</span>
+            <a class="app-repo" href="https://github.com/danny19862025/prism-monitor" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </li>
+        </ul>
 
-          <div class="more-apps-grid more-apps-related">
-            <article class="spotlight-card more-app-card is-related reveal" data-delay="1">
-              <div class="more-app-top">
-                <div class="bento-icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-                </div>
-                <span class="app-badge related">Related</span>
-              </div>
-              <div class="more-app-body">
-                <h3>
-                  <a class="more-app-primary-link" href="https://danny19862025.github.io/still-clock/" target="_blank" rel="noopener noreferrer">Still</a>
-                </h3>
-                <p>Quiet, deeply customizable desktop clock widget with 16 presets, zero telemetry, and no admin rights.</p>
-              </div>
-              <div class="more-app-foot">
-                <div class="bento-chips">
-                  <span class="chip">Windows</span>
-                  <span class="chip">Linux</span>
-                </div>
-                <div class="more-app-links">
-                  <a class="more-app-repo" href="https://github.com/danny19862025/still-clock" target="_blank" rel="noopener noreferrer">GitHub</a>
-                  <span class="more-app-visit" aria-hidden="true">Website &nearr;</span>
-                </div>
-              </div>
-            </article>
-
-            <article class="spotlight-card more-app-card is-related reveal" data-delay="2">
-              <div class="more-app-top">
-                <div class="bento-icon indigo" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="M5.5 9h1"/><path d="M5.5 13h1"/></svg>
-                </div>
-                <span class="app-badge related">Related</span>
-              </div>
-              <div class="more-app-body">
-                <h3>
-                  <a class="more-app-primary-link" href="https://danny19862025.github.io/sidestage/" target="_blank" rel="noopener noreferrer">Sidestage</a>
-                </h3>
-                <p>Favourite apps and minimized window preview cards tucked cleanly into one edge sidebar, inspired by Stage Manager.</p>
-              </div>
-              <div class="more-app-foot">
-                <div class="bento-chips">
-                  <span class="chip">Windows</span>
-                  <span class="chip">Linux</span>
-                </div>
-                <div class="more-app-links">
-                  <a class="more-app-repo" href="https://github.com/danny19862025/sidestage" target="_blank" rel="noopener noreferrer">GitHub</a>
-                  <span class="more-app-visit" aria-hidden="true">Website &nearr;</span>
-                </div>
-              </div>
-            </article>
-
-            <article class="spotlight-card more-app-card is-related reveal" data-delay="3">
-              <div class="more-app-top">
-                <div class="bento-icon focus" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>
-                </div>
-                <span class="app-badge related">Related</span>
-              </div>
-              <div class="more-app-body">
-                <h3>
-                  <a class="more-app-primary-link" href="https://danny19862025.github.io/prism-monitor/" target="_blank" rel="noopener noreferrer">Prism Monitor</a>
-                </h3>
-                <p>Always-on-top quiet telemetry widget showing game FPS, CPU &amp; GPU temps, fan speeds, and Bluetooth batteries.</p>
-              </div>
-              <div class="more-app-foot">
-                <div class="bento-chips">
-                  <span class="chip">Windows</span>
-                  <span class="chip">Linux</span>
-                </div>
-                <div class="more-app-links">
-                  <a class="more-app-repo" href="https://github.com/danny19862025/prism-monitor" target="_blank" rel="noopener noreferrer">GitHub</a>
-                  <span class="more-app-visit" aria-hidden="true">Website &nearr;</span>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-
-        <!-- Other Repo Websites -->
-        <div class="more-apps-group">
-          <div class="more-apps-group-head reveal">
-            <span class="more-apps-group-label">More Apps &amp; Websites</span>
-            <span class="more-apps-group-sub">File tools, Linux utilities, and system configurations</span>
-          </div>
-
-          <div class="more-apps-grid">
-            <article class="spotlight-card more-app-card reveal" data-delay="1">
-              <div class="more-app-top">
-                <div class="bento-icon violet" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-                </div>
-                <span class="app-badge">Files</span>
-              </div>
-              <div class="more-app-body">
-                <h3>
-                  <a class="more-app-primary-link" href="https://danny19862025.github.io/orbit-file-manager/" target="_blank" rel="noopener noreferrer">Orbit File Manager</a>
-                </h3>
-                <p>Fast, modern file manager with tabs, multiple views, instant fuzzy search, quick preview, themes, and locked folders.</p>
-              </div>
-              <div class="more-app-foot">
-                <div class="bento-chips">
-                  <span class="chip">Windows</span>
-                  <span class="chip">Linux</span>
-                </div>
-                <div class="more-app-links">
-                  <a class="more-app-repo" href="https://github.com/danny19862025/orbit-file-manager" target="_blank" rel="noopener noreferrer">GitHub</a>
-                  <span class="more-app-visit" aria-hidden="true">Website &nearr;</span>
-                </div>
-              </div>
-            </article>
-
-            <article class="spotlight-card more-app-card reveal" data-delay="2">
-              <div class="more-app-top">
-                <div class="bento-icon rest" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6"/><path d="M19.8 16.5l-5.2-3"/><path d="M4.2 16.5l5.2-3"/></svg>
-                </div>
-                <span class="app-badge">Converter</span>
-              </div>
-              <div class="more-app-body">
-                <h3>
-                  <a class="more-app-primary-link" href="https://danny19862025.github.io/FileWheel/" target="_blank" rel="noopener noreferrer">FileWheel</a>
-                </h3>
-                <p>Native Rust + GTK 4 radial drag-and-drop file converter and tool wheel for images, audio, video, docs, and archives.</p>
-              </div>
-              <div class="more-app-foot">
-                <div class="bento-chips">
-                  <span class="chip">Linux</span>
-                  <span class="chip">Windows</span>
-                </div>
-                <div class="more-app-links">
-                  <a class="more-app-repo" href="https://github.com/danny19862025/FileWheel" target="_blank" rel="noopener noreferrer">GitHub</a>
-                  <span class="more-app-visit" aria-hidden="true">Website &nearr;</span>
-                </div>
-              </div>
-            </article>
-
-            <article class="spotlight-card more-app-card reveal" data-delay="3">
-              <div class="more-app-top">
-                <div class="bento-icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
-                </div>
-                <span class="app-badge">Launcher</span>
-              </div>
-              <div class="more-app-body">
-                <h3>
-                  <a class="more-app-primary-link" href="https://danny19862025.github.io/spotlight/" target="_blank" rel="noopener noreferrer">Spotlight</a>
-                </h3>
-                <p>Fast native Rust + GTK 4 Linux launcher for apps, files, calculations, clipboard pins, and local AI from one shortcut.</p>
-              </div>
-              <div class="more-app-foot">
-                <div class="bento-chips">
-                  <span class="chip">Linux</span>
-                </div>
-                <div class="more-app-links">
-                  <a class="more-app-repo" href="https://github.com/danny19862025/spotlight" target="_blank" rel="noopener noreferrer">GitHub</a>
-                  <span class="more-app-visit" aria-hidden="true">Website &nearr;</span>
-                </div>
-              </div>
-            </article>
-
-            <article class="spotlight-card more-app-card reveal" data-delay="4">
-              <div class="more-app-top">
-                <div class="bento-icon indigo" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L3 7l9 5 9-5-9-5z"/><path d="M3 17l9 5 9-5"/><path d="M3 12l9 5 9-5"/></svg>
-                </div>
-                <span class="app-badge">System</span>
-              </div>
-              <div class="more-app-body">
-                <h3>
-                  <a class="more-app-primary-link" href="https://danny19862025.github.io/ArchEasy/" target="_blank" rel="noopener noreferrer">ArchEasy</a>
-                </h3>
-                <p>Rust + GTK 4 software browser and system manager for Arch Linux covering Pacman, AUR, Flatpak, GitHub builds, and backups.</p>
-              </div>
-              <div class="more-app-foot">
-                <div class="bento-chips">
-                  <span class="chip">Arch Linux</span>
-                </div>
-                <div class="more-app-links">
-                  <a class="more-app-repo" href="https://github.com/danny19862025/ArchEasy" target="_blank" rel="noopener noreferrer">GitHub</a>
-                  <span class="more-app-visit" aria-hidden="true">Website &nearr;</span>
-                </div>
-              </div>
-            </article>
-
-            <article class="spotlight-card more-app-card reveal" data-delay="5">
-              <div class="more-app-top">
-                <div class="bento-icon amber" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
-                </div>
-                <span class="app-badge">Terminal</span>
-              </div>
-              <div class="more-app-body">
-                <h3>
-                  <a class="more-app-primary-link" href="https://danny19862025.github.io/fastfetch-studio/" target="_blank" rel="noopener noreferrer">Fastfetch Studio</a>
-                </h3>
-                <p>One-click Fastfetch config studio with live PTY preview, 5 top community packs, custom PNG/SVG logo upload &amp; resize, and backups.</p>
-              </div>
-              <div class="more-app-foot">
-                <div class="bento-chips">
-                  <span class="chip">Linux</span>
-                </div>
-                <div class="more-app-links">
-                  <a class="more-app-repo" href="https://github.com/danny19862025/fastfetch-studio" target="_blank" rel="noopener noreferrer">GitHub</a>
-                  <span class="more-app-visit" aria-hidden="true">Website &nearr;</span>
-                </div>
-              </div>
-            </article>
-
-            <article class="spotlight-card more-app-card reveal" data-delay="5">
-              <div class="more-app-top">
-                <div class="bento-icon violet" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
-                </div>
-                <span class="app-badge">Dotfiles</span>
-              </div>
-              <div class="more-app-body">
-                <h3>
-                  <a class="more-app-primary-link" href="https://danny19862025.github.io/dotfiles/" target="_blank" rel="noopener noreferrer">NixOS &amp; Dotfiles</a>
-                </h3>
-                <p>Declarative NixOS Flakes, Home Manager, Hyprland &amp; GNOME desktop configs, automated backups, and k3s homelab setup.</p>
-              </div>
-              <div class="more-app-foot">
-                <div class="bento-chips">
-                  <span class="chip">NixOS</span>
-                  <span class="chip">Linux</span>
-                </div>
-                <div class="more-app-links">
-                  <a class="more-app-repo" href="https://github.com/danny19862025/dotfiles" target="_blank" rel="noopener noreferrer">GitHub</a>
-                  <span class="more-app-visit" aria-hidden="true">Website &nearr;</span>
-                </div>
-              </div>
-            </article>
-
-            <article class="spotlight-card more-app-card more-app-card-all reveal" data-delay="6">
-              <div class="more-app-top">
-                <div class="bento-icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.48 0-.24-.01-.87-.01-1.7-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.48A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg>
-                </div>
-                <span class="app-badge">@danny19862025</span>
-              </div>
-              <div class="more-app-body">
-                <h3>
-                  <a class="more-app-primary-link" href="https://github.com/danny19862025" target="_blank" rel="noopener noreferrer">All Projects on GitHub</a>
-                </h3>
-                <p>Explore every repository, release binary, and upcoming open-source experiment directly on my GitHub profile.</p>
-              </div>
-              <div class="more-app-foot">
-                <div class="bento-chips">
-                  <span class="chip">Open Source</span>
-                </div>
-                <div class="more-app-links">
-                  <span class="more-app-visit" aria-hidden="true">Explore &nearr;</span>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
+        <h3 class="apps-group-title">More apps and websites <span>File tools, Linux utilities and system configurations</span></h3>
+        <ul class="app-list">
+          <li class="app-row">
+            <a class="app-name" href="https://danny19862025.github.io/orbit-file-manager/" target="_blank" rel="noopener noreferrer">Orbit File Manager</a>
+            <p class="app-desc">Fast, modern file manager with tabs, multiple views, instant fuzzy search, quick preview, themes, and locked folders.</p>
+            <span class="app-tags">Windows · Linux</span>
+            <a class="app-repo" href="https://github.com/danny19862025/orbit-file-manager" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </li>
+          <li class="app-row">
+            <a class="app-name" href="https://danny19862025.github.io/FileWheel/" target="_blank" rel="noopener noreferrer">FileWheel</a>
+            <p class="app-desc">Native Rust + GTK 4 radial drag-and-drop file converter and tool wheel for images, audio, video, docs, and archives.</p>
+            <span class="app-tags">Linux · Windows</span>
+            <a class="app-repo" href="https://github.com/danny19862025/FileWheel" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </li>
+          <li class="app-row">
+            <a class="app-name" href="https://danny19862025.github.io/spotlight/" target="_blank" rel="noopener noreferrer">Spotlight</a>
+            <p class="app-desc">Fast native Rust + GTK 4 Linux launcher for apps, files, calculations, clipboard pins, and local AI from one shortcut.</p>
+            <span class="app-tags">Linux</span>
+            <a class="app-repo" href="https://github.com/danny19862025/spotlight" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </li>
+          <li class="app-row">
+            <a class="app-name" href="https://danny19862025.github.io/ArchEasy/" target="_blank" rel="noopener noreferrer">ArchEasy</a>
+            <p class="app-desc">Rust + GTK 4 software browser and system manager for Arch Linux covering Pacman, AUR, Flatpak, GitHub builds, and backups.</p>
+            <span class="app-tags">Arch Linux</span>
+            <a class="app-repo" href="https://github.com/danny19862025/ArchEasy" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </li>
+          <li class="app-row">
+            <a class="app-name" href="https://danny19862025.github.io/fastfetch-studio/" target="_blank" rel="noopener noreferrer">Fastfetch Studio</a>
+            <p class="app-desc">One-click Fastfetch config studio with live PTY preview, 5 top community packs, custom PNG/SVG logo upload &amp; resize, and backups.</p>
+            <span class="app-tags">Linux</span>
+            <a class="app-repo" href="https://github.com/danny19862025/fastfetch-studio" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </li>
+          <li class="app-row">
+            <a class="app-name" href="https://danny19862025.github.io/dotfiles/" target="_blank" rel="noopener noreferrer">NixOS &amp; Dotfiles</a>
+            <p class="app-desc">Declarative NixOS Flakes, Home Manager, Hyprland &amp; GNOME desktop configs, automated backups, and k3s homelab setup.</p>
+            <span class="app-tags">NixOS · Linux</span>
+            <a class="app-repo" href="https://github.com/danny19862025/dotfiles" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </li>
+          <li class="app-row app-row-all">
+            <a class="app-name" href="https://github.com/danny19862025" target="_blank" rel="noopener noreferrer">All Projects on GitHub</a>
+            <p class="app-desc">Explore every repository, release binary, and upcoming open-source experiment directly on my GitHub profile.</p>
+            <span class="app-tags">@danny19862025</span>
+          </li>
+        </ul>
       </div>
     </section>
   </main>
@@ -1163,21 +832,21 @@ linux/publish.sh</pre>
     <div class="container footer-inner">
       <div>
         <a class="brand" href="#top">
-          <img class="brand-icon" src="assets/easynotch.png" alt="Easy Notch icon" width="26" height="26" />
+          <img class="brand-icon" src="assets/easynotch.png" alt="" width="24" height="24" />
           <span>Easy Notch</span>
         </a>
-        <div class="footer-meta">Open-source desktop notch for Windows &amp; Linux &middot; Built by danny19862025</div>
+        <p class="footer-meta">Open-source desktop notch for Windows &amp; Linux · Built by danny19862025</p>
       </div>
-
-      <div class="footer-links">
+      <nav class="footer-links" aria-label="Footer">
         <a href="#more-apps">More Apps</a>
         <a href="https://github.com/danny19862025/easy-notch" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://github.com/danny19862025/easy-notch/releases/latest" target="_blank" rel="noopener noreferrer">Releases</a>
         <a href="https://github.com/danny19862025/easy-notch/issues" target="_blank" rel="noopener noreferrer">Issues</a>
-      </div>
+      </nav>
     </div>
   </footer>
 
+  <script src="notch-demo.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
