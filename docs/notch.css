@@ -1,0 +1,312 @@
+/* The live notch demo. Colors come from --n-* variables that app.js sets from the
+   app's six themes, so the demo matches what each theme looks like on the desktop. */
+
+.notch-shell {
+  --n-bg-rgb: 10, 10, 11;
+  --n-alpha: 1;
+  --n-edge: #26262b;
+  --n-fg: #f5f5f7;
+  --n-sub: #9a9aa3;
+  --n-faint: #55555c;
+  --n-field: #1c1c1f;
+  --n-card: #1a1a1d;
+  --n-border: rgba(255, 255, 255, 0.1);
+  --n-accent: #7dd3fc;
+  --n-accent-rgb: 125, 211, 252;
+  --n-on-accent: #0b0b0c;
+  --n-focus: #fdba74;
+  --n-hover: rgba(255, 255, 255, 0.1);
+  --n-press: rgba(255, 255, 255, 0.18);
+  --n-handle: #353540;
+  --n-btn-primary-bg: #ffffff;
+  --n-btn-primary-fg: #050507;
+
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 2;
+  width: 190px;
+  height: 36px;
+  transform: translateX(-50%);
+  border: 1px solid var(--n-edge);
+  border-top: 0;
+  border-radius: 0 0 18px 18px;
+  background: rgba(var(--n-bg-rgb), var(--n-alpha));
+  color: var(--n-fg);
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.7);
+  transition: width 0.5s var(--ease), height 0.5s var(--ease), border-radius 0.5s var(--ease), background-color 0.3s var(--ease);
+}
+.notch-shell.expanded {
+  width: min(560px, calc(100% - 40px));
+  height: 256px;
+  border-radius: 0 0 28px 28px;
+  cursor: default;
+}
+
+.notch-shell button { font-family: var(--font); }
+.notch-shell code {
+  background: var(--n-field);
+  border-color: var(--n-border);
+  color: var(--n-fg);
+}
+
+.notch-closed {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  transition: opacity 0.2s var(--ease);
+}
+.notch-closed-left { display: flex; gap: 10px; }
+.notch-temp { color: var(--n-sub); }
+.expanded .notch-closed { opacity: 0; pointer-events: none; }
+
+.notch-open {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  padding: 8px 12px 18px 24px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s var(--ease);
+}
+.expanded .notch-open { opacity: 1; pointer-events: auto; transition-delay: 0.15s; }
+
+.notch-handle-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.notch-page-label, .notch-close-hint { font-family: var(--mono); font-size: 0.66rem; color: var(--n-faint); }
+.notch-close-hint { justify-self: end; margin-right: 6px; }
+.notch-handle-btn {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 14px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.notch-handle-btn span {
+  width: 44px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--n-handle);
+  transition: background-color 0.2s var(--ease);
+}
+.notch-handle-btn:hover span { background: var(--n-sub); }
+
+.notch-body-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; min-height: 0; }
+.notch-pages-viewport { position: relative; overflow: hidden; }
+
+.notch-page {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition: opacity 0.3s var(--ease), transform 0.45s var(--ease);
+}
+.notch-page.is-prev { transform: translateY(-16px); }
+.notch-page.active { opacity: 1; transform: none; pointer-events: auto; }
+.notch-page[data-page="weather"] { flex-direction: column; align-items: stretch; justify-content: center; }
+
+.notch-dots { display: flex; flex-direction: column; justify-content: center; gap: 3px; }
+.notch-dot {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 26px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--n-faint);
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+.notch-dot:hover { color: var(--n-sub); }
+.notch-dot.active { background: var(--n-press); color: var(--n-fg); }
+
+.n-clock-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 20px; width: 100%; }
+.n-date { font-size: 0.86rem; font-weight: 500; color: var(--n-sub); }
+.n-big-time {
+  font-size: clamp(2.6rem, 2rem + 2vw, 3.6rem);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+.n-city-badge { font-family: var(--mono); font-size: 0.68rem; color: var(--n-faint); margin-top: 4px; }
+.n-cities { display: grid; gap: 2px; }
+.n-city-btn {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 5px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--n-sub);
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+.n-city-btn:hover { background: var(--n-hover); }
+.n-city-btn.active { color: var(--n-fg); font-weight: 500; }
+.city-time { font-family: var(--mono); font-size: 0.76rem; color: var(--n-faint); }
+
+.n-weather-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.n-weather-main { display: flex; align-items: flex-start; gap: 8px; }
+.n-weather-temp { font-size: 2.7rem; font-weight: 400; letter-spacing: -0.04em; line-height: 1; }
+.notch-shell .n-unit-btn {
+  margin-top: 4px;
+  padding: 2px 8px;
+  border: 1px solid var(--n-border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--n-sub);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  cursor: pointer;
+}
+.n-weather-meta { text-align: right; font-size: 0.8rem; color: var(--n-sub); }
+.n-weather-meta strong { display: block; font-weight: 500; color: var(--n-fg); }
+.n-weather-strip { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-top: 16px; }
+.n-hour-card { padding: 8px 4px; border-radius: 10px; background: var(--n-card); text-align: center; }
+.h-t, .h-r { font-family: var(--mono); font-size: 0.64rem; }
+.h-t { color: var(--n-faint); }
+.h-v { font-size: 0.95rem; font-weight: 500; margin: 2px 0; }
+.h-r { color: var(--n-accent); }
+
+.n-media-wrap { display: flex; align-items: center; gap: 18px; width: 100%; }
+.n-album-art {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 92px;
+  border-radius: 14px;
+  background: rgba(var(--n-accent-rgb), 0.14);
+  color: var(--n-accent);
+}
+.n-media-info { flex: 1; min-width: 0; }
+.n-track-title { font-weight: 600; font-size: 1.02rem; }
+.n-track-artist { font-size: 0.78rem; color: var(--n-sub); }
+.n-seek-bar { height: 4px; margin: 14px 0 6px; border-radius: 2px; background: var(--n-field); overflow: hidden; }
+.n-seek-fill { width: 46%; height: 100%; background: var(--n-fg); transition: width 1s linear; }
+.n-seek-times { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 0.64rem; color: var(--n-faint); }
+.n-media-controls { display: flex; justify-content: center; gap: 12px; margin-top: 6px; }
+.n-ctrl-btn {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--n-fg);
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease);
+}
+.n-ctrl-btn:hover { background: var(--n-hover); }
+.n-ctrl-btn.primary { background: var(--n-btn-primary-bg); color: var(--n-btn-primary-fg); }
+
+.n-focus-grid { display: flex; align-items: center; justify-content: space-between; gap: 20px; width: 100%; }
+.n-focus-timer {
+  font-size: clamp(2.6rem, 2rem + 2vw, 3.4rem);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--n-focus);
+  font-variant-numeric: tabular-nums;
+}
+.n-focus-sub { margin-top: 6px; font-size: 0.78rem; color: var(--n-sub); }
+.n-focus-actions { display: grid; justify-items: end; gap: 12px; }
+.n-pill-group { display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--n-field); }
+.n-mini-pill {
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--n-sub);
+  font-size: 0.74rem;
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+.n-mini-pill.active { background: var(--n-press); color: var(--n-fg); }
+.n-start-btn {
+  height: 34px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--n-accent);
+  color: var(--n-on-accent);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.n-notes-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; }
+.n-note-card { padding: 12px 14px; border-radius: 12px; background: var(--n-card); }
+.n-note-title { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 8px; font-size: 0.86rem; font-weight: 600; }
+.n-note-pin { font-family: var(--mono); font-size: 0.64rem; font-weight: 400; color: var(--n-accent); }
+.n-check-row { display: flex; align-items: center; gap: 8px; padding: 3px 0; font-size: 0.8rem; color: var(--n-sub); cursor: pointer; }
+.n-check-row input { accent-color: var(--n-accent); margin: 0; }
+.n-note-text { font-size: 0.8rem; line-height: 1.55; color: var(--n-sub); }
+
+.n-mixer-list { display: grid; gap: 10px; width: 100%; }
+.n-mixer-row { display: grid; grid-template-columns: 72px minmax(0, 1fr) 42px; align-items: center; gap: 12px; font-size: 0.82rem; }
+.n-mixer-row strong { font-weight: 600; }
+.n-mixer-row span:first-child { color: var(--n-sub); }
+.n-mixer-row input { width: 100%; accent-color: var(--n-accent); }
+.n-mixer-val { font-family: var(--mono); font-size: 0.72rem; color: var(--n-sub); text-align: right; }
+
+/* The equalizer mirrors the real notch's "music is playing" indicator. */
+.eq-bars { display: flex; align-items: flex-end; gap: 2px; height: 14px; }
+.eq-bars span {
+  width: 3px;
+  height: 5px;
+  border-radius: 2px;
+  background: var(--n-accent);
+  animation: eq 0.9s var(--ease) infinite alternate;
+}
+.eq-bars span:nth-child(2) { animation-delay: -0.3s; }
+.eq-bars span:nth-child(3) { animation-delay: -0.6s; }
+.eq-bars span:nth-child(4) { animation-delay: -0.15s; }
+.eq-bars.paused span { animation-play-state: paused; }
+@keyframes eq { to { height: 14px; } }
+
+.notch-auto-bar { position: absolute; left: 24px; right: 24px; bottom: 0; height: 2px; }
+.notch-auto-fill { width: 0; height: 100%; background: rgba(var(--n-accent-rgb), 0.55); }
+.notch-auto-fill.running { animation: auto-fill 3.6s linear forwards; }
+@keyframes auto-fill { to { width: 100%; } }
+
+@media (max-width: 520px) {
+  .notch-shell.expanded { width: calc(100% - 20px); height: 248px; }
+  .notch-open { padding: 8px 8px 16px 16px; }
+  .notch-close-hint { visibility: hidden; }
+  .n-clock-grid { grid-template-columns: minmax(0, 1fr); }
+  .n-cities { display: none; }
+  .n-weather-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .n-hour-card:nth-child(n + 5) { display: none; }
+  .n-weather-meta { font-size: 0.72rem; }
+  .n-album-art { width: 64px; height: 64px; }
+  .n-focus-grid { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .n-focus-actions { justify-items: start; }
+  .n-notes-grid { grid-template-columns: minmax(0, 1fr); }
+  .n-note-card + .n-note-card { display: none; }
+  .n-mixer-row { grid-template-columns: 60px minmax(0, 1fr) 38px; }
+}
