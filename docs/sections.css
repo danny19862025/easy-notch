@@ -219,7 +219,9 @@
   }
   .nav-links.open { display: flex; }
   .nav-links a { padding: 12px 0; font-size: 1rem; border-bottom: 1px solid var(--line); }
-  .nav-github span { display: none; }
+  .nav-github span, .brand-version { display: none; }
+  .nav-inner, .nav-actions { gap: 12px; }
+  .nav-actions { margin-left: auto; }
   .mobile-menu-btn { display: inline-flex; }
 
   .stat-row { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 14px; }
