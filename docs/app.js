@@ -22,28 +22,35 @@
     });
   }
 
-  // The About doors stick under the header wide open, then close over the first
+  // The About doors stick under the header slightly apart, then close over the first
   // three quarters of the pinned scroll; the last quarter holds them shut to read.
+  // Wheel scrolling moves in steps, so the drawn value glides toward the scroll
+  // target each frame instead of jumping with every notch.
   const about = document.querySelector(".about");
   const doors = about?.querySelector(".doors");
   if (doors && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     about.classList.add("about--pinned");
-    let queued = false;
-    const updateDoors = () => {
-      queued = false;
+    let drawn = null;
+    let frame = 0;
+    const targetSplit = () => {
       const pinnedRange = about.offsetHeight - doors.offsetHeight;
       const scrolled = doors.getBoundingClientRect().top - about.getBoundingClientRect().top;
       const progress = pinnedRange > 0 ? Math.min(1, scrolled / (pinnedRange * 0.75)) : 1;
-      doors.style.setProperty("--split", (1 - progress * progress * (3 - 2 * progress)).toFixed(3));
+      return 1 - progress * progress * (3 - 2 * progress);
+    };
+    const step = () => {
+      const target = targetSplit();
+      drawn = drawn === null ? target : drawn + (target - drawn) * 0.12;
+      if (Math.abs(target - drawn) < 0.001) drawn = target;
+      doors.style.setProperty("--split", drawn.toFixed(4));
+      frame = drawn === target ? 0 : requestAnimationFrame(step);
     };
     const queueDoors = () => {
-      if (queued) return;
-      queued = true;
-      requestAnimationFrame(updateDoors);
+      if (!frame) frame = requestAnimationFrame(step);
     };
     window.addEventListener("scroll", queueDoors, { passive: true });
     window.addEventListener("resize", queueDoors);
-    updateDoors();
+    step();
   }
 
   const tabs = document.querySelectorAll("[data-install-tab]");
