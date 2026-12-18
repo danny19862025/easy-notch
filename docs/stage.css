@@ -1,0 +1,120 @@
+/* The framed screen the notch demo hangs from, plus the theme bar and page dock under it. */
+
+.monitor-stage {
+  position: relative;
+  height: 400px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: #0d0d10;
+  overflow: hidden;
+}
+
+.stage-corner { position: absolute; width: 14px; height: 14px; border-color: var(--ink-3); border-style: solid; z-index: 1; }
+.stage-corner.tl { top: 10px; left: 10px; border-width: 1px 0 0 1px; }
+.stage-corner.tr { top: 10px; right: 10px; border-width: 1px 1px 0 0; }
+.stage-corner.bl { bottom: 10px; left: 10px; border-width: 0 0 1px 1px; }
+.stage-corner.br { bottom: 10px; right: 10px; border-width: 0 1px 1px 0; }
+
+.stage-desktop { position: absolute; inset: 0; }
+.mock-window {
+  position: absolute;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--raised);
+  padding: 34px 18px 18px;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+.mock-window::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 24px;
+  border-bottom: 1px solid var(--line-strong);
+  background: var(--surface);
+  border-radius: 10px 10px 0 0;
+}
+.mock-window span { height: 8px; border-radius: 4px; background: var(--line-strong); }
+.mock-window span:nth-child(2) { width: 72%; }
+.mock-window span:nth-child(3) { width: 48%; }
+.mock-window.w1 { left: 8%; top: 22%; width: 52%; height: 62%; background: #1c2a36; }
+.mock-window.w1 span { background: #2d4152; }
+.mock-window.w2 { right: 7%; top: 12%; width: 36%; height: 46%; }
+
+.stage-readout {
+  position: absolute;
+  left: 32px;
+  right: 32px;
+  bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--ink-3);
+}
+
+.stage-controls { display: grid; gap: 12px; margin-top: 14px; }
+
+.monitor-look-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 28px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.look-group { display: flex; align-items: center; gap: 14px; }
+.look-group-slider { flex: 1 1 220px; }
+.look-label { font-family: var(--mono); font-size: 0.72rem; color: var(--ink-3); white-space: nowrap; }
+.look-label strong { font-weight: 500; color: var(--ink); margin-left: 6px; }
+.look-swatches { display: flex; gap: 8px; }
+
+.theme-swatch {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--sw-edge);
+  background: var(--sw-bg);
+  cursor: pointer;
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+.theme-swatch::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--sw-accent);
+}
+.theme-swatch:hover { transform: scale(1.08); }
+.theme-swatch.active { box-shadow: 0 0 0 2px var(--canvas), 0 0 0 3px var(--ink); }
+.theme-swatch.mini { width: 20px; height: 20px; }
+
+.look-slider { flex: 1; min-width: 120px; accent-color: var(--accent); }
+
+.monitor-dock { display: flex; flex-wrap: wrap; gap: 6px; }
+.dock-pill {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  font-size: 0.8rem;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+.dock-pill:hover { color: var(--ink); border-color: var(--line-strong); }
+.dock-pill.active { background: var(--raised); color: var(--ink); border-color: var(--line-strong); }
+.dock-auto { margin-left: auto; font-family: var(--mono); font-size: 0.72rem; }
+.dock-auto.active { color: var(--accent); }
