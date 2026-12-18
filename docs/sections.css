@@ -14,11 +14,15 @@
 
 /* Doors */
 .about { position: relative; background: var(--night); padding: var(--gut) 0; }
+/* The section is taller than the screen and the doors stick under the header while app.js
+   eases --split from 1 to 0, so the halves slide shut and the text fades in as you scroll. */
+.about--pinned { height: 220svh; }
+.about--pinned .doors { position: sticky; top: var(--head-h); height: calc(100svh - var(--head-h)); }
 .doors { --split: 0; display: grid; grid-template-columns: 1fr 1fr; overflow: clip; }
-/* app.js eases --split from 1 to 0 as the section scrolls in, so the two halves slide shut. */
 .door--a, .door--b { will-change: transform; }
-.door--a { transform: translateX(calc(var(--split) * -24vw)); }
-.door--b { transform: translateX(calc(var(--split) * 24vw)); }
+.door--a { transform: translateX(calc(var(--split) * -22vw)); }
+.door--b { transform: translateX(calc(var(--split) * 22vw)); }
+.door > h2, .door__text { opacity: calc(1 - var(--split) * 1.6); }
 .door { position: relative; display: flex; flex-direction: column; min-height: 80svh; padding: clamp(32px, 5vw, 84px) var(--pad); background: var(--moss); overflow: hidden; isolation: isolate; }
 .door::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0.5; background: repeating-linear-gradient(115deg, transparent 0 22px, rgba(195, 236, 108, 0.035) 22px 23px); }
 .door--a { padding-right: clamp(72px, 9vw, 140px); box-shadow: inset -1px 0 0 rgba(0, 0, 0, 0.4); }
@@ -33,7 +37,10 @@
 .groove--b i { top: 64%; left: 38%; }
 @media (max-width: 799.98px) {
   .doors { grid-template-columns: 1fr; }
+  .about--pinned { height: auto; }
+  .about--pinned .doors { position: static; height: auto; }
   .door--a, .door--b { transform: none; }
+  .door > h2, .door__text { opacity: 1; }
   .door { min-height: 0; }
   .door--a { padding: 48px var(--pad) 84px; }
   .door--b { padding: 84px var(--pad) 48px; }

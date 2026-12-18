@@ -22,15 +22,19 @@
     });
   }
 
-  // The About doors start apart and close as the section scrolls up into view.
-  const doors = document.querySelector(".doors");
+  // The About doors stick under the header wide open, then close over the first
+  // three quarters of the pinned scroll; the last quarter holds them shut to read.
+  const about = document.querySelector(".about");
+  const doors = about?.querySelector(".doors");
   if (doors && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    about.classList.add("about--pinned");
     let queued = false;
     const updateDoors = () => {
       queued = false;
-      const vh = window.innerHeight;
-      const progress = Math.min(1, Math.max(0, (vh - doors.getBoundingClientRect().top) / (vh * 0.85)));
-      doors.style.setProperty("--split", Math.pow(1 - progress, 1.6).toFixed(3));
+      const pinnedRange = about.offsetHeight - doors.offsetHeight;
+      const scrolled = doors.getBoundingClientRect().top - about.getBoundingClientRect().top;
+      const progress = pinnedRange > 0 ? Math.min(1, scrolled / (pinnedRange * 0.75)) : 1;
+      doors.style.setProperty("--split", (1 - progress * progress * (3 - 2 * progress)).toFixed(3));
     };
     const queueDoors = () => {
       if (queued) return;
