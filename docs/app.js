@@ -1,14 +1,25 @@
-// Site chrome: mobile menu, install tabs (including the #install-linux deep link), copy buttons.
+// Site chrome: header state, full-screen menu, install tabs (including the #install-linux deep link), copy buttons.
 (() => {
-  const menuBtn = document.getElementById("mobile-menu-btn");
-  const navLinks = document.getElementById("nav-links");
-  if (menuBtn && navLinks) {
+  const head = document.getElementById("site-head");
+  const menuBtn = document.getElementById("menu-btn");
+  const menu = document.getElementById("menu");
+  if (head) {
+    const onScroll = () => head.classList.toggle("is-scrolled", window.scrollY > 24);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+  if (head && menuBtn && menu) {
     const setOpen = (open) => {
-      navLinks.classList.toggle("open", open);
+      head.classList.toggle("is-open", open);
       menuBtn.setAttribute("aria-expanded", String(open));
+      menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      document.body.style.overflow = open ? "hidden" : "";
     };
-    menuBtn.addEventListener("click", () => setOpen(!navLinks.classList.contains("open")));
-    navLinks.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setOpen(false)));
+    menuBtn.addEventListener("click", () => setOpen(!head.classList.contains("is-open")));
+    menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setOpen(false)));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && head.classList.contains("is-open")) setOpen(false);
+    });
   }
 
   const tabs = document.querySelectorAll("[data-install-tab]");

@@ -6,12 +6,13 @@
 
   const handleBtn = document.getElementById("notch-handle-btn");
   const pageLabel = document.getElementById("notch-page-label");
-  const stagePage = document.getElementById("stage-page");
-  const stageLook = document.getElementById("stage-look");
+  const readPage = document.getElementById("read-page");
+  const readTheme = document.getElementById("read-theme");
+  const readAlpha = document.getElementById("read-alpha");
   const dots = document.querySelectorAll(".notch-dot");
   const pages = document.querySelectorAll(".notch-page");
   const dockPills = document.querySelectorAll(".dock-pill[data-dock]");
-  const chapters = document.querySelectorAll(".chapter-card");
+  const pageCards = document.querySelectorAll(".page-card[data-page]");
   const autoBarFill = document.getElementById("notch-auto-fill");
   const autoSlideBtn = document.getElementById("auto-slide-btn");
 
@@ -51,9 +52,8 @@
   }
 
   function markActive(key) {
-    chapters.forEach((ch) => ch.classList.toggle("is-active", ch.dataset.chapter === key));
     dockPills.forEach((dp) => dp.classList.toggle("active", dp.dataset.dock === key));
-    if (stagePage) stagePage.textContent = `page · ${pageLabels[key].toLowerCase()}`;
+    if (readPage) readPage.textContent = pageLabels[key];
   }
 
   function show(key) {
@@ -136,33 +136,27 @@
     })
   );
   dockPills.forEach((pill) => pill.addEventListener("click", () => show(pill.dataset.dock)));
-  chapters.forEach((ch) => {
-    ch.addEventListener("click", () => show(ch.dataset.chapter));
-    ch.addEventListener("keydown", (e) => {
+  // A page card opens its page in the live notch and brings the hero screen back into view.
+  const screen = document.getElementById("monitor-stage");
+  function openFromCard(card) {
+    show(card.dataset.page);
+    screen?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+  pageCards.forEach((card) => {
+    card.tabIndex = 0;
+    card.setAttribute("role", "button");
+    card.setAttribute("aria-label", `Open ${pageLabels[card.dataset.page]} in the live demo`);
+    card.addEventListener("click", () => openFromCard(card));
+    card.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        show(ch.dataset.chapter);
+        openFromCard(card);
       }
     });
   });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && isOpen()) show("pill");
   });
-
-  // Scrolling the tour drives the demo, but only where the demo sticks beside it.
-  const wideLayout = window.matchMedia("(min-width: 1021px)");
-  if ("IntersectionObserver" in window && chapters.length) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (!wideLayout.matches) return;
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) show(entry.target.dataset.chapter);
-        });
-      },
-      { rootMargin: "-40% 0px -45% 0px" }
-    );
-    chapters.forEach((ch) => observer.observe(ch));
-  }
 
   setTimeout(() => show("clock"), 600);
 
@@ -186,6 +180,9 @@
   const themeName = document.getElementById("look-theme-name");
   const slider = document.getElementById("look-transparency-slider");
   const sliderValue = document.getElementById("look-transparency-val");
+  const previewName = document.getElementById("preview-name");
+  const previewAlpha = document.getElementById("preview-alpha");
+  const themeTargets = document.querySelectorAll("[data-notch-theme-target]");
   let themeId = "midnight";
   let transparency = 0;
 
@@ -193,13 +190,16 @@
     themeId = id in THEMES ? id : "midnight";
     transparency = Math.min(70, Math.max(0, Math.round(pct)));
     const t = THEMES[themeId];
-    Object.entries(VAR_NAMES).forEach(([key, cssVar]) => notch.style.setProperty(cssVar, t[key]));
-    notch.style.setProperty("--n-alpha", String((100 - transparency) / 100));
+    themeTargets.forEach((el) => {
+      Object.entries(VAR_NAMES).forEach(([key, cssVar]) => el.style.setProperty(cssVar, t[key]));
+      el.style.setProperty("--n-alpha", String((100 - transparency) / 100));
+    });
 
-    if (themeName) themeName.textContent = t.name;
+    [themeName, readTheme, previewName].forEach((el) => el && (el.textContent = t.name));
     if (sliderValue) sliderValue.textContent = `${transparency}%`;
+    if (readAlpha) readAlpha.textContent = `${transparency}%`;
+    if (previewAlpha) previewAlpha.textContent = `${transparency}% transparent`;
     if (slider && Number(slider.value) !== transparency) slider.value = String(transparency);
-    if (stageLook) stageLook.textContent = `${t.name.toLowerCase()} · ${transparency}%`;
     swatches.forEach((sw) => {
       const on = sw.dataset.theme === themeId;
       sw.classList.toggle("active", on);
@@ -212,6 +212,7 @@
   applyLook("midnight", 0);
 
   const closedTime = document.getElementById("notch-closed-time");
+  const nowLabels = document.querySelectorAll(".js-now");
   const bigTime = document.getElementById("n-big-time");
   const dateEl = document.getElementById("n-date");
   const cityLabel = document.getElementById("n-city-label");
@@ -224,6 +225,7 @@
 
   function updateClocks() {
     if (closedTime) closedTime.textContent = timeOf(null);
+    nowLabels.forEach((el) => (el.textContent = timeOf(el.dataset.tz || null)));
     if (bigTime) bigTime.textContent = timeOf(selectedTz);
     if (dateEl) dateEl.textContent = format({ weekday: "long", month: "short", day: "numeric" }, selectedTz);
     if (cityLabel) cityLabel.textContent = selectedCity;
