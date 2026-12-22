@@ -18,6 +18,7 @@ public partial class IslandWindow : Window
     readonly MediaService _media = new();
     readonly FocusTimer _focus;
     readonly ClipboardHistory _clips = new();
+    readonly NotificationService _notifications = new();
     readonly NotesStore _notes = new();
     readonly WeatherService _weather;
     readonly UpdateChecker _updates;
@@ -49,7 +50,7 @@ public partial class IslandWindow : Window
 
         var ctx = new PageContext
         {
-            Settings = settings, Media = _media, Focus = _focus, Clips = _clips, Notes = _notes, Weather = _weather,
+            Settings = settings, Media = _media, Focus = _focus, Clips = _clips, Notifications = _notifications, Notes = _notes, Weather = _weather,
             Updates = _updates, GoTo = id => GoTo(id),
         };
         Add("clock", new ClockPage(ctx));
@@ -58,6 +59,8 @@ public partial class IslandWindow : Window
         Add("focus", new FocusPage(ctx));
         Add("notes", new NotesPage(ctx));
         Add("clipboard", new ClipboardPage(ctx));
+        Add("notifications", new InboxPage(ctx, messagesOnly: false));
+        Add("messages", new InboxPage(ctx, messagesOnly: true));
         Add("mixer", new MixerPage(ctx));
         Add("about", new AboutPage(ctx));
         // Settings lives in its own window, not in the notch.
@@ -78,6 +81,7 @@ public partial class IslandWindow : Window
             DispatcherTimer.RunOnce(() => { Reposition(); LinuxDesktop.ApplyNotchHints(this); UpdateInputRegion(); }, TimeSpan.FromMilliseconds(500));
             UpdateInputRegion();
             _clips.Attach(this);
+            _notifications.Start();
             if (IsOn("weather")) _weather.Start();
             _ = _updates.CheckIfDueAsync();
             await _media.StartAsync();
@@ -211,26 +215,30 @@ public partial class IslandWindow : Window
         // One small icon per page (clock, weather, music…); the current page is lit
         // and sits on a soft pill, the others are dimmed until hovered.
         // Icons shrink a little when there are many pages so they always fit.
-        double size = _order.Count > 7 ? 15 : 16;
-        double step = _order.Count > 7 ? 23 : 26;
+        double size = _order.Count > 8 ? 16 : 17;
+        double step = _order.Count > 8 ? 22 : 26;
         foreach (var id in _order)
         {
             bool on = id == _current;
+            bool isEmoji = id is "notifications" or "messages";
             var icon = new TextBlock
             {
-                Text = SettingsPage.PageIcons[id], FontFamily = Res.Icons, FontSize = size,
+                Text = SettingsPage.PageIcons[id],
+                FontSize = isEmoji ? size - 1 : size,
                 Foreground = Res.Brush(on ? "Fg" : "Faint"),
+                Opacity = isEmoji ? (on ? 1.0 : 0.72) : 1.0,
                 HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center, VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center,
             };
+            if (!isEmoji) icon.FontFamily = Res.Icons;
             var hit = new Border
             {
-                Width = 28, Height = step - 2, Margin = new Thickness(0, 1, 0, 1), CornerRadius = new CornerRadius(8),
+                Width = 30, Height = step - 1, Margin = new Thickness(0, 0.5, 0, 0.5), CornerRadius = new CornerRadius(8),
                 Background = on ? Res.Brush("Press") : Brushes.Transparent, Child = icon, Cursor = Hand,
             };
             if (!on)
             {
-                hit.PointerEntered += (_, _) => icon.Foreground = Res.Brush("Sub");
-                hit.PointerExited += (_, _) => icon.Foreground = Res.Brush("Faint");
+                hit.PointerEntered += (_, _) => { if (isEmoji) icon.Opacity = 1.0; else icon.Foreground = Res.Brush("Sub"); };
+                hit.PointerExited += (_, _) => { if (isEmoji) icon.Opacity = 0.72; else icon.Foreground = Res.Brush("Faint"); };
             }
             ToolTip.SetTip(hit, SettingsPage.PageNames[id]);
             string target = id;

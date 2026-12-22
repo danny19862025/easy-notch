@@ -9,6 +9,7 @@ public sealed class PageContext
     public required MediaService Media { get; init; }
     public required FocusTimer Focus { get; init; }
     public required ClipboardHistory Clips { get; init; }
+    public required NotificationService Notifications { get; init; }
     public required NotesStore Notes { get; init; }
     public required WeatherService Weather { get; init; }
     public required UpdateChecker Updates { get; init; }

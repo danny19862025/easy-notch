@@ -25,6 +25,7 @@ public partial class IslandWindow : Window
     readonly MediaService _media;
     readonly FocusTimer _focus;
     readonly ClipboardHistory _clips = new();
+    readonly NotificationService _notifications;
     readonly NotesStore _notes = new();
     readonly WeatherService _weather;
     readonly UpdateChecker _updates;
@@ -42,13 +43,14 @@ public partial class IslandWindow : Window
         InitializeComponent();
         _settings = settings;
         _media = new MediaService(Dispatcher);
+        _notifications = new NotificationService(Dispatcher);
         _focus = new FocusTimer(settings);
         _weather = new WeatherService(settings);
         _updates = new UpdateChecker(settings);
 
         var ctx = new PageContext
         {
-            Settings = settings, Media = _media, Focus = _focus, Clips = _clips, Notes = _notes, Weather = _weather,
+            Settings = settings, Media = _media, Focus = _focus, Clips = _clips, Notifications = _notifications, Notes = _notes, Weather = _weather,
             Updates = _updates, GoTo = id => GoTo(id),
         };
         Add("clock", new ClockPage(ctx));
@@ -57,6 +59,8 @@ public partial class IslandWindow : Window
         Add("focus", new FocusPage(ctx));
         Add("notes", new NotesPage(ctx));
         Add("clipboard", new ClipboardPage(ctx));
+        Add("notifications", new InboxPage(ctx, messagesOnly: false));
+        Add("messages", new InboxPage(ctx, messagesOnly: true));
         Add("mixer", new MixerPage(ctx));
         Add("about", new AboutPage(ctx));
         // Settings lives in its own window, not in the notch.
@@ -74,6 +78,7 @@ public partial class IslandWindow : Window
         {
             Reposition();
             _clips.Attach(this);
+            _notifications.Start();
             if (IsOn("weather")) _weather.Start();
             _ = _updates.CheckIfDueAsync();
             await _media.StartAsync();
@@ -179,30 +184,34 @@ public partial class IslandWindow : Window
         // One small icon per page (clock, weather, music…); the current page is lit
         // and sits on a soft pill, the others are dimmed until hovered.
         // Icons shrink a little when there are many pages so they always fit.
-        double size = _order.Count > 7 ? 13 : 14;
-        double step = _order.Count > 7 ? 23 : 26;
+        double size = _order.Count > 8 ? 15 : 16;
+        double step = _order.Count > 8 ? 22 : 26;
         var faint = (Brush)FindResource("Faint");
         var sub = (Brush)FindResource("Sub");
+        var emojiFont = new FontFamily("Segoe UI Emoji");
         foreach (var id in _order)
         {
             bool on = id == _current;
+            bool isEmoji = id is "notifications" or "messages";
             var (glyph, name) = SettingsPage.PageInfo[id];
             var icon = new TextBlock
             {
-                Text = glyph, FontFamily = (FontFamily)FindResource("Icons"), FontSize = size,
+                Text = glyph, FontFamily = isEmoji ? emojiFont : (FontFamily)FindResource("Icons"),
+                FontSize = size,
                 Foreground = on ? (Brush)FindResource("Fg") : faint,
+                Opacity = isEmoji ? (on ? 1.0 : 0.72) : 1.0,
                 HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
             };
             var hit = new Border
             {
-                Width = 28, Height = step - 2, Margin = new Thickness(0, 1, 0, 1), CornerRadius = new CornerRadius(8),
+                Width = 30, Height = step - 1, Margin = new Thickness(0, 0.5, 0, 0.5), CornerRadius = new CornerRadius(8),
                 Background = on ? (Brush)FindResource("Press") : Brushes.Transparent,
                 Child = icon, Cursor = Cursors.Hand, ToolTip = name,
             };
             if (!on)
             {
-                hit.MouseEnter += (_, _) => icon.Foreground = sub;
-                hit.MouseLeave += (_, _) => icon.Foreground = faint;
+                hit.MouseEnter += (_, _) => { if (isEmoji) icon.Opacity = 1.0; else icon.Foreground = sub; };
+                hit.MouseLeave += (_, _) => { if (isEmoji) icon.Opacity = 0.72; else icon.Foreground = faint; };
             }
             string target = id;
             hit.MouseLeftButtonUp += (_, e) => { GoTo(target); e.Handled = true; };

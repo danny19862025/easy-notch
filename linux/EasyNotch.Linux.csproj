@@ -9,7 +9,7 @@
     <AssemblyName>easy-notch</AssemblyName>
     <RootNamespace>EasyNotch</RootNamespace>
     <Product>Easy Notch</Product>
-    <Version>0.2.5</Version>
+    <Version>0.2.6</Version>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
     <BuiltInComInteropSupport>false</BuiltInComInteropSupport>
     <!-- Pages take a PageContext, so the runtime XAML loader (which needs a parameterless constructor) is never used. -->
@@ -28,6 +28,7 @@
   <ItemGroup>
     <!-- Shared with the Windows app, unchanged. -->
     <Compile Include="../Services/Notes.cs" Link="Shared/Notes.cs" />
+    <Compile Include="../Services/NotificationModel.cs" Link="Shared/NotificationModel.cs" />
     <Compile Include="../Services/Updates.cs" Link="Shared/Updates.cs" />
     <Compile Include="../Services/Weather.cs" Link="Shared/Weather.cs" />
     <AvaloniaResource Include="Assets/**" />

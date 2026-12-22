@@ -16,6 +16,8 @@ public partial class SettingsPage : UserControl, IPage
         ["focus"] = "Focus",
         ["notes"] = "Notes",
         ["clipboard"] = "Clipboard",
+        ["notifications"] = "Notifications",
+        ["messages"] = "Messages",
         ["mixer"] = "Volume Mixer",
         ["about"] = "About",
     };
@@ -29,6 +31,8 @@ public partial class SettingsPage : UserControl, IPage
         ["focus"] = "\ue425",     // timer
         ["notes"] = "\uf1fc",     // sticky_note_2
         ["clipboard"] = "\ue14f", // content_paste
+        ["notifications"] = "🔔",
+        ["messages"] = "💬",
         ["mixer"] = "\ue429",     // tune
         ["about"] = "\ue88e",     // info
     };

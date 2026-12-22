@@ -57,7 +57,7 @@ public sealed class Settings
     public bool CheckForUpdates { get; set; } = true;
     public DateTime LastUpdateCheck { get; set; }
 
-    public static readonly string[] AllWidgets = ["clock", "weather", "media", "focus", "notes", "clipboard", "mixer", "about"];
+    public static readonly string[] AllWidgets = ["clock", "weather", "media", "focus", "notes", "clipboard", "notifications", "messages", "mixer", "about"];
 
     /// <summary>Everything Easy Notch stores lives here, on this PC only.</summary>
     public static string Dir { get; } = Path.Combine(
