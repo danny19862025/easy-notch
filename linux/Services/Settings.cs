@@ -35,6 +35,8 @@ public sealed class Settings
     public string Theme { get; set; } = Themes.DefaultId;
     /// <summary>How see-through the notch background is, 0 (solid) to 0.7.</summary>
     public double Transparency { get; set; }
+    /// <summary>Expand the notch automatically when the mouse hovers over it.</summary>
+    public bool OpenOnHover { get; set; }
     /// <summary>"pomodoro": focus then break, repeating. "zen": one focus session.</summary>
     public string FocusMode { get; set; } = "pomodoro";
     public bool ClipboardPaused { get; set; }

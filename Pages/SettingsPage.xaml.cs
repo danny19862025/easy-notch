@@ -37,6 +37,7 @@ public partial class SettingsPage : UserControl, IPage
         BuildWidgets();
         BuildPlaces();
         Startup.IsChecked = StartWithWindows.IsOn;
+        OpenOnHover.IsChecked = _ctx.Settings.OpenOnHover;
         Tuck.IsChecked = _ctx.Settings.TuckOverFullScreen;
         Magnet.IsChecked = _ctx.Settings.AutoHideWhenCovered;
         AutoUpdate.IsChecked = _ctx.Settings.CheckForUpdates;
@@ -258,6 +259,12 @@ public partial class SettingsPage : UserControl, IPage
     {
         try { StartWithWindows.Set(Startup.IsChecked == true); }
         catch { Startup.IsChecked = StartWithWindows.IsOn; }
+    }
+
+    void OpenOnHover_Click(object sender, RoutedEventArgs e)
+    {
+        _ctx.Settings.OpenOnHover = OpenOnHover.IsChecked == true;
+        _ctx.Settings.Save();
     }
 
     void Magnet_Click(object sender, RoutedEventArgs e)

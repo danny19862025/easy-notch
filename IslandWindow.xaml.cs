@@ -90,6 +90,18 @@ public partial class IslandWindow : Window
         _focus.PhaseEnded += _ => { if (!_expanded && IsOn("focus")) Expand("focus"); };
         _tick.Tick += (_, _) => OnTick();
         Themes.Changed += OnThemeChanged;
+        _hoverOpen.Tick += (_, _) =>
+        {
+            _hoverOpen.Stop();
+            if (!_expanded && _settings.OpenOnHover && Notch.IsMouseOver) Expand();
+        };
+        _hoverClose.Tick += (_, _) =>
+        {
+            if (!_expanded || !_settings.OpenOnHover || Notch.IsMouseOver) { _hoverClose.Stop(); return; }
+            if (Mouse.Captured is not null || Keyboard.FocusedElement is System.Windows.Controls.Primitives.TextBoxBase) return;
+            _hoverClose.Stop();
+            Collapse();
+        };
         _magnet.Tick += (_, _) => CheckMagnet();
         _magnet.Start();
 
@@ -280,6 +292,11 @@ public partial class IslandWindow : Window
 
     void Expand(string? page = null)
     {
+        _hoverOpen.Stop();
+        _hoverClose.Stop();
+        var self = new WindowInteropHelper(this).Handle;
+        var fg = GetForegroundWindow();
+        if (fg != IntPtr.Zero && fg != self) _prevFg = fg;
         _expanded = true;
         Notch.Cursor = null;
         Fade(Compact, 0, collapseAtEnd: true);
@@ -294,6 +311,7 @@ public partial class IslandWindow : Window
     /// <summary>Opens (or brings forward) the Settings window and tucks the notch away.</summary>
     public void OpenSettings()
     {
+        _prevFg = IntPtr.Zero;
         if (_expanded) Collapse();
         if (_settingsWindow is { IsLoaded: true })
         {
@@ -309,11 +327,17 @@ public partial class IslandWindow : Window
 
     void Collapse()
     {
+        _hoverOpen.Stop();
+        _hoverClose.Stop();
         _expanded = false;
         if (_pages["notes"].Page is NotesPage np) np.Flush();
         Fade(Expanded, 0, collapseAtEnd: true);
         Fade(Compact, 1);
         UpdateCompact(force: true);
+        var self = new WindowInteropHelper(this).Handle;
+        if (self != IntPtr.Zero && GetForegroundWindow() == self && _prevFg != IntPtr.Zero && IsWindowVisible(_prevFg) && !IsIconic(_prevFg))
+            SetForegroundWindow(_prevFg);
+        _prevFg = IntPtr.Zero;
     }
 
     void Notch_Click(object sender, MouseButtonEventArgs e)
@@ -327,9 +351,24 @@ public partial class IslandWindow : Window
         e.Handled = true;
     }
 
+    readonly DispatcherTimer _hoverOpen = new() { Interval = TimeSpan.FromMilliseconds(180) };
+    readonly DispatcherTimer _hoverClose = new() { Interval = TimeSpan.FromMilliseconds(350) };
+    IntPtr _prevFg;
+
     // The magnet poll (below) decides when a tucked notch is revealed; these just react sooner.
-    void Notch_MouseEnter(object sender, MouseEventArgs e) => CheckMagnet();
-    void Notch_MouseLeave(object sender, MouseEventArgs e) => CheckMagnet();
+    void Notch_MouseEnter(object sender, MouseEventArgs e)
+    {
+        _hoverClose.Stop();
+        CheckMagnet();
+        if (!_expanded && _settings.OpenOnHover) _hoverOpen.Start();
+    }
+
+    void Notch_MouseLeave(object sender, MouseEventArgs e)
+    {
+        _hoverOpen.Stop();
+        if (_expanded && _settings.OpenOnHover) _hoverClose.Start();
+        CheckMagnet();
+    }
 
     // ---------------------------------------------------------------- magnet auto-hide
     //
@@ -342,6 +381,7 @@ public partial class IslandWindow : Window
     DateTime _lastNear;
 
     [DllImport("user32.dll")] static extern IntPtr GetForegroundWindow();
+    [DllImport("user32.dll")] static extern bool SetForegroundWindow(IntPtr h);
     [DllImport("user32.dll")] static extern bool GetWindowRect(IntPtr h, out RECT r);
     [DllImport("user32.dll")] static extern bool GetCursorPos(out POINT p);
     [DllImport("user32.dll")] static extern bool IsIconic(IntPtr h);

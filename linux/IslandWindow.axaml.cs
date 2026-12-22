@@ -25,6 +25,8 @@ public partial class IslandWindow : Window
     SettingsWindow? _settingsWindow;
     readonly Dictionary<string, (Control View, IPage Page)> _pages = [];
     readonly DispatcherTimer _tick = new() { Interval = TimeSpan.FromSeconds(1) };
+    readonly DispatcherTimer _hoverOpen = new() { Interval = TimeSpan.FromMilliseconds(180) };
+    readonly DispatcherTimer _hoverClose = new() { Interval = TimeSpan.FromMilliseconds(350) };
     readonly TranslateTransform _pageSlide = new();
     readonly ImageBrush _compactArt = new() { Stretch = Stretch.UniformToFill };
     static readonly Cursor Hand = new(StandardCursorType.Hand);
@@ -89,6 +91,16 @@ public partial class IslandWindow : Window
         PointerEntered += (_, e) => { _pointer = e.GetPosition(this); CheckMagnet(); };
         PointerMoved += (_, e) => { _pointer = e.GetPosition(this); if (_tucked) CheckMagnet(); };
         PointerExited += (_, _) => { _pointer = null; CheckMagnet(); };
+        Notch.PointerEntered += (_, _) =>
+        {
+            _hoverClose.Stop();
+            if (!_expanded && _settings.OpenOnHover) _hoverOpen.Start();
+        };
+        Notch.PointerExited += (_, _) =>
+        {
+            _hoverOpen.Stop();
+            if (_expanded && _settings.OpenOnHover) _hoverClose.Start();
+        };
         Handle.PointerReleased += (_, e) => { Collapse(); e.Handled = true; };
         Notch.PropertyChanged += (_, e) => { if (e.Property == BoundsProperty) UpdateInputRegion(); };
         Screens.Changed += (_, _) => Dispatcher.UIThread.Post(Reposition);
@@ -102,6 +114,18 @@ public partial class IslandWindow : Window
         _magnet.Tick += (_, _) => CheckMagnet();
         _magnet.Start();
         Themes.Changed += OnThemeChanged;
+        _hoverOpen.Tick += (_, _) =>
+        {
+            _hoverOpen.Stop();
+            if (!_expanded && _settings.OpenOnHover && Notch.IsPointerOver) Expand();
+        };
+        _hoverClose.Tick += (_, _) =>
+        {
+            if (!_expanded || !_settings.OpenOnHover || Notch.IsPointerOver) { _hoverClose.Stop(); return; }
+            if (FocusManager?.GetFocusedElement() is TextBox) return;
+            _hoverClose.Stop();
+            Collapse();
+        };
 
         BuildOrder();
         _current = _order.FirstOrDefault() ?? "about";
@@ -287,6 +311,8 @@ public partial class IslandWindow : Window
 
     void Expand(string? page = null)
     {
+        _hoverOpen.Stop();
+        _hoverClose.Stop();
         _expanded = true;
         Notch.Cursor = null;
         Anim.Fade(Compact, 0, hideAtEnd: true);
@@ -320,6 +346,8 @@ public partial class IslandWindow : Window
 
     void Collapse()
     {
+        _hoverOpen.Stop();
+        _hoverClose.Stop();
         if (!_expanded) return;
         _expanded = false;
         if (_pages["notes"].Page is NotesPage np) np.Flush();

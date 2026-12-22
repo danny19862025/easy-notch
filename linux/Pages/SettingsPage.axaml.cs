@@ -54,6 +54,7 @@ public partial class SettingsPage : UserControl, IPage
         BuildWidgets();
         BuildPlaces();
         Startup.IsChecked = LinuxDesktop.StartsAtLogin;
+        OpenOnHover.IsChecked = _ctx.Settings.OpenOnHover;
         Tuck.IsChecked = _ctx.Settings.TuckOverFullScreen;
         Magnet.IsChecked = _ctx.Settings.AutoHideWhenCovered;
         AutoUpdate.IsChecked = _ctx.Settings.CheckForUpdates;
@@ -276,6 +277,12 @@ public partial class SettingsPage : UserControl, IPage
         try { LinuxDesktop.SetStartAtLogin(Startup.IsChecked == true); }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
         Startup.IsChecked = LinuxDesktop.StartsAtLogin;
+    }
+
+    void OpenOnHover_Click(object? sender, RoutedEventArgs e)
+    {
+        _ctx.Settings.OpenOnHover = OpenOnHover.IsChecked == true;
+        _ctx.Settings.Save();
     }
 
     void Tuck_Click(object? sender, RoutedEventArgs e)
