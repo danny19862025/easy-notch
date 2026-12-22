@@ -16,7 +16,7 @@
   const autoBarFill = document.getElementById("notch-auto-fill");
   const autoSlideBtn = document.getElementById("auto-slide-btn");
 
-  const pageOrder = ["clock", "weather", "media", "focus", "notes", "mixer"];
+  const pageOrder = ["clock", "weather", "media", "focus", "notes", "notifications", "messages", "mixer"];
   const pageLabels = {
     pill: "Closed",
     clock: "Clock",
@@ -24,6 +24,8 @@
     media: "Now Playing",
     focus: "Focus Timer",
     notes: "Notes",
+    notifications: "Notifications",
+    messages: "Messages",
     mixer: "Volume Mixer"
   };
   const SLIDE_MS = 3600;

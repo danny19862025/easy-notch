@@ -96,6 +96,11 @@
 .viz--clips { align-content: center; gap: 8px; }
 .viz--clips span { width: 82%; padding: 12px 14px; border-radius: 10px; background: rgba(238, 240, 231, 0.07); font: 500 0.74rem var(--f-mono); color: rgba(238, 240, 231, 0.82); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .viz--clips span.img { height: 70px; background: linear-gradient(135deg, #3d2a33, #c98f52); }
+.viz--inbox { align-content: center; gap: 10px; }
+.viz__notif { width: 84%; display: grid; gap: 4px; padding: 12px 14px; border-radius: 12px; background: rgba(238, 240, 231, 0.07); box-shadow: inset 0 0 0 1px rgba(238, 240, 231, 0.08); }
+.viz__notif-top { display: flex; justify-content: space-between; align-items: center; font: 500 0.68rem var(--f-mono); color: var(--muted-d); }
+.viz__notif b { font-size: 0.88rem; font-weight: 600; color: var(--paper); }
+.viz__notif span { font-size: 0.78rem; color: rgba(238, 240, 231, 0.74); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .viz--mixer { grid-template-columns: auto auto; gap: 28px; }
 .viz__knob { width: 110px; height: 110px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #2e2e34, #141417 70%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 0 0 10px rgba(195, 236, 108, 0.08), 0 0 0 11px rgba(195, 236, 108, 0.35); position: relative; }
 .viz__knob::after { content: ""; position: absolute; left: 50%; top: 16px; width: 3px; height: 22px; margin-left: -1.5px; border-radius: 2px; background: var(--leaf); transform: rotate(40deg); transform-origin: 50% 39px; }

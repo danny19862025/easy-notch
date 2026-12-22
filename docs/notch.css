@@ -124,12 +124,12 @@
 .notch-page.active { opacity: 1; transform: none; pointer-events: auto; }
 .notch-page[data-page="weather"] { flex-direction: column; align-items: stretch; justify-content: center; }
 
-.notch-dots { display: flex; flex-direction: column; justify-content: center; gap: 3px; }
+.notch-dots { display: flex; flex-direction: column; justify-content: center; gap: 2px; }
 .notch-dot {
   display: grid;
   place-items: center;
   width: 28px;
-  height: 26px;
+  height: 22px;
   border: 0;
   border-radius: 8px;
   background: transparent;
@@ -266,6 +266,15 @@
 .n-check-row { display: flex; align-items: center; gap: 8px; padding: 3px 0; font-size: 0.8rem; color: var(--n-sub); cursor: pointer; }
 .n-check-row input { accent-color: var(--n-accent); margin: 0; }
 .n-note-text { font-size: 0.8rem; line-height: 1.55; color: var(--n-sub); }
+
+.n-inbox-list { display: grid; gap: 8px; width: 100%; }
+.n-inbox-card { padding: 9px 12px; border-radius: 12px; background: var(--n-card); display: grid; gap: 2px; }
+.n-inbox-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.n-inbox-app { display: inline-flex; align-items: center; gap: 6px; font-size: 0.72rem; font-weight: 600; color: var(--n-sub); }
+.n-inbox-app svg { flex: none; color: var(--n-sub); }
+.n-inbox-time { font-family: var(--mono); font-size: 0.64rem; color: var(--n-faint); }
+.n-inbox-title { font-size: 0.82rem; font-weight: 600; color: var(--n-fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.n-inbox-body { font-size: 0.75rem; color: var(--n-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .n-mixer-list { display: grid; gap: 10px; width: 100%; }
 .n-mixer-row { display: grid; grid-template-columns: 72px minmax(0, 1fr) 42px; align-items: center; gap: 12px; font-size: 0.82rem; }
