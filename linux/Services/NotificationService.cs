@@ -73,10 +73,12 @@ public sealed class NotificationService
             _monitor = Process.Start(psi);
             if (_monitor is null) return;
 
-            // Notify(string app_name, uint32 replaces_id, string app_icon, string summary, string body, ...)
+            // Notify(string app_name, uint32 replaces_id, string app_icon, string summary, string body,
+            //        string[] actions, dict hints, int32 expire_timeout)
             bool inCall = false;
             int stringIndex = 0;
             bool expectCategory = false;
+            bool expectDesktopEntry = false;
             string rawApp = "", summary = "", body = "", category = "";
 
             void Flush()
@@ -85,7 +87,7 @@ public sealed class NotificationService
                 inCall = false;
                 if (string.IsNullOrWhiteSpace(summary) && string.IsNullOrWhiteSpace(body)) return;
                 string app = NotificationClassifier.CleanAppName(rawApp);
-                bool isMsg = NotificationClassifier.IsMessageApp(app, rawApp, category);
+                bool isMsg = NotificationClassifier.IsMessageApp(app, rawApp, category, text: $"{summary} {body}");
                 string emoji = NotificationClassifier.EmojiFor(app, isMsg);
                 var item = new NotificationItem(Guid.NewGuid().ToString("N"), app, summary.Trim(), body.Trim(), DateTime.UtcNow, isMsg, emoji);
                 lock (_gate)
@@ -105,10 +107,19 @@ public sealed class NotificationService
                     inCall = true;
                     stringIndex = 0;
                     expectCategory = false;
+                    expectDesktopEntry = false;
                     rawApp = summary = body = category = "";
                     continue;
                 }
                 if (!inCall) continue;
+
+                // Top-level int32 is the final expire_timeout argument of Notify — flush immediately
+                // instead of waiting for the next notification to arrive.
+                if (stringIndex >= 4 && line.StartsWith("   int32 ", StringComparison.Ordinal))
+                {
+                    Flush();
+                    continue;
+                }
 
                 var m = QuotedString.Match(line);
                 if (!m.Success) continue;
@@ -120,10 +131,16 @@ public sealed class NotificationService
                     expectCategory = false;
                     continue;
                 }
-                if (val == "category" && stringIndex >= 4)
+                if (expectDesktopEntry)
                 {
-                    expectCategory = true;
+                    if (string.IsNullOrWhiteSpace(rawApp)) rawApp = val;
+                    expectDesktopEntry = false;
                     continue;
+                }
+                if (stringIndex >= 4)
+                {
+                    if (val == "category") { expectCategory = true; continue; }
+                    if (val == "desktop-entry") { expectDesktopEntry = true; continue; }
                 }
 
                 // String arguments in Notify order: 0=app_name, 1=app_icon, 2=summary, 3=body

@@ -188,18 +188,15 @@ public partial class IslandWindow : Window
         double step = _order.Count > 8 ? 22 : 26;
         var faint = (Brush)FindResource("Faint");
         var sub = (Brush)FindResource("Sub");
-        var emojiFont = new FontFamily("Segoe UI Emoji");
         foreach (var id in _order)
         {
             bool on = id == _current;
-            bool isEmoji = id is "notifications" or "messages";
             var (glyph, name) = SettingsPage.PageInfo[id];
             var icon = new TextBlock
             {
-                Text = glyph, FontFamily = isEmoji ? emojiFont : (FontFamily)FindResource("Icons"),
+                Text = glyph, FontFamily = (FontFamily)FindResource("Icons"),
                 FontSize = size,
                 Foreground = on ? (Brush)FindResource("Fg") : faint,
-                Opacity = isEmoji ? (on ? 1.0 : 0.72) : 1.0,
                 HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
             };
             var hit = new Border
@@ -210,8 +207,8 @@ public partial class IslandWindow : Window
             };
             if (!on)
             {
-                hit.MouseEnter += (_, _) => { if (isEmoji) icon.Opacity = 1.0; else icon.Foreground = sub; };
-                hit.MouseLeave += (_, _) => { if (isEmoji) icon.Opacity = 0.72; else icon.Foreground = faint; };
+                hit.MouseEnter += (_, _) => icon.Foreground = sub;
+                hit.MouseLeave += (_, _) => icon.Foreground = faint;
             }
             string target = id;
             hit.MouseLeftButtonUp += (_, e) => { GoTo(target); e.Handled = true; };

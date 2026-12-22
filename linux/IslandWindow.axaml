@@ -13,7 +13,7 @@
       <c:NotchBorder.Effect>
         <DropShadowEffect BlurRadius="24" OffsetX="0" OffsetY="4" Opacity="0.4" Color="Black"/>
       </c:NotchBorder.Effect>
-      <Grid>
+      <Grid Background="Transparent">
         <!-- ============ COMPACT ============ -->
         <Grid x:Name="Compact" Margin="10,0,14,0" ColumnDefinitions="Auto,*,Auto" Background="Transparent">
           <Grid Width="20" Height="20" VerticalAlignment="Center">

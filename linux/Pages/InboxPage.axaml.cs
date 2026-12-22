@@ -18,7 +18,7 @@ public partial class InboxPage : UserControl, IPage
         InitializeComponent();
         _ctx = ctx;
         _messagesOnly = messagesOnly;
-        HeaderEmoji.Text = messagesOnly ? "💬" : "🔔";
+        HeaderIcon.Text = messagesOnly ? "\ue0b7" : "\ue7f4";
         HeaderTitle.Text = messagesOnly ? "Messages" : "Notifications";
         _ctx.Notifications.Changed += () => { if (IsVisible) Build(); };
     }
@@ -42,8 +42,8 @@ public partial class InboxPage : UserControl, IPage
 
         Empty.Text = all.Count == 0
             ? (_messagesOnly
-                ? "💬 No messages yet. Chats from WhatsApp, Discord, Telegram, Teams, Slack and Signal will appear here."
-                : "🔔 No notifications right now.")
+                ? "No messages yet. Chats from WhatsApp, Discord, Telegram, Teams, Slack and Signal will appear here."
+                : "No notifications right now.")
             : "Nothing matches.";
         Empty.IsVisible = items.Count == 0;
         Scroller.IsVisible = items.Count > 0;
@@ -84,7 +84,11 @@ public partial class InboxPage : UserControl, IPage
         top.Children.Add(when);
 
         var appRow = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 5, VerticalAlignment = VerticalAlignment.Center };
-        appRow.Children.Add(new TextBlock { Text = item.Emoji, FontSize = 14, VerticalAlignment = VerticalAlignment.Center });
+        appRow.Children.Add(new TextBlock
+        {
+            Text = CardIcon(item), FontFamily = Res.Icons, FontSize = 14,
+            Foreground = Res.Brush("Sub"), VerticalAlignment = VerticalAlignment.Center,
+        });
         appRow.Children.Add(new TextBlock
         {
             Text = item.App, FontSize = 11, FontWeight = FontWeight.SemiBold,
@@ -142,6 +146,16 @@ public partial class InboxPage : UserControl, IPage
     {
         Anim.Fade(Toast, 1);
         DispatcherTimer.RunOnce(() => Anim.Fade(Toast, 0), TimeSpan.FromMilliseconds(1000));
+    }
+
+    static string CardIcon(NotificationItem item)
+    {
+        string lower = item.App.ToLowerInvariant();
+        if (lower.Contains("phone") || lower.Contains("sms")) return "\ue324";     // smartphone
+        if (lower.Contains("mail") || lower.Contains("outlook") || lower.Contains("thunderbird")) return "\ue0be"; // email
+        if (lower.Contains("calendar")) return "\ue935";                           // calendar_today
+        if (lower.Contains("spotify") || lower.Contains("music")) return "\ue405"; // music_note
+        return item.IsMessage ? "\ue0b7" : "\ue7f4";                               // chat / notifications
     }
 
     void Search_Changed(object? sender, TextChangedEventArgs e) => Build();

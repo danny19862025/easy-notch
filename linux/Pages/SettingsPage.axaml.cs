@@ -31,8 +31,8 @@ public partial class SettingsPage : UserControl, IPage
         ["focus"] = "\ue425",     // timer
         ["notes"] = "\uf1fc",     // sticky_note_2
         ["clipboard"] = "\ue14f", // content_paste
-        ["notifications"] = "🔔",
-        ["messages"] = "💬",
+        ["notifications"] = "\ue7f4", // notifications
+        ["messages"] = "\ue0b7",      // chat
         ["mixer"] = "\ue429",     // tune
         ["about"] = "\ue88e",     // info
     };

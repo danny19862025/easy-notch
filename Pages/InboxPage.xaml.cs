@@ -9,8 +9,6 @@ namespace EasyNotch.Pages;
 
 public partial class InboxPage : UserControl, IPage
 {
-    static readonly FontFamily EmojiFont = new("Segoe UI Emoji");
-
     readonly PageContext _ctx;
     readonly bool _messagesOnly;
 
@@ -19,7 +17,7 @@ public partial class InboxPage : UserControl, IPage
         InitializeComponent();
         _ctx = ctx;
         _messagesOnly = messagesOnly;
-        HeaderEmoji.Text = messagesOnly ? "💬" : "🔔";
+        HeaderIcon.Text = messagesOnly ? "\uE8BD" : "\uEA8F";
         HeaderTitle.Text = messagesOnly ? "Messages" : "Notifications";
         _ctx.Notifications.Changed += () => { if (IsVisible) Build(); };
     }
@@ -48,8 +46,8 @@ public partial class InboxPage : UserControl, IPage
 
         Empty.Text = all.Count == 0
             ? (_messagesOnly
-                ? "💬 No messages yet. Chats from WhatsApp, Discord, Telegram, Teams, Slack and Phone Link will appear here."
-                : "🔔 No notifications right now.")
+                ? "No messages yet. Chats from WhatsApp, Discord, Telegram, Teams, Slack and Phone Link will appear here."
+                : "No notifications right now.")
             : "Nothing matches.";
         Empty.Visibility = items.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
         Scroller.Visibility = items.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
@@ -94,7 +92,8 @@ public partial class InboxPage : UserControl, IPage
         var appRow = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
         appRow.Children.Add(new TextBlock
         {
-            Text = item.Emoji, FontFamily = EmojiFont, FontSize = 14,
+            Text = CardIcon(item), FontFamily = (FontFamily)FindResource("Icons"), FontSize = 13,
+            Foreground = (Brush)FindResource("Sub"),
             VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 5, 0),
         });
         appRow.Children.Add(new TextBlock
@@ -147,6 +146,16 @@ public partial class InboxPage : UserControl, IPage
         a.KeyFrames.Add(new LinearDoubleKeyFrame(1, KeyTime.FromTimeSpan(TimeSpan.FromMilliseconds(1000))));
         a.KeyFrames.Add(new LinearDoubleKeyFrame(0, KeyTime.FromTimeSpan(TimeSpan.FromMilliseconds(1300))));
         Toast.BeginAnimation(OpacityProperty, a);
+    }
+
+    static string CardIcon(NotificationItem item)
+    {
+        string lower = item.App.ToLowerInvariant();
+        if (lower.Contains("phone") || lower.Contains("sms")) return "\uE8EA";     // CellPhone
+        if (lower.Contains("mail") || lower.Contains("outlook") || lower.Contains("thunderbird")) return "\uE715"; // Mail
+        if (lower.Contains("calendar")) return "\uE787";                           // Calendar
+        if (lower.Contains("spotify") || lower.Contains("music")) return "\uEC4F"; // MusicNote
+        return item.IsMessage ? "\uE8BD" : "\uEA8F";                               // Message / Ringer
     }
 
     void Search_Changed(object sender, TextChangedEventArgs e) => Build();

@@ -37,15 +37,34 @@ public static class NotificationClassifier
         "whatsapp", "discord", "telegram", "signal", "slack", "teams",
         "messenger", "wechat", "viber", "skype", "element", "matrix",
         "mattermost", "zulip", "yourphone", "phone link", "phonelink",
+        "kdeconnect", "kde connect", "gsconnect", "valent",
         "messages", "imessage", "sms", "kakaotalk", "zalo", "chat",
         "mail", "gmail", "outlook", "thunderbird", "protonmail",
         "instagram", "facebook", "twitter", "line"
+    ];
+
+    static readonly string[] BrowserKeywords =
+    [
+        "chrome", "chromium", "firefox", "brave", "msedge", "edge",
+        "vivaldi", "opera", "zen", "librewolf", "floorp", "waterfox"
+    ];
+
+    static readonly string[] WebChatKeywords =
+    [
+        "whatsapp", "discord", "telegram", "messenger", "slack", "signal",
+        "microsoft teams", "teams.microsoft", "teams.live",
+        "gmail", "mail.google", "outlook", "protonmail", "proton mail",
+        "messages.google", "google messages", "wechat", "viber", "kakaotalk",
+        "zalo", "element", "matrix", "mattermost", "zulip", "instagram",
+        "direct message", "sent you a message"
     ];
 
     static readonly Dictionary<string, string> FriendlyApps = new(StringComparer.OrdinalIgnoreCase)
     {
         ["yourphone"] = "Phone Link",
         ["phonelink"] = "Phone Link",
+        ["kdeconnect"] = "KDE Connect",
+        ["gsconnect"] = "GSConnect",
         ["whatsappdesktop"] = "WhatsApp",
         ["whatsapp"] = "WhatsApp",
         ["msteams"] = "Microsoft Teams",
@@ -93,7 +112,7 @@ public static class NotificationClassifier
         return s.Length > 0 ? char.ToUpper(s[0]) + s[1..] : "System";
     }
 
-    public static bool IsMessageApp(string app, string rawId, string? category = null)
+    public static bool IsMessageApp(string app, string rawId, string? category = null, string? text = null)
     {
         if (!string.IsNullOrWhiteSpace(category))
         {
@@ -103,6 +122,19 @@ public static class NotificationClassifier
         string combined = $"{app} {rawId}".ToLowerInvariant();
         foreach (var kw in MessageKeywords)
             if (combined.Contains(kw, StringComparison.Ordinal)) return true;
+
+        if (!string.IsNullOrWhiteSpace(text))
+        {
+            bool isBrowser = false;
+            foreach (var b in BrowserKeywords)
+                if (combined.Contains(b, StringComparison.Ordinal)) { isBrowser = true; break; }
+            if (isBrowser)
+            {
+                string lowerText = text.ToLowerInvariant();
+                foreach (var kw in WebChatKeywords)
+                    if (lowerText.Contains(kw, StringComparison.Ordinal)) return true;
+            }
+        }
         return false;
     }
 

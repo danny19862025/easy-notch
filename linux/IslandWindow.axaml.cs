@@ -92,19 +92,11 @@ public partial class IslandWindow : Window
         Notch.PointerReleased += Notch_Click;
         // The magnet poll decides when a tucked notch is revealed; these just react sooner.
         // (XQueryPointer isn't kept current under XWayland, so the window's own pointer events are the source.)
-        PointerEntered += (_, e) => { _pointer = e.GetPosition(this); CheckMagnet(); };
-        PointerMoved += (_, e) => { _pointer = e.GetPosition(this); if (_tucked) CheckMagnet(); };
-        PointerExited += (_, _) => { _pointer = null; CheckMagnet(); };
-        Notch.PointerEntered += (_, _) =>
-        {
-            _hoverClose.Stop();
-            if (!_expanded && _settings.OpenOnHover) _hoverOpen.Start();
-        };
-        Notch.PointerExited += (_, _) =>
-        {
-            _hoverOpen.Stop();
-            if (_expanded && _settings.OpenOnHover) _hoverClose.Start();
-        };
+        PointerEntered += (_, e) => { _pointer = e.GetPosition(this); CheckMagnet(); UpdateHover(); };
+        PointerMoved += (_, e) => { _pointer = e.GetPosition(this); if (_tucked) CheckMagnet(); UpdateHover(); };
+        PointerExited += (_, _) => { _pointer = null; CheckMagnet(); UpdateHover(); };
+        Notch.PointerEntered += (_, _) => UpdateHover();
+        Notch.PointerExited += (_, _) => UpdateHover();
         Handle.PointerReleased += (_, e) => { Collapse(); e.Handled = true; };
         Notch.PropertyChanged += (_, e) => { if (e.Property == BoundsProperty) UpdateInputRegion(); };
         Screens.Changed += (_, _) => Dispatcher.UIThread.Post(Reposition);
@@ -121,12 +113,12 @@ public partial class IslandWindow : Window
         _hoverOpen.Tick += (_, _) =>
         {
             _hoverOpen.Stop();
-            if (!_expanded && _settings.OpenOnHover && Notch.IsPointerOver) Expand();
+            if (!_expanded && _settings.OpenOnHover && IsPointerOverNotch()) Expand();
         };
         _hoverClose.Tick += (_, _) =>
         {
-            if (!_expanded || !_settings.OpenOnHover || Notch.IsPointerOver) { _hoverClose.Stop(); return; }
-            if (FocusManager?.GetFocusedElement() is TextBox) return;
+            if (!_expanded || !_settings.OpenOnHover || IsPointerOverNotch()) { _hoverClose.Stop(); return; }
+            if (FocusManager?.GetFocusedElement() is TextBox or MenuItem) return;
             _hoverClose.Stop();
             Collapse();
         };
@@ -220,16 +212,12 @@ public partial class IslandWindow : Window
         foreach (var id in _order)
         {
             bool on = id == _current;
-            bool isEmoji = id is "notifications" or "messages";
             var icon = new TextBlock
             {
-                Text = SettingsPage.PageIcons[id],
-                FontSize = isEmoji ? size - 1 : size,
+                Text = SettingsPage.PageIcons[id], FontFamily = Res.Icons, FontSize = size,
                 Foreground = Res.Brush(on ? "Fg" : "Faint"),
-                Opacity = isEmoji ? (on ? 1.0 : 0.72) : 1.0,
                 HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center, VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center,
             };
-            if (!isEmoji) icon.FontFamily = Res.Icons;
             var hit = new Border
             {
                 Width = 30, Height = step - 1, Margin = new Thickness(0, 0.5, 0, 0.5), CornerRadius = new CornerRadius(8),
@@ -237,8 +225,8 @@ public partial class IslandWindow : Window
             };
             if (!on)
             {
-                hit.PointerEntered += (_, _) => { if (isEmoji) icon.Opacity = 1.0; else icon.Foreground = Res.Brush("Sub"); };
-                hit.PointerExited += (_, _) => { if (isEmoji) icon.Opacity = 0.72; else icon.Foreground = Res.Brush("Faint"); };
+                hit.PointerEntered += (_, _) => icon.Foreground = Res.Brush("Sub");
+                hit.PointerExited += (_, _) => icon.Foreground = Res.Brush("Faint");
             }
             ToolTip.SetTip(hit, SettingsPage.PageNames[id]);
             string target = id;
@@ -358,15 +346,38 @@ public partial class IslandWindow : Window
         _hoverClose.Stop();
         if (!_expanded) return;
         _expanded = false;
+        _lastCollapse = DateTime.UtcNow;
         if (_pages["notes"].Page is NotesPage np) np.Flush();
         Anim.Fade(Expanded, 0, hideAtEnd: true);
         Anim.Fade(Compact, 1);
         UpdateCompact(force: true);
     }
 
+    DateTime _lastCollapse;
+
     void Notch_Click(object? sender, PointerReleasedEventArgs e)
     {
         if (e.InitialPressMouseButton == MouseButton.Left && !_expanded) Expand();
+    }
+
+    bool IsPointerOverNotch() =>
+        Notch.IsPointerOver
+        || (_pointer is { } p && (Notch.Bounds.Inflate(4).Contains(p) || (_tucked && _hovering)));
+
+    void UpdateHover()
+    {
+        if (!_settings.OpenOnHover) { _hoverOpen.Stop(); _hoverClose.Stop(); return; }
+        if (IsPointerOverNotch())
+        {
+            _hoverClose.Stop();
+            if (!_expanded && !_hoverOpen.IsEnabled && (DateTime.UtcNow - _lastCollapse).TotalMilliseconds > 800)
+                _hoverOpen.Start();
+        }
+        else
+        {
+            _hoverOpen.Stop();
+            if (_expanded && !_hoverClose.IsEnabled) _hoverClose.Start();
+        }
     }
 
     // ---------------------------------------------------------------- magnet auto-hide
@@ -424,6 +435,7 @@ public partial class IslandWindow : Window
             _hovering = reveal;
             UpdateCompact(force: true);
             UpdateInputRegion();
+            UpdateHover();
         }
     }
 

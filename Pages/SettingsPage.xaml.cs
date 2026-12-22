@@ -17,8 +17,8 @@ public partial class SettingsPage : UserControl, IPage
         ["focus"] = ("", "Focus"),
         ["notes"] = ("", "Notes"),
         ["clipboard"] = ("", "Clipboard"),
-        ["notifications"] = ("🔔", "Notifications"),
-        ["messages"] = ("💬", "Messages"),
+        ["notifications"] = ("\uEA8F", "Notifications"),
+        ["messages"] = ("\uE8BD", "Messages"),
         ["mixer"] = ("", "Volume Mixer"),
         ["about"] = ("", "About"),
     };

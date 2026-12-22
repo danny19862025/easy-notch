@@ -5,7 +5,7 @@ namespace EasyNotch.Controls;
 /// concave "shoulders" that blend it into the edge and rounded bottom corners.
 /// BodyWidth/BodyHeight are animated from code; the child is clipped to the body.
 /// </summary>
-public sealed class NotchBorder : Decorator
+public sealed class NotchBorder : Decorator, Avalonia.Rendering.ICustomHitTest
 {
     public static readonly StyledProperty<double> BodyWidthProperty = AvaloniaProperty.Register<NotchBorder, double>(nameof(BodyWidth), 200);
     public static readonly StyledProperty<double> BodyHeightProperty = AvaloniaProperty.Register<NotchBorder, double>(nameof(BodyHeight), 34);
@@ -21,6 +21,9 @@ public sealed class NotchBorder : Decorator
 
     /// <summary>Width of each concave shoulder.</summary>
     public const double Shoulder = 10;
+
+    public bool HitTest(Point point) =>
+        point.X >= 0 && point.X <= Bounds.Width && point.Y >= 0 && point.Y <= Bounds.Height;
 
     static NotchBorder()
     {

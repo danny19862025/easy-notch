@@ -158,7 +158,7 @@ public sealed class NotificationService
                 if (string.IsNullOrWhiteSpace(title) && string.IsNullOrWhiteSpace(body)) continue;
 
                 string app = NotificationClassifier.CleanAppName(rawId);
-                bool isMsg = NotificationClassifier.IsMessageApp(app, rawId);
+                bool isMsg = NotificationClassifier.IsMessageApp(app, rawId, text: $"{title} {body}");
                 string emoji = NotificationClassifier.EmojiFor(app, isMsg);
                 results.Add(new NotificationItem(id, app, title, body, receivedUtc, isMsg, emoji));
             }

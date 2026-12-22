@@ -13,7 +13,7 @@
                 ToolTip.Tip="Settings" Click="Settings_Click"/>
       </StackPanel>
       <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="6">
-        <TextBlock x:Name="HeaderEmoji" FontSize="18" VerticalAlignment="Center"/>
+        <TextBlock x:Name="HeaderIcon" FontFamily="{StaticResource Icons}" FontSize="18" Foreground="{StaticResource Fg}" VerticalAlignment="Center"/>
         <TextBlock x:Name="HeaderTitle" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center"/>
         <Border x:Name="CountBadge" CornerRadius="9" Padding="7,1" VerticalAlignment="Center"
                 Background="{StaticResource Press}" IsVisible="False">
