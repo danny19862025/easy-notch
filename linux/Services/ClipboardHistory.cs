@@ -68,9 +68,7 @@ public sealed class ClipboardHistory
     public bool Paused { get; set; }
 
     IClipboard? _clipboard;
-    string? _ignoreText;
-    DateTime _ignoreUntil;
-    string _lastSeen = "";
+    string _lastSeen = ""; // what the clipboard held last, so it isn't recorded twice
     bool _capturing;
     readonly DispatcherTimer _debounce = new() { Interval = TimeSpan.FromMilliseconds(150) };
 
@@ -89,13 +87,14 @@ public sealed class ClipboardHistory
 
     void Changed() => Dispatcher.UIThread.Post(() => { _debounce.Stop(); _debounce.Start(); });
 
-    async Task CaptureAsync()
+    internal async Task CaptureAsync()
     {
-        if (_clipboard is not { } clip || _capturing) return;
+        if (_clipboard is not { } clip) return;
+        if (_capturing) { Changed(); return; } // copied again meanwhile: look once more afterwards
         _capturing = true;
         try
         {
-            if (Paused || DateTime.UtcNow < _ignoreUntil) return;
+            if (Paused) return;
             var formats = await clip.GetFormatsAsync() ?? [];
             if (formats.Length == 0) return;
 
@@ -104,7 +103,7 @@ public sealed class ClipboardHistory
 
             if (formats.Contains("text/uri-list") && ParseFiles(Decode(await clip.GetDataAsync("text/uri-list"))) is { Count: > 0 } files)
             {
-                string key = "files:" + string.Join("\n", files);
+                string key = KeyOf(files);
                 if (key == _lastSeen) return;
                 _lastSeen = key;
                 var existing = Items.FirstOrDefault(i => i.Files is { } f && f.SequenceEqual(files));
@@ -113,7 +112,6 @@ public sealed class ClipboardHistory
             }
             else if (formats.Any(IsText) && await clip.GetTextAsync() is { } t && !string.IsNullOrWhiteSpace(t))
             {
-                if (t == _ignoreText) { _ignoreText = null; _lastSeen = "text:" + t; return; }
                 if ("text:" + t == _lastSeen) return;
                 _lastSeen = "text:" + t;
                 var existing = Items.FirstOrDefault(i => i.Text == t);
@@ -122,7 +120,7 @@ public sealed class ClipboardHistory
             }
             else if (formats.Contains("image/png") && await clip.GetDataAsync("image/png") is byte[] { Length: > 0 } png)
             {
-                string key = "image:" + Convert.ToHexString(System.Security.Cryptography.SHA1.HashData(png));
+                string key = KeyOf(png);
                 if (key == _lastSeen) return;
                 _lastSeen = key;
                 using (var check = new MemoryStream(png)) using (new Bitmap(check)) { } // only keep real images
@@ -135,6 +133,9 @@ public sealed class ClipboardHistory
         catch (Exception) { /* clipboard owner went away or sent something odd; the next copy will be caught */ }
         finally { _capturing = false; }
     }
+
+    static string KeyOf(List<string> files) => "files:" + string.Join("\n", files);
+    static string KeyOf(byte[] png) => "image:" + Convert.ToHexString(System.Security.Cryptography.SHA1.HashData(png));
 
     static bool IsText(string f) => f is "UTF8_STRING" or "STRING" or "TEXT" or "text/plain" or "text/plain;charset=utf-8";
 
@@ -179,22 +180,25 @@ public sealed class ClipboardHistory
         if (_clipboard is not { } clip) return false;
         try
         {
-            _ignoreUntil = DateTime.UtcNow.AddSeconds(1); // our own copy isn't a new item
+            // Noting it as seen first keeps our own copy from being recorded as a new item.
             if (item.Text is not null)
             {
-                _ignoreText = item.Text;
+                _lastSeen = "text:" + item.Text;
                 await clip.SetTextAsync(item.Text);
             }
             else if (item.Image is not null && File.Exists(Path.Combine(Dir, item.Image)))
             {
+                byte[] png = await File.ReadAllBytesAsync(Path.Combine(Dir, item.Image));
+                _lastSeen = KeyOf(png);
                 var data = new DataObject();
-                data.Set("image/png", await File.ReadAllBytesAsync(Path.Combine(Dir, item.Image)));
+                data.Set("image/png", png);
                 await clip.SetDataObjectAsync(data);
             }
             else if (item.Files is { Count: > 0 } files)
             {
                 var existing = files.Where(Exists).ToList();
                 if (existing.Count == 0) return false;
+                _lastSeen = KeyOf(existing);
                 string uris = string.Join("\r\n", existing.Select(f => new Uri(f).AbsoluteUri));
                 var data = new DataObject();
                 data.Set("text/uri-list", Encoding.UTF8.GetBytes(uris + "\r\n"));

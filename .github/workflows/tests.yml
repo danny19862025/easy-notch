@@ -1,0 +1,35 @@
+name: Tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: 10.0.x }
+      - run: sudo apt-get update && sudo apt-get install -y xvfb xauth dbus python3-dbus python3-gi libxcursor1 libxi6 libxrandr2 libice6 libsm6 libfontconfig1
+      - run: dotnet test tests
+      - run: dotnet build linux/EasyNotch.Linux.csproj -c Release -o out/linux
+      - run: PATH="/usr/bin:$PATH" tests/linux-smoke.sh out/linux/easy-notch
+
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: 10.0.x }
+      - run: dotnet publish EasyNotch.csproj -c Release -o out/windows
+      - run: tests/windows-smoke.ps1 out/windows/EasyNotch.exe out/screenshots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: windows-screenshots, path: out/screenshots }

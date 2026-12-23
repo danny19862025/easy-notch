@@ -155,7 +155,7 @@ public sealed class NotificationService
     }
 
     /// <summary>Notification bodies may carry simple HTML-like markup; cards show plain text.</summary>
-    static string PlainText(string body) =>
+    internal static string PlainText(string body) =>
         WebUtility.HtmlDecode(Markup.Replace(LineBreak.Replace(body, "\n"), "")).Replace("\r", "").Trim();
 
     void Load()

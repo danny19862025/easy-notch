@@ -25,6 +25,13 @@ public partial class App : Application
         if (ApplicationLifetime is not IClassicDesktopStyleApplicationLifetime desktop) return;
         Anim.Enabled = LinuxDesktop.AnimationsEnabled();
 
+        // Avalonia registers the tray icon again whenever the desktop's tray restarts, without catching the
+        // error it gets if the tray goes away in between. TrayWatcher makes a new icon once the tray is back.
+        Dispatcher.UIThread.UnhandledException += (_, e) =>
+        {
+            if (e.Exception is Tmds.DBus.Protocol.DBusException) e.Handled = true;
+        };
+
         var settings = Settings.Load();
         // Colors first, so every window opens in the chosen theme.
         // "--theme <id>" and "--transparency <0-0.7>" preview a look for this run only (not saved).
@@ -38,6 +45,7 @@ public partial class App : Application
         _island = new IslandWindow(settings);
         _island.Show();
         CreateTray();
+        _ = TrayWatcher.WatchAsync(() => { if (!_exiting) CreateTray(); });
 
         // easy-notch --open <page> starts with that page open.
         if (Program.OpenArg(desktop.Args ?? []) is { } page)
@@ -61,6 +69,7 @@ public partial class App : Application
 
     void CreateTray()
     {
+        _tray?.Dispose();
         var menu = new NativeMenu();
         void Item(string header, Action action)
         {

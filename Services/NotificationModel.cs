@@ -65,15 +65,18 @@ public static class NotificationClassifier
         return anywhere.Any(k => lower.Contains(k, StringComparison.Ordinal)) || Words(text).Overlaps(words);
     }
 
+    // A browser's own name says nothing, so look for the site in the text. Names that are also
+    // everyday words ("signal", "slack", "outlook", "element") only count as a web address.
     static readonly string[] WebChatKeywords =
     [
-        "whatsapp", "discord", "telegram", "messenger", "slack", "signal",
-        "microsoft teams", "teams.microsoft", "teams.live",
-        "gmail", "mail.google", "outlook", "protonmail", "proton mail",
-        "messages.google", "google messages", "wechat", "viber", "kakaotalk",
-        "zalo", "element", "matrix", "mattermost", "zulip", "instagram",
+        "whatsapp", "microsoft teams", "teams.microsoft", "teams.live", "app.slack.com", ".slack.com",
+        "facebook messenger", "messenger.com", "mail.google", "outlook.live", "outlook.office", "microsoft outlook",
+        "proton mail", "mail.proton", "messages.google", "google messages", "app.element.io", "matrix.to",
         "direct message", "sent you a message"
     ];
+
+    static readonly string[] WebChatWords =
+        ["discord", "telegram", "gmail", "protonmail", "wechat", "viber", "kakaotalk", "zalo", "mattermost", "zulip", "instagram"];
 
     static readonly Dictionary<string, string> FriendlyApps = new(StringComparer.OrdinalIgnoreCase)
     {
@@ -146,9 +149,7 @@ public static class NotificationClassifier
             bool isBrowser = Matches(combined, BrowserKeywords, BrowserWords);
             if (isBrowser)
             {
-                string lowerText = text.ToLowerInvariant();
-                foreach (var kw in WebChatKeywords)
-                    if (lowerText.Contains(kw, StringComparison.Ordinal)) return true;
+                return Matches(text, WebChatKeywords, WebChatWords);
             }
         }
         return false;

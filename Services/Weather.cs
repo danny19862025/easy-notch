@@ -35,13 +35,13 @@ public sealed class WeatherData
 /// </summary>
 public sealed class WeatherService
 {
-    static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(15) };
+    internal static HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(15) };
     static readonly TimeSpan MaxAge = TimeSpan.FromMinutes(20);
     static string CachePath => Path.Combine(Settings.Dir, "weather.json");
 
     readonly Settings _settings;
     readonly DispatcherTimer _timer = new() { Interval = TimeSpan.FromMinutes(20) };
-    bool _busy;
+    bool _busy, _again;
 
     public WeatherData? Data { get; private set; }
     public string? Error { get; private set; }
@@ -76,6 +76,30 @@ public sealed class WeatherService
         _busy = true;
         try
         {
+            do
+            {
+                _again = false;
+                await RefreshOnceAsync();
+            } while (_again);
+        }
+        finally
+        {
+            _busy = false;
+            Changed?.Invoke();
+        }
+    }
+
+    /// <summary>After the unit or place changed: a fetch already under way is for the old one, so follow it with another.</summary>
+    Task RefreshForChangeAsync()
+    {
+        if (_busy) _again = true;
+        return RefreshAsync();
+    }
+
+    async Task RefreshOnceAsync()
+    {
+        try
+        {
             var place = _settings.WeatherPlace;
             if (place is null)
             {
@@ -98,11 +122,6 @@ public sealed class WeatherService
         {
             Error = Data is null ? "Couldn't reach the weather service." : $"Offline · updated {TimeAgo.Of(Data.Fetched)}";
         }
-        finally
-        {
-            _busy = false;
-            Changed?.Invoke();
-        }
     }
 
     /// <summary>Switches between °C and °F; the forecast is fetched again in the new unit.</summary>
@@ -110,14 +129,14 @@ public sealed class WeatherService
     {
         _settings.TempUnit = unit == "F" ? "F" : "C";
         _settings.Save();
-        await RefreshAsync();
+        await RefreshForChangeAsync();
     }
 
     public async Task SetPlaceAsync(WeatherPlace place)
     {
         _settings.WeatherPlace = place;
         _settings.Save();
-        await RefreshAsync();
+        await RefreshForChangeAsync();
     }
 
     public static async Task<List<WeatherPlace>> SearchAsync(string query)

@@ -77,7 +77,8 @@ public sealed class NotificationService
             var loaded = await Task.Run(() => ReadFromWpnSnapshot(dismissedSnapshot));
             _ui.Invoke(() =>
             {
-                _items = loaded;
+                // Something may have been dismissed while this was being read.
+                _items = loaded.Where(i => !_dismissed.Contains(i.Id)).ToList();
                 Changed?.Invoke();
             });
         }

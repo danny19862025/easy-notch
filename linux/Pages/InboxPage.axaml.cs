@@ -24,11 +24,18 @@ public partial class InboxPage : UserControl, IPage
     }
 
     public void OnShown() => Build();
-    public void OnTick() { }
+    public void OnTick()
+    {
+        foreach (var (label, item) in _times)
+            if (label.Text != item.When) label.Text = item.When;
+    }
+
+    readonly List<(TextBlock Label, NotificationItem Item)> _times = [];
 
     void Build()
     {
         List.Children.Clear();
+        _times.Clear();
         string q = (Search.Text ?? "").Trim();
         var all = _ctx.Notifications.Items.Where(i => i.IsMessage == _messagesOnly).ToList();
         var items = q.Length == 0
@@ -81,6 +88,7 @@ public partial class InboxPage : UserControl, IPage
             VerticalAlignment = VerticalAlignment.Center,
         };
         DockPanel.SetDock(when, Dock.Right);
+        _times.Add((when, item));
         top.Children.Add(when);
 
         var appRow = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 5, VerticalAlignment = VerticalAlignment.Center };

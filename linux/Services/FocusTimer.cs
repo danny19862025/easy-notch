@@ -75,7 +75,7 @@ public sealed class FocusTimer
         if (IsRunning && Phase == FocusPhase.Focus) Noise.Set(_settings.Noise);
     }
 
-    void Advance()
+    internal void Advance()
     {
         var ended = Phase;
         Noise.Chime();

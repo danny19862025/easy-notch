@@ -289,6 +289,15 @@ linux/publish.sh linux-arm64  # the same for 64-bit ARM (untested)
 Notes, Weather and update checks share their code with the Windows app (`Services/`); the window,
 pages and Linux services live in `linux/`.
 
+## Tests
+
+```sh
+dotnet test tests                       # unit tests, plus notifications over a private D-Bus (Linux)
+tests/linux-smoke.sh path/to/easy-notch  # starts the real app under Xvfb: pages, tray restarts, quitting
+```
+
+GitHub runs both on every push, and also builds the Windows app, opens every page and keeps screenshots.
+
 ## Not built yet
 
 - **Claude Code status page**: would read session state written by Claude Code hooks.
