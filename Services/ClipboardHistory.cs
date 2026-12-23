@@ -140,7 +140,11 @@ public sealed class ClipboardHistory
         Save();
     }
 
-    public void CopyBack(ClipItem item)
+    /// <summary>A copied file or folder that's still there.</summary>
+    internal static bool Exists(string path) => File.Exists(path) || Directory.Exists(path);
+
+    /// <summary>Puts an item back on the clipboard; false when there was nothing left to copy.</summary>
+    public bool CopyBack(ClipItem item)
     {
         try
         {
@@ -161,11 +165,14 @@ public sealed class ClipboardHistory
             else if (item.Files is { Count: > 0 } files)
             {
                 var sc = new System.Collections.Specialized.StringCollection();
-                sc.AddRange(files.Where(File.Exists).ToArray());
-                if (sc.Count > 0) Clipboard.SetFileDropList(sc);
+                sc.AddRange(files.Where(Exists).ToArray());
+                if (sc.Count == 0) return false;
+                Clipboard.SetFileDropList(sc);
             }
+            else return false;
+            return true;
         }
-        catch (COMException) { }
+        catch (COMException) { return false; }
     }
 
     public void TogglePin(ClipItem item)

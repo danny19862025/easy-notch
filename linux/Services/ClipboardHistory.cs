@@ -170,9 +170,13 @@ public sealed class ClipboardHistory
         Save();
     }
 
-    public async void CopyBack(ClipItem item)
+    /// <summary>A copied file or folder that's still there.</summary>
+    internal static bool Exists(string path) => File.Exists(path) || Directory.Exists(path);
+
+    /// <summary>Puts an item back on the clipboard; false when there was nothing left to copy.</summary>
+    public async Task<bool> CopyBack(ClipItem item)
     {
-        if (_clipboard is not { } clip) return;
+        if (_clipboard is not { } clip) return false;
         try
         {
             _ignoreUntil = DateTime.UtcNow.AddSeconds(1); // our own copy isn't a new item
@@ -189,8 +193,8 @@ public sealed class ClipboardHistory
             }
             else if (item.Files is { Count: > 0 } files)
             {
-                var existing = files.Where(File.Exists).ToList();
-                if (existing.Count == 0) return;
+                var existing = files.Where(Exists).ToList();
+                if (existing.Count == 0) return false;
                 string uris = string.Join("\r\n", existing.Select(f => new Uri(f).AbsoluteUri));
                 var data = new DataObject();
                 data.Set("text/uri-list", Encoding.UTF8.GetBytes(uris + "\r\n"));
@@ -198,8 +202,10 @@ public sealed class ClipboardHistory
                 data.Set(DataFormats.Text, string.Join("\n", existing));
                 await clip.SetDataObjectAsync(data);
             }
+            else return false;
+            return true;
         }
-        catch (Exception) { }
+        catch (Exception) { return false; }
     }
 
     public void TogglePin(ClipItem item)

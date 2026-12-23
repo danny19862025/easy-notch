@@ -1,3 +1,5 @@
+using System.Text.RegularExpressions;
+
 namespace EasyNotch.Services;
 
 public sealed record NotificationItem(
@@ -32,22 +34,36 @@ public sealed record NotificationItem(
 
 public static class NotificationClassifier
 {
+    // Distinctive enough to match anywhere in an app's name or id.
     static readonly string[] MessageKeywords =
     [
-        "whatsapp", "discord", "telegram", "signal", "slack", "teams",
-        "messenger", "wechat", "viber", "skype", "element", "matrix",
-        "mattermost", "zulip", "yourphone", "phone link", "phonelink",
-        "kdeconnect", "kde connect", "gsconnect", "valent",
-        "messages", "imessage", "sms", "kakaotalk", "zalo", "chat",
-        "mail", "gmail", "outlook", "thunderbird", "protonmail",
-        "instagram", "facebook", "twitter", "line"
+        "whatsapp", "discord", "telegram", "signaldesktop", "slack", "msteams",
+        "messenger", "wechat", "viber", "skype", "mattermost", "zulip",
+        "yourphone", "phone link", "phonelink", "kdeconnect", "kde connect", "gsconnect",
+        "imessage", "kakaotalk", "zalo", "chat", "mail", "outlook", "thunderbird",
+        "instagram", "facebook", "twitter", "linewin"
     ];
+
+    // Also found inside unrelated names ("elementary", "Valentina"), so these must be whole words.
+    static readonly string[] MessageWords = ["signal", "teams", "element", "matrix", "messages", "sms", "valent", "fractal"];
 
     static readonly string[] BrowserKeywords =
     [
-        "chrome", "chromium", "firefox", "brave", "msedge", "edge",
-        "vivaldi", "opera", "zen", "librewolf", "floorp", "waterfox"
+        "chrome", "chromium", "firefox", "brave", "msedge",
+        "vivaldi", "librewolf", "floorp", "waterfox"
     ];
+
+    static readonly string[] BrowserWords = ["edge", "opera", "zen"];
+
+    /// <summary>"org.gnome.Fractal" / "MicrosoftTeams" → org, gnome, fractal / microsoft, teams.</summary>
+    static HashSet<string> Words(string s) =>
+        Regex.Matches(s, @"\p{Lu}?\p{Ll}+|\p{Lu}+(?!\p{Ll})").Select(m => m.Value.ToLowerInvariant()).ToHashSet();
+
+    static bool Matches(string text, string[] anywhere, string[] words)
+    {
+        string lower = text.ToLowerInvariant();
+        return anywhere.Any(k => lower.Contains(k, StringComparison.Ordinal)) || Words(text).Overlaps(words);
+    }
 
     static readonly string[] WebChatKeywords =
     [
@@ -106,8 +122,10 @@ public static class NotificationClassifier
             && s.Length > 18)
             s = afterBang;
 
+        // Short names ("signal", "teams") must be whole words.
+        var words = Words(s);
         foreach (var (key, label) in FriendlyApps)
-            if (s.Contains(key, StringComparison.OrdinalIgnoreCase)) return label;
+            if (key.Length >= 8 ? s.Contains(key, StringComparison.OrdinalIgnoreCase) : words.Contains(key)) return label;
 
         return s.Length > 0 ? char.ToUpper(s[0]) + s[1..] : "System";
     }
@@ -117,17 +135,15 @@ public static class NotificationClassifier
         if (!string.IsNullOrWhiteSpace(category))
         {
             string cat = category.ToLowerInvariant();
-            if (cat.StartsWith("im") || cat.StartsWith("email")) return true;
+            if (cat.Split('.')[0] is "im" or "email") return true; // "im.received", not "image…"
         }
-        string combined = $"{app} {rawId}".ToLowerInvariant();
-        foreach (var kw in MessageKeywords)
-            if (combined.Contains(kw, StringComparison.Ordinal)) return true;
+        string combined = $"{app} {rawId}";
+        // LINE is only itself: the word is in too many other names ("Pipeline", "Command Line").
+        if (app.Equals("line", StringComparison.OrdinalIgnoreCase) || Matches(combined, MessageKeywords, MessageWords)) return true;
 
         if (!string.IsNullOrWhiteSpace(text))
         {
-            bool isBrowser = false;
-            foreach (var b in BrowserKeywords)
-                if (combined.Contains(b, StringComparison.Ordinal)) { isBrowser = true; break; }
+            bool isBrowser = Matches(combined, BrowserKeywords, BrowserWords);
             if (isBrowser)
             {
                 string lowerText = text.ToLowerInvariant();

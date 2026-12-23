@@ -71,6 +71,7 @@ public partial class IslandWindow : Window
             if (!_order.Contains(_current)) _current = _order.FirstOrDefault() ?? "about";
             BuildDots();
             UpdateCompact();
+            ListenForNotifications();
         };
 
         Opened += async (_, _) =>
@@ -81,7 +82,7 @@ public partial class IslandWindow : Window
             DispatcherTimer.RunOnce(() => { Reposition(); LinuxDesktop.ApplyNotchHints(this); UpdateInputRegion(); }, TimeSpan.FromMilliseconds(500));
             UpdateInputRegion();
             _clips.Attach(this);
-            _notifications.Start();
+            ListenForNotifications();
             if (IsOn("weather")) _weather.Start();
             _ = _updates.CheckIfDueAsync();
             await _media.StartAsync();
@@ -90,6 +91,11 @@ public partial class IslandWindow : Window
         AddHandler(KeyDownEvent, OnKey, RoutingStrategies.Tunnel);
         Notch.AddHandler(PointerWheelChangedEvent, OnWheel, RoutingStrategies.Bubble, handledEventsToo: true);
         Notch.PointerReleased += Notch_Click;
+        // The catch area around an open notch (see UpdateInputRegion): a click there is a click outside.
+        AddHandler(PointerPressedEvent, (_, e) => { if (_expanded && !Notch.Bounds.Contains(e.GetPosition(this))) Collapse(); }, RoutingStrategies.Tunnel);
+        // A right-click menu is its own window, so the mouse "leaves" the notch while it's used.
+        MenuBase.OpenedEvent.AddClassHandler<ContextMenu>((_, _) => { _menuOpen = true; _hoverClose.Stop(); });
+        MenuBase.ClosedEvent.AddClassHandler<ContextMenu>((_, _) => { _menuOpen = false; UpdateHover(); });
         // The magnet poll decides when a tucked notch is revealed; these just react sooner.
         // (XQueryPointer isn't kept current under XWayland, so the window's own pointer events are the source.)
         PointerEntered += (_, e) => { _pointer = e.GetPosition(this); CheckMagnet(); UpdateHover(); };
@@ -114,11 +120,12 @@ public partial class IslandWindow : Window
         {
             _hoverOpen.Stop();
             if (!_expanded && _settings.OpenOnHover && IsPointerOverNotch()) Expand();
+            UpdateInputRegion();
         };
         _hoverClose.Tick += (_, _) =>
         {
             if (!_expanded || !_settings.OpenOnHover || IsPointerOverNotch()) { _hoverClose.Stop(); return; }
-            if (FocusManager?.GetFocusedElement() is TextBox or MenuItem) return;
+            if (_menuOpen || FocusManager?.GetFocusedElement() is TextBox) return;
             _hoverClose.Stop();
             Collapse();
         };
@@ -148,6 +155,13 @@ public partial class IslandWindow : Window
     void UpdateInputRegion()
     {
         double s = RenderScaling;
+        if (_settings.OpenOnHover && (_expanded || _hoverOpen.IsEnabled))
+        {
+            // XWayland doesn't say when the mouse moves from the notch onto the desktop or a Wayland window.
+            // While that matters, take the pointer in the margin around the notch too, so leaving is noticed there.
+            LinuxDesktop.SetInputRegion(this, new PixelRect(0, 0, (int)Math.Ceiling(Bounds.Width * s), (int)Math.Ceiling(Bounds.Height * s)));
+            return;
+        }
         if (_tucked && !_hovering && !_expanded)
         {
             // Tucked: a thin strip along the top edge, wider than the notch, so touching the edge near it pulls it out.
@@ -196,6 +210,8 @@ public partial class IslandWindow : Window
     }
 
     // ---------------------------------------------------------------- pages
+
+    void ListenForNotifications() => _notifications.Listen(IsOn("notifications"), IsOn("messages"));
 
     bool IsOn(string id) => _settings.Widgets.Any(w => w.Id == id && w.On);
 
@@ -317,6 +333,7 @@ public partial class IslandWindow : Window
         AnimateSize(ExpandedW, ExpandedH, 40);
         if (page is not null && !_pages.ContainsKey(page)) page = null;
         GoTo(page ?? (_order.Contains(_current) ? _current : _order.FirstOrDefault() ?? "about"));
+        UpdateInputRegion();
         Activate();
         LinuxDesktop.Activate(this);
     }
@@ -351,9 +368,11 @@ public partial class IslandWindow : Window
         Anim.Fade(Expanded, 0, hideAtEnd: true);
         Anim.Fade(Compact, 1);
         UpdateCompact(force: true);
+        UpdateInputRegion();
     }
 
     DateTime _lastCollapse;
+    bool _menuOpen;
 
     void Notch_Click(object? sender, PointerReleasedEventArgs e)
     {
@@ -367,6 +386,7 @@ public partial class IslandWindow : Window
     void UpdateHover()
     {
         if (!_settings.OpenOnHover) { _hoverOpen.Stop(); _hoverClose.Stop(); return; }
+        bool waiting = _hoverOpen.IsEnabled;
         if (IsPointerOverNotch())
         {
             _hoverClose.Stop();
@@ -376,8 +396,9 @@ public partial class IslandWindow : Window
         else
         {
             _hoverOpen.Stop();
-            if (_expanded && !_hoverClose.IsEnabled) _hoverClose.Start();
+            if (_expanded && !_menuOpen && !_hoverClose.IsEnabled) _hoverClose.Start();
         }
+        if (waiting != _hoverOpen.IsEnabled) UpdateInputRegion();
     }
 
     // ---------------------------------------------------------------- magnet auto-hide

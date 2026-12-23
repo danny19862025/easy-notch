@@ -65,6 +65,15 @@ public sealed class Settings
 
     public static Settings Load()
     {
+        // Notes, clipboard and notifications are private: keep other users of this computer out.
+        try
+        {
+            const UnixFileMode mine = UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute;
+            Directory.CreateDirectory(Dir);
+            File.SetUnixFileMode(Dir, mine);
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
+
         Settings s;
         try { s = JsonSerializer.Deserialize<Settings>(File.ReadAllText(FilePath)) ?? new(); }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException) { s = new(); }

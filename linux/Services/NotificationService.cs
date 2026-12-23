@@ -1,37 +1,61 @@
-using System.Diagnostics;
+using System.Net;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using Avalonia.Threading;
+using Tmds.DBus.Protocol;
 
 namespace EasyNotch.Services;
 
 /// <summary>
 /// Captures desktop notifications on Linux by passively monitoring org.freedesktop.Notifications
-/// Notify calls via dbus-monitor, without replacing the desktop's own notification daemon.
+/// on the session bus, without replacing the desktop's own notification daemon.
+/// Only listens while at least one of the two inbox pages is turned on.
 /// </summary>
 public sealed class NotificationService
 {
+    const string Server = "org.freedesktop.Notifications";
+    const int MaxItems = 80;
+
     static readonly string StorePath = Path.Combine(Settings.Dir, "notifications.json");
     static readonly JsonSerializerOptions Json = new() { WriteIndented = true };
-    static readonly Regex QuotedString = new(@"^\s*string\s+""((?:\\.|[^""\\])*)""", RegexOptions.Compiled);
+
+    // The markup the notification spec allows in a body, plus the line breaks some apps add.
+    static readonly Regex LineBreak = new(@"<br\s*/?>|</p>", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+    static readonly Regex Markup = new(@"</?(?:b|i|u|a|p|img|span|strong|em)(?:\s[^<>]*)?/?>", RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
     readonly object _gate = new();
+    readonly object _saveGate = new();
     List<NotificationItem> _items = [];
-    Process? _monitor;
+
+    // Which card shows which server-side notification, so an update replaces it instead of adding another.
+    // Both are guarded by _gate.
+    readonly Dictionary<(string Sender, uint Serial), string> _awaitingId = [];
+    readonly Dictionary<uint, string> _cardById = [];
+
+    volatile bool _notifications, _messages;
+    CancellationTokenSource? _run;
 
     public event Action? Changed;
     public IReadOnlyList<NotificationItem> Items { get { lock (_gate) return _items.ToList(); } }
 
-    public NotificationService()
-    {
-        Load();
-        AppDomain.CurrentDomain.ProcessExit += (_, _) => Stop();
-    }
+    public NotificationService() => Load();
 
-    public void Start()
+    /// <summary>Records only what the turned-on pages show; with both off, nothing is listened to at all.</summary>
+    public void Listen(bool notifications, bool messages)
     {
-        if (_monitor is not null) return;
-        _ = Task.Run(MonitorLoop);
+        _notifications = notifications;
+        _messages = messages;
+        bool wanted = notifications || messages;
+        if (wanted && _run is null)
+        {
+            var run = _run = new CancellationTokenSource();
+            _ = Task.Run(() => MonitorLoop(run.Token));
+        }
+        else if (!wanted && _run is not null)
+        {
+            _run.Cancel();
+            _run = null;
+        }
     }
 
     public void Refresh() => Changed?.Invoke();
@@ -50,116 +74,89 @@ public sealed class NotificationService
         Changed?.Invoke();
     }
 
-    public void Stop()
+    /// <summary>Keeps a monitor connection open, reconnecting whenever it drops.</summary>
+    async Task MonitorLoop(CancellationToken stop)
     {
-        try { if (_monitor is { HasExited: false }) _monitor.Kill(entireProcessTree: true); } catch { }
-        _monitor = null;
-    }
-
-    void MonitorLoop()
-    {
-        try
+        string address = Environment.GetEnvironmentVariable("DBUS_SESSION_BUS_ADDRESS")
+                         ?? $"unix:path={Environment.GetEnvironmentVariable("XDG_RUNTIME_DIR")}/bus";
+        MatchRule[] rules =
+        [
+            new() { Type = MessageType.MethodCall, Interface = Server, Member = "Notify" },
+            new() { Type = MessageType.MethodReturn, Sender = Server }, // carries the id the server gave it
+        ];
+        while (!stop.IsCancellationRequested)
         {
-            var psi = new ProcessStartInfo("dbus-monitor")
+            try
             {
-                RedirectStandardOutput = true,
-                RedirectStandardError = true,
-                UseShellExecute = false,
-                CreateNoWindow = true,
-            };
-            psi.ArgumentList.Add("--session");
-            psi.ArgumentList.Add("type='method_call',interface='org.freedesktop.Notifications',member='Notify'");
-
-            _monitor = Process.Start(psi);
-            if (_monitor is null) return;
-
-            // Notify(string app_name, uint32 replaces_id, string app_icon, string summary, string body,
-            //        string[] actions, dict hints, int32 expire_timeout)
-            bool inCall = false;
-            int stringIndex = 0;
-            bool expectCategory = false;
-            bool expectDesktopEntry = false;
-            string rawApp = "", summary = "", body = "", category = "";
-
-            void Flush()
-            {
-                if (!inCall) return;
-                inCall = false;
-                if (string.IsNullOrWhiteSpace(summary) && string.IsNullOrWhiteSpace(body)) return;
-                string app = NotificationClassifier.CleanAppName(rawApp);
-                bool isMsg = NotificationClassifier.IsMessageApp(app, rawApp, category, text: $"{summary} {body}");
-                string emoji = NotificationClassifier.EmojiFor(app, isMsg);
-                var item = new NotificationItem(Guid.NewGuid().ToString("N"), app, summary.Trim(), body.Trim(), DateTime.UtcNow, isMsg, emoji);
-                lock (_gate)
+                using var bus = new Connection(address);
+                await bus.ConnectAsync();
+                var ended = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+                await bus.BecomeMonitorAsync((error, message) =>
                 {
-                    _items.Insert(0, item);
-                    if (_items.Count > 80) _items.RemoveRange(80, _items.Count - 80);
-                }
-                Save();
-                Dispatcher.UIThread.Post(() => Changed?.Invoke());
+                    if (error is not null) { ended.TrySetResult(); return; }
+                    using (message)
+                    {
+                        // One odd message mustn't end the monitoring.
+                        try { if (!stop.IsCancellationRequested) Handle(message.Message); } catch (Exception) { }
+                    }
+                }, rules);
+                await ended.Task.WaitAsync(stop);
             }
-
-            while (_monitor.StandardOutput.ReadLine() is { } line)
-            {
-                if (line.StartsWith("method call ", StringComparison.Ordinal))
-                {
-                    Flush();
-                    inCall = true;
-                    stringIndex = 0;
-                    expectCategory = false;
-                    expectDesktopEntry = false;
-                    rawApp = summary = body = category = "";
-                    continue;
-                }
-                if (!inCall) continue;
-
-                // Top-level int32 is the final expire_timeout argument of Notify — flush immediately
-                // instead of waiting for the next notification to arrive.
-                if (stringIndex >= 4 && line.StartsWith("   int32 ", StringComparison.Ordinal))
-                {
-                    Flush();
-                    continue;
-                }
-
-                var m = QuotedString.Match(line);
-                if (!m.Success) continue;
-                string val = Unescape(m.Groups[1].Value);
-
-                if (expectCategory)
-                {
-                    category = val;
-                    expectCategory = false;
-                    continue;
-                }
-                if (expectDesktopEntry)
-                {
-                    if (string.IsNullOrWhiteSpace(rawApp)) rawApp = val;
-                    expectDesktopEntry = false;
-                    continue;
-                }
-                if (stringIndex >= 4)
-                {
-                    if (val == "category") { expectCategory = true; continue; }
-                    if (val == "desktop-entry") { expectDesktopEntry = true; continue; }
-                }
-
-                // String arguments in Notify order: 0=app_name, 1=app_icon, 2=summary, 3=body
-                if (stringIndex == 0) rawApp = val;
-                else if (stringIndex == 2) summary = val;
-                else if (stringIndex == 3) body = val;
-                stringIndex++;
-            }
-            Flush();
+            catch (Exception) { /* no session bus, monitoring refused, or stopped */ }
+            try { await Task.Delay(TimeSpan.FromSeconds(5), stop); } catch (OperationCanceledException) { }
         }
-        catch { /* dbus-monitor unavailable; inbox remains empty without crashing */ }
     }
 
-    static string Unescape(string s) => s
-        .Replace("\\n", "\n")
-        .Replace("\\r", "")
-        .Replace("\\t", " ")
-        .Replace("\\\"", "\"")
-        .Replace("\\\\", "\\");
+    void Handle(Message m)
+    {
+        if (m.MessageType == MessageType.MethodReturn)
+        {
+            if (m.ReplySerial is not { } serial) return;
+            lock (_gate)
+            {
+                if (!_awaitingId.Remove((m.DestinationAsString ?? "", serial), out var card)) return;
+                if (_cardById.Count > 500) _cardById.Clear();
+                _cardById[m.GetBodyReader().ReadUInt32()] = card;
+            }
+            return;
+        }
+
+        // Notify(app_name, replaces_id, app_icon, summary, body, actions, hints, expire_timeout)
+        var r = m.GetBodyReader();
+        string rawApp = r.ReadString();
+        uint replaces = r.ReadUInt32();
+        r.ReadString();
+        string title = r.ReadString().Trim();
+        string body = PlainText(r.ReadString());
+        r.ReadArrayOfString();
+        var hints = r.ReadDictionaryOfStringToVariantValue();
+        if (title.Length == 0 && body.Length == 0) return;
+
+        string Hint(string key) => hints.TryGetValue(key, out var v) && v.Type == VariantValueType.String ? v.GetString() : "";
+        string entry = Hint("desktop-entry");
+        string app = NotificationClassifier.CleanAppName(string.IsNullOrWhiteSpace(rawApp) ? entry : rawApp);
+        bool isMessage = NotificationClassifier.IsMessageApp(app, $"{rawApp} {entry}", Hint("category"), $"{title} {body}");
+        if (!(isMessage ? _messages : _notifications)) return;
+
+        lock (_gate)
+        {
+            string? card = null;
+            if (replaces != 0 && _cardById.TryGetValue(replaces, out var known)) card = known;
+            card ??= Guid.NewGuid().ToString("N");
+            var items = _items.Where(i => i.Id != card).ToList();
+            items.Insert(0, new NotificationItem(card, app, title, body, DateTime.UtcNow, isMessage, NotificationClassifier.EmojiFor(app, isMessage)));
+            if (items.Count > MaxItems) items.RemoveRange(MaxItems, items.Count - MaxItems);
+            _items = items;
+            if (_awaitingId.Count > 100) _awaitingId.Clear(); // replies that never came
+            _awaitingId[(m.SenderAsString ?? "", m.Serial)] = card;
+        }
+        Save();
+        Dispatcher.UIThread.Post(() => Changed?.Invoke());
+    }
+
+    /// <summary>Notification bodies may carry simple HTML-like markup; cards show plain text.</summary>
+    static string PlainText(string body) =>
+        WebUtility.HtmlDecode(Markup.Replace(LineBreak.Replace(body, "\n"), "")).Replace("\r", "").Trim();
 
     void Load()
     {
@@ -173,13 +170,22 @@ public sealed class NotificationService
 
     void Save()
     {
-        try
+        lock (_saveGate) // called from both the UI and the monitor
         {
-            Directory.CreateDirectory(Settings.Dir);
-            List<NotificationItem> copy;
-            lock (_gate) copy = _items.ToList();
-            File.WriteAllText(StorePath, JsonSerializer.Serialize(copy, Json));
+            try
+            {
+                Directory.CreateDirectory(Settings.Dir);
+                string tmp = StorePath + ".tmp";
+                File.Delete(tmp);
+                var options = new FileStreamOptions
+                {
+                    Mode = FileMode.CreateNew, Access = FileAccess.Write,
+                    UnixCreateMode = UnixFileMode.UserRead | UnixFileMode.UserWrite,
+                };
+                using (var file = new FileStream(tmp, options)) JsonSerializer.Serialize(file, Items, Json);
+                File.Move(tmp, StorePath, overwrite: true);
+            }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
         }
-        catch { }
     }
 }

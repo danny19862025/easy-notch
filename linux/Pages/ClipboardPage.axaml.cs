@@ -93,7 +93,7 @@ public partial class ClipboardPage : UserControl, IPage
 
         card.Content = root;
         if (item.Kind == "text" && item.Text!.Length > 120) ToolTip.SetTip(card, item.Text[..Math.Min(item.Text.Length, 600)]);
-        card.Click += (_, _) => { _ctx.Clips.CopyBack(item); ShowToast(); };
+        card.Click += (_, _) => Copy(item);
         card.ContextMenu = Menu(item);
         return card;
     }
@@ -103,13 +103,18 @@ public partial class ClipboardPage : UserControl, IPage
         var m = new ContextMenu();
         void Add(string header, Action a) { var mi = new MenuItem { Header = header }; mi.Click += (_, _) => a(); m.Items.Add(mi); }
 
-        Add("Copy", () => { _ctx.Clips.CopyBack(item); ShowToast(); });
+        Add("Copy", () => Copy(item));
         if (item.Kind == "link") Add("Open link", () => LinuxDesktop.Open(item.Text!.Trim()));
-        if (item.Kind == "files" && item.Files!.FirstOrDefault(File.Exists) is { } f)
+        if (item.Kind == "files" && item.Files!.FirstOrDefault(ClipboardHistory.Exists) is { } f)
             Add("Show in folder", () => LinuxDesktop.ShowInFolder(f));
         Add(item.Pinned ? "Unpin" : "Pin", () => _ctx.Clips.TogglePin(item));
         Add("Delete", () => _ctx.Clips.Remove(item));
         return m;
+    }
+
+    async void Copy(ClipItem item)
+    {
+        if (await _ctx.Clips.CopyBack(item)) ShowToast();
     }
 
     void ShowToast()

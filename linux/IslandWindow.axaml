@@ -1,7 +1,7 @@
 <Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:c="using:EasyNotch.Controls"
         x:Class="EasyNotch.IslandWindow"
-        Title="Easy Notch" Width="700" Height="300"
+        Title="Easy Notch" Width="760" Height="300"
         SystemDecorations="None" Background="Transparent" TransparencyLevelHint="Transparent"
         CanResize="False" Topmost="True" ShowInTaskbar="False" ShowActivated="False"
         WindowStartupLocation="Manual">

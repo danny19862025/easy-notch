@@ -148,7 +148,7 @@ The tarball is **self-contained**: it bundles the .NET runtime, Avalonia (the UI
 | **`pactl`** (pulseaudio-utils / libpulse) | The **Volume Mixer**: master volume, per-app faders, speaker and mic mute, output name. Works with PulseAudio and PipeWire (`pipewire-pulse`). | The Mixer page shows no volume (a dash) and no apps. |
 | **`pacat`** (same package) or **`pw-cat`** (PipeWire) | **Focus noise**: white, pink or brown noise streamed to your speakers. | Noise stays silent. |
 | **`paplay`** or **`pw-play`** + **sound-theme-freedesktop** | The chime at the end of a focus or break phase. | No chime (the notch still opens to tell you). |
-| **D-Bus session bus + `dbus-monitor`** (always present on desktops) | **Now Playing** via MPRIS (Spotify, Firefox, Chrome, VLC, mpv…), **Notifications & Messages** (desktop apps, web chats & KDE Connect) and the **tray icon** (StatusNotifierItem). | No Now Playing, Notifications/Messages or tray icon. |
+| **D-Bus session bus** (always present on desktops) | **Now Playing** via MPRIS (Spotify, Firefox, Chrome, VLC, mpv…), **Notifications & Messages** (desktop apps, web chats & KDE Connect) and the **tray icon** (StatusNotifierItem). | No Now Playing, Notifications/Messages or tray icon. |
 | **AppIndicator extension** (GNOME only) | Shows the tray icon on GNOME. KDE, Cinnamon and XFCE have it built in. | Open Easy Notch from the app menu or `easy-notch --open settings`. |
 | **`busctl`** (systemd) | On KDE Plasma, asks KWin to keep the notch on every virtual desktop and above other windows. | On KDE with several virtual desktops, the notch may stay on one desktop. |
 | **`xdg-open`** (xdg-utils) | Opening links from the clipboard and About page, and the **Data folder** button. | Those buttons do nothing. |
@@ -192,7 +192,7 @@ Notes for each desktop:
 | **Focus** | Pick minutes, then start. *Pomodoro* cycles focus and breaks; *Zen* is one session. Optional white, pink or brown noise, generated on the fly. |
 | **Notes** | Note cards with search and pinning. Lines starting with `[ ]` become checkboxes you can tick right on the card. |
 | **Clipboard** | Cards for text, links, images and files you copy, with search, pinning and a pause switch. Click to copy again; right-click to open a link, show a file, pin or delete. Skips anything apps mark as private (password managers). |
-| **Notifications** | Recent system and desktop notifications captured locally on Windows (toast database) and Linux (`dbus-monitor`), without replacing your notification daemon. Search, click to copy, dismiss or clear. |
+| **Notifications** | Recent system and desktop notifications captured locally on Windows (toast database) and Linux (D-Bus), without replacing your notification daemon. On Linux nothing is recorded for a page that's turned off. Search, click to copy, dismiss or clear. |
 | **Messages** | Dedicated inbox that automatically filters chats from WhatsApp, Discord, Telegram, Signal, Slack, Teams, mail apps, Phone Link (Windows), KDE Connect (Linux) and browser web chats. No account or login needed. |
 | **Volume Mixer** | Master knob (drag or scroll), a fader per app with its icon (click the icon to mute), speaker and mic mute, and the output device name. |
 | **About** | Version, a link to the GitHub repo, and *Check for updates* (also checked automatically once a day; it only tells you and links to the release page, it never downloads anything). |
@@ -291,7 +291,5 @@ pages and Linux services live in `linux/`.
 
 ## Not built yet
 
-- **Notifications inbox**: reading Windows notifications needs the app to be packaged
-  (MSIX) with the `userNotificationListener` capability.
 - **Claude Code status page**: would read session state written by Claude Code hooks.
 - **Output device switching** and **per-monitor notches** (the notch lives on the main screen).

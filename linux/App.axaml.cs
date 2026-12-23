@@ -11,7 +11,6 @@ public partial class App : Application
 {
     IslandWindow? _island;
     TrayIcon? _tray;
-    IClassicDesktopStyleApplicationLifetime? _desktop;
     readonly List<PosixSignalRegistration> _signals = [];
     bool _exiting;
 
@@ -24,7 +23,6 @@ public partial class App : Application
     {
         base.OnFrameworkInitializationCompleted();
         if (ApplicationLifetime is not IClassicDesktopStyleApplicationLifetime desktop) return;
-        _desktop = desktop;
         Anim.Enabled = LinuxDesktop.AnimationsEnabled();
 
         var settings = Settings.Load();
@@ -57,7 +55,7 @@ public partial class App : Application
         foreach (var signal in new[] { PosixSignal.SIGTERM, PosixSignal.SIGINT, PosixSignal.SIGHUP })
             _signals.Add(PosixSignalRegistration.Create(signal, c => { c.Cancel = true; Dispatcher.UIThread.Post(Quit); }));
 
-        desktop.ShutdownRequested += (_, _) => Cleanup();
+        desktop.ShutdownRequested += (_, _) => Quit();
         desktop.Exit += (_, _) => Cleanup();
     }
 
@@ -83,11 +81,9 @@ public partial class App : Application
 
     public static void Quit()
     {
-        if (Current is App app && app._desktop is { } d)
-        {
-            app.Cleanup();
-            d.Shutdown();
-        }
+        if (Current is not App app) return;
+        app.Cleanup();
+        Program.Exit();
     }
 
     void Cleanup()

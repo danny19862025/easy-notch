@@ -81,7 +81,8 @@ public sealed class FocusTimer
         var ended = Phase;
         SystemSounds.Asterisk.Play();
         if (ended == FocusPhase.Focus) { CompletedFocusSessions++; if (_settings.FocusMode == "zen") Stop(); else StartBreak(); }
-        else Stop();
+        else if (_settings.FocusMode == "zen") Stop();
+        else StartFocus(); // pomodoro repeats until stopped
         PhaseEnded?.Invoke(ended);
     }
 }

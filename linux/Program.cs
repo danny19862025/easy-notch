@@ -6,7 +6,7 @@ namespace EasyNotch;
 
 public static class Program
 {
-    static readonly string[] PageIds = ["clock", "weather", "media", "focus", "notes", "clipboard", "mixer", "about", "settings"];
+    static readonly string[] PageIds = [.. Services.Settings.AllWidgets, "settings"];
 
     static FileStream? _lock;
     static Socket? _listener;
@@ -45,12 +45,25 @@ public static class Program
         {
             return BuildAvaloniaApp().StartWithClassicDesktopLifetime(args, Avalonia.Controls.ShutdownMode.OnExplicitShutdown);
         }
-        finally
-        {
-            _listener?.Dispose();
-            try { File.Delete(_socketPath); } catch (IOException) { }
-            _lock.Dispose();
-        }
+        finally { Release(); }
+    }
+
+    static void Release()
+    {
+        _listener?.Dispose();
+        try { File.Delete(_socketPath); } catch (IOException) { }
+        _lock?.Dispose();
+    }
+
+    /// <summary>
+    /// Ends the app from the UI thread, once everything is saved. The dispatcher is deliberately not shut
+    /// down first: Avalonia's D-Bus connection (tray icon) hands every signal to it, and one arriving
+    /// after the shutdown is an unhandled exception that aborts the app.
+    /// </summary>
+    internal static void Exit()
+    {
+        Release();
+        Environment.Exit(0);
     }
 
     public static AppBuilder BuildAvaloniaApp() => AppBuilder.Configure<App>()
