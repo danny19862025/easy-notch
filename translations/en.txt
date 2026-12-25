@@ -332,3 +332,5 @@
 332 | Focus Timer
 333 | Open {page} in the live demo
 334 | {percent}% transparent
+= | Gentoo
+= | Gentoo:

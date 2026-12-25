@@ -161,10 +161,11 @@ Install everything (required + optional) for your distribution:
 | **Fedora** (Workstation, KDE) | `sudo dnf install pulseaudio-utils sound-theme-freedesktop xdg-utils xorg-x11-server-Xwayland fontconfig openssl-libs libicu libX11 libXext libXfixes libXrandr libXi libXcursor` |
 | **Arch, Manjaro, EndeavourOS, CachyOS** | `sudo pacman -S --needed libpulse sound-theme-freedesktop xdg-utils xorg-xwayland fontconfig openssl icu libx11 libxext libxfixes libxrandr libxi libxcursor` |
 | **openSUSE** (Tumbleweed, Leap) | `sudo zypper install pulseaudio-utils sound-theme-freedesktop xdg-utils xwayland fontconfig openssl icu libX11-6 libXext6 libXfixes3 libXrandr2 libXi6 libXcursor1` |
+| **Gentoo** | `sudo emerge --ask --noreplace media-libs/libpulse x11-themes/sound-theme-freedesktop x11-misc/xdg-utils x11-base/xwayland media-libs/fontconfig dev-libs/openssl dev-libs/icu x11-libs/libX11 x11-libs/libXext x11-libs/libXfixes x11-libs/libXrandr x11-libs/libXi x11-libs/libXcursor` |
 
 On a normal desktop only the first package (the audio tools) is usually missing, so this is enough:
-`sudo apt install pulseaudio-utils`, `sudo dnf install pulseaudio-utils`, `sudo pacman -S --needed libpulse`
-or `sudo zypper install pulseaudio-utils`. To check: `pactl info` should print your sound server.
+`sudo apt install pulseaudio-utils`, `sudo dnf install pulseaudio-utils`, `sudo pacman -S --needed libpulse`,
+`sudo zypper install pulseaudio-utils` or `sudo emerge --ask --noreplace media-libs/libpulse`. To check: `pactl info` should print your sound server.
 (On Debian/Ubuntu, `icu-devtools` is just an easy way to pull in the right `libicuNN` version for your release.)
 
 Notes for each desktop:

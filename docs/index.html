@@ -703,6 +703,7 @@ tar -xzf EasyNotch-linux-x64.tar.gz
                   <tr><td>Fedora (Workstation, KDE)</td><td><code>sudo dnf install pulseaudio-utils</code></td></tr>
                   <tr><td>Arch, Manjaro, EndeavourOS, CachyOS</td><td><code>sudo pacman -S --needed libpulse</code></td></tr>
                   <tr><td>openSUSE (Tumbleweed, Leap)</td><td><code>sudo zypper install pulseaudio-utils</code></td></tr>
+                  <tr><td>Gentoo</td><td><code>sudo emerge --ask --noreplace media-libs/libpulse</code></td></tr>
                 </tbody>
               </table>
 
@@ -727,6 +728,11 @@ tar -xzf EasyNotch-linux-x64.tar.gz
                 <div class="code-block">
                   <button class="copy-btn" type="button">Copy</button>
                   <pre>sudo zypper install pulseaudio-utils sound-theme-freedesktop xdg-utils xwayland fontconfig openssl icu libX11-6 libXext6 libXfixes3 libXrandr2 libXi6 libXcursor1</pre>
+                </div>
+                <p>Gentoo:</p>
+                <div class="code-block">
+                  <button class="copy-btn" type="button">Copy</button>
+                  <pre>sudo emerge --ask --noreplace media-libs/libpulse x11-themes/sound-theme-freedesktop x11-misc/xdg-utils x11-base/xwayland media-libs/fontconfig dev-libs/openssl dev-libs/icu x11-libs/libX11 x11-libs/libXext x11-libs/libXfixes x11-libs/libXrandr x11-libs/libXi x11-libs/libXcursor</pre>
                 </div>
               </details>
 
