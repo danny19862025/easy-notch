@@ -28,6 +28,11 @@
     messages: "Messages",
     mixer: "Volume Mixer"
   };
+  // The notch itself stays in English like the app; the page around it uses these.
+  const pageNames = {
+    pill: tr("Closed"), clock: tr("Clock"), weather: tr("Weather"), media: tr("Now Playing"), focus: tr("Focus Timer"),
+    notes: tr("Notes"), notifications: tr("Notifications"), messages: tr("Messages"), mixer: tr("Volume Mixer")
+  };
   const SLIDE_MS = 3600;
 
   let activeIndex = 0;
@@ -55,7 +60,7 @@
 
   function markActive(key) {
     dockPills.forEach((dp) => dp.classList.toggle("active", dp.dataset.dock === key));
-    if (readPage) readPage.textContent = pageLabels[key];
+    if (readPage) readPage.textContent = pageNames[key];
   }
 
   function show(key) {
@@ -147,7 +152,7 @@
   pageCards.forEach((card) => {
     card.tabIndex = 0;
     card.setAttribute("role", "button");
-    card.setAttribute("aria-label", `Open ${pageLabels[card.dataset.page]} in the live demo`);
+    card.setAttribute("aria-label", tr("Open {page} in the live demo").replace("{page}", pageNames[card.dataset.page]));
     card.addEventListener("click", () => openFromCard(card));
     card.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {
@@ -200,7 +205,7 @@
     [themeName, readTheme, previewName].forEach((el) => el && (el.textContent = t.name));
     if (sliderValue) sliderValue.textContent = `${transparency}%`;
     if (readAlpha) readAlpha.textContent = `${transparency}%`;
-    if (previewAlpha) previewAlpha.textContent = `${transparency}% transparent`;
+    if (previewAlpha) previewAlpha.textContent = tr("{percent}% transparent").replace("{percent}", transparency);
     if (slider && Number(slider.value) !== transparency) slider.value = String(transparency);
     swatches.forEach((sw) => {
       const on = sw.dataset.theme === themeId;

@@ -1,0 +1,907 @@
+<!doctype html>
+<!-- Rowline Agronomy AI Page · INSTALANDING.AI (MIT) · https://instalanding.ai/prompt/rowline-agronomy-ai-page
+     Layout, design values and type system adapted from that page; all names, copy and numbers are Easy Notch's own. -->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Easy Notch — um notch para o topo da sua tela</title>
+  <meta name="description" content="O Easy Notch é um notch gratuito e de código aberto para Windows e Linux: relógio, clima, música, timer de foco, notas, histórico da área de transferência, notificações, mensagens e mixer por app, com seis temas, abertura ao passar o cursor e transparência ajustável." />
+  <meta property="og:title" content="Easy Notch — um notch para o topo da sua tela" />
+  <meta property="og:description" content="Relógio, clima, música, timer de foco, notas, histórico da área de transferência, notificações, mensagens e mixer por app em um notch que se esconde até você precisar. Seis temas, abertura ao passar o cursor, transparência de 0 a 70%, ocultação automática. Windows e Linux." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0a0e0b" />
+  <link rel="icon" type="image/png" href="../assets/easynotch.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..600&family=Martian+Mono:wdth,wght@75..112.5,400..500&family=Fraunces:ital,opsz,wght,SOFT,WONK@1,9..144,300..500,0..100,0..1&display=swap" />
+  <link rel="canonical" href="https://danny19862025.github.io/easy-notch/pt/">
+  <!-- hreflang -->
+  <link rel="alternate" hreflang="en" href="https://danny19862025.github.io/easy-notch/">
+  <link rel="alternate" hreflang="fa" href="https://danny19862025.github.io/easy-notch/fa/">
+  <link rel="alternate" hreflang="es" href="https://danny19862025.github.io/easy-notch/es/">
+  <link rel="alternate" hreflang="fr" href="https://danny19862025.github.io/easy-notch/fr/">
+  <link rel="alternate" hreflang="de" href="https://danny19862025.github.io/easy-notch/de/">
+  <link rel="alternate" hreflang="pt-BR" href="https://danny19862025.github.io/easy-notch/pt/">
+  <link rel="alternate" hreflang="ar" href="https://danny19862025.github.io/easy-notch/ar/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://danny19862025.github.io/easy-notch/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://danny19862025.github.io/easy-notch/">
+  <!-- /hreflang -->
+  <link rel="stylesheet" href="../base.css" />
+  <link rel="stylesheet" href="../notch.css" />
+  <link rel="stylesheet" href="../sections.css" />
+  <link rel="stylesheet" href="../sections-more.css" />
+  <link rel="stylesheet" href="../lang.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <header class="site-head" id="site-head">
+    <a class="brand" href="#top" aria-label="Página inicial do Easy Notch">
+      <img src="../assets/easynotch.png" alt="" width="26" height="26" />
+      <span>Easy Notch</span>
+    </a>
+    <nav class="nav" aria-label="Navegação principal">
+      <a href="#pages">Páginas</a>
+      <a href="#themes">Temas</a>
+      <a href="#platforms">Plataformas</a>
+      <a href="#install">Instalar</a>
+      <a href="#faq">Perguntas</a>
+      <a href="#more-apps">Mais apps</a>
+    </nav>
+    <a class="btn btn--sm head__cta" href="#install">Baixar</a>
+    <!-- languages --><details class="lang" translate="no"><summary aria-label="Language: Português (Brasil)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17"/></svg><span class="lang-name">Português (Brasil)</span></summary><ul><li><a href="../" lang="en" hreflang="en">English</a></li><li><a href="../fa/" lang="fa" hreflang="fa">فارسی</a></li><li><a href="../es/" lang="es" hreflang="es">Español</a></li><li><a href="../fr/" lang="fr" hreflang="fr">Français</a></li><li><a href="../de/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../pt/" lang="pt-BR" hreflang="pt-BR" aria-current="true">Português (Brasil)</a></li><li><a href="../ar/" lang="ar" hreflang="ar">العربية</a></li><li><a href="../zh/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li></ul></details><!-- /languages -->
+    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+    <div class="menu" id="menu">
+      <nav class="menu__links" aria-label="Menu">
+        <a href="#pages">Páginas</a>
+        <a href="#themes">Temas</a>
+        <a href="#platforms">Plataformas</a>
+        <a href="#install">Instalar</a>
+        <a href="#faq">Perguntas</a>
+        <a href="#more-apps">Mais apps</a>
+      </nav>
+      <div class="menu__foot">
+        <a class="btn" href="https://github.com/danny19862025/easy-notch/releases/latest" target="_blank" rel="noopener noreferrer">Baixar v0.2.8</a>
+        <a class="link" href="https://github.com/danny19862025/easy-notch" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="top" class="hero" aria-labelledby="hero-title">
+      <div class="hero__stage">
+        <div class="hero__copy">
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>v0.2.8 · Windows e Linux · gratuito e de código aberto</p>
+          <h1 class="hero__title" id="hero-title">Discreto no topo. <em>Vivo</em> ao clicar.</h1>
+          <div class="hero__lead">
+            <p class="lead">Um notch para Windows e Linux que não atrapalha até você clicar ou passar o cursor. Aí ele abre com relógio, clima, música, timer de foco, notas, área de transferência, notificações, mensagens e mixer por app.</p>
+            <div class="hero__actions">
+              <a class="btn" href="https://github.com/danny19862025/easy-notch/releases/latest" target="_blank" rel="noopener noreferrer"><span>Baixar v0.2.8</span>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 2v9m0 0L4.5 7.5M8 11l3.5-3.5M3 14h10"/></svg></a>
+              <a class="link" href="#install-linux">Instalar no Linux</a>
+            </div>
+          </div>
+          <ul class="hero__facts">
+            <li><b>10</b><span>páginas, pela roda ou ícones</span></li>
+            <li><b>6</b><span>temas, trocados na hora</span></li>
+            <li><b>0–70%</b><span>de transparência do notch</span></li>
+            <li><b>1</b><span>arquivo no Windows, nada a instalar</span></li>
+          </ul>
+        </div>
+
+        <div class="hero__visual">
+          <div class="screen wallpaper" id="monitor-stage">
+            <span class="screen__corner" aria-hidden="true"></span>
+            <span class="screen__corner" aria-hidden="true"></span>
+            <span class="screen__corner" aria-hidden="true"></span>
+            <span class="screen__corner" aria-hidden="true"></span>
+            <div class="screen__hud" aria-hidden="true"><span>Display 1 · 2560 × 1440</span><span class="js-now">21:27</span></div>
+            <div class="screen__windows" aria-hidden="true">
+              <div class="mock-window w1"><span></span><span></span><span></span></div>
+              <div class="mock-window w2"><span></span><span></span></div>
+            </div>
+
+            <div class="notch-shell" id="live-notch" translate="no" data-notch-theme-target role="region" aria-label="Live Easy Notch demo" aria-expanded="false">
+              <div class="notch-closed">
+                <div class="notch-closed-left">
+                  <span id="notch-closed-time">16:14</span>
+                  <span class="notch-temp" id="notch-closed-temp">21°</span>
+                </div>
+                <div class="eq-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+              </div>
+
+              <div class="notch-open">
+                <div class="notch-handle-row">
+                  <span class="notch-page-label" id="notch-page-label">Clock</span>
+                  <button class="notch-handle-btn" id="notch-handle-btn" type="button" aria-label="Close notch"><span></span></button>
+                  <span class="notch-close-hint">Esc</span>
+                </div>
+                <div class="notch-body-row">
+                  <div class="notch-pages-viewport">
+                    <div class="notch-page active" data-page="clock">
+                      <div class="n-clock-grid">
+                        <div>
+                          <div class="n-date" id="n-date">Tuesday, Nov 24</div>
+                          <div class="n-big-time" id="n-big-time">16:14</div>
+                          <div class="n-city-badge" id="n-city-label">Local Time</div>
+                        </div>
+                        <div class="n-cities">
+                          <button class="n-city-btn active" type="button" data-tz="" data-city="Local Time"><span>Local</span><span class="city-time">--:--</span></button>
+                          <button class="n-city-btn" type="button" data-tz="Europe/London" data-city="London"><span>London</span><span class="city-time">--:--</span></button>
+                          <button class="n-city-btn" type="button" data-tz="America/New_York" data-city="New York"><span>New York</span><span class="city-time">--:--</span></button>
+                          <button class="n-city-btn" type="button" data-tz="Asia/Tokyo" data-city="Tokyo"><span>Tokyo</span><span class="city-time">--:--</span></button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="notch-page" data-page="weather">
+                      <div class="n-weather-top">
+                        <div class="n-weather-main">
+                          <span class="n-weather-temp" id="n-weather-temp">21°</span>
+                          <button class="n-unit-btn" id="n-unit-btn" type="button" title="Switch between °C and °F">°C</button>
+                        </div>
+                        <div class="n-weather-meta"><strong>Partly cloudy</strong><span>Feels 20° · H 24° L 14° · 12 km/h</span></div>
+                      </div>
+                      <div class="n-weather-strip">
+                        <div class="n-hour-card"><div class="h-t">Now</div><div class="h-v" data-temp-c="21">21°</div><div class="h-r">5%</div></div>
+                        <div class="n-hour-card"><div class="h-t">+1h</div><div class="h-v" data-temp-c="22">22°</div><div class="h-r">10%</div></div>
+                        <div class="n-hour-card"><div class="h-t">+2h</div><div class="h-v" data-temp-c="23">23°</div><div class="h-r">15%</div></div>
+                        <div class="n-hour-card"><div class="h-t">+3h</div><div class="h-v" data-temp-c="22">22°</div><div class="h-r">20%</div></div>
+                        <div class="n-hour-card"><div class="h-t">+4h</div><div class="h-v" data-temp-c="19">19°</div><div class="h-r">10%</div></div>
+                        <div class="n-hour-card"><div class="h-t">+5h</div><div class="h-v" data-temp-c="17">17°</div><div class="h-r">5%</div></div>
+                      </div>
+                    </div>
+
+                    <div class="notch-page" data-page="media">
+                      <div class="n-media-wrap">
+                        <div class="n-album-art" aria-hidden="true">
+                          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+                        </div>
+                        <div class="n-media-info">
+                          <div class="n-track-title">Midnight City Lights</div>
+                          <div class="n-track-artist">Synthwave Focus · Spotify / MPRIS</div>
+                          <div class="n-seek-bar"><div class="n-seek-fill" id="n-seek-fill"></div></div>
+                          <div class="n-seek-times"><span>1:52</span><span>-2:14</span></div>
+                          <div class="n-media-controls">
+                            <button class="n-ctrl-btn" type="button" aria-label="Previous"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="19,20 9,12 19,4"/><rect x="5" y="4" width="2.5" height="16"/></svg></button>
+                            <button class="n-ctrl-btn primary" id="n-play-btn" type="button" aria-label="Play or pause"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg></button>
+                            <button class="n-ctrl-btn" type="button" aria-label="Next"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5,4 15,12 5,20"/><rect x="16.5" y="4" width="2.5" height="16"/></svg></button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="notch-page" data-page="focus">
+                      <div class="n-focus-grid">
+                        <div>
+                          <div class="n-focus-timer" id="n-focus-timer">25:00</div>
+                          <div class="n-focus-sub">Pomodoro · white, pink or brown noise</div>
+                        </div>
+                        <div class="n-focus-actions">
+                          <div class="n-pill-group">
+                            <button class="n-mini-pill active" type="button" data-noise="off">Silent</button>
+                            <button class="n-mini-pill" type="button" data-noise="white">White</button>
+                            <button class="n-mini-pill" type="button" data-noise="pink">Pink</button>
+                            <button class="n-mini-pill" type="button" data-noise="brown">Brown</button>
+                          </div>
+                          <button class="n-start-btn" id="n-focus-toggle" type="button">Start focus</button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="notch-page" data-page="notes">
+                      <div class="n-notes-grid">
+                        <div class="n-note-card">
+                          <div class="n-note-title"><span>Today’s tasks</span><span class="n-note-pin">Pinned</span></div>
+                          <label class="n-check-row"><input type="checkbox" checked /><span>Ship Easy Notch v0.2.8</span></label>
+                          <label class="n-check-row"><input type="checkbox" /><span>Try Ocean theme at 30% transparency</span></label>
+                          <label class="n-check-row"><input type="checkbox" /><span>Pin favourite world cities</span></label>
+                        </div>
+                        <div class="n-note-card">
+                          <div class="n-note-title"><span>Checkboxes</span></div>
+                          <p class="n-note-text">Start any line with <code>[ ]</code> and it becomes a checkbox you can tick. Notes are stored on your PC.</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="notch-page" data-page="notifications">
+                      <div class="n-inbox-list">
+                        <div class="n-inbox-card">
+                          <div class="n-inbox-top">
+                            <span class="n-inbox-app"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>System</span>
+                            <span class="n-inbox-time">now</span>
+                          </div>
+                          <div class="n-inbox-title">Backup complete</div>
+                          <div class="n-inbox-body">142 files synced to local archive</div>
+                        </div>
+                        <div class="n-inbox-card">
+                          <div class="n-inbox-top">
+                            <span class="n-inbox-app"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Calendar</span>
+                            <span class="n-inbox-time">10m</span>
+                          </div>
+                          <div class="n-inbox-title">Design review in 15 minutes</div>
+                          <div class="n-inbox-body">Click any card to copy or dismiss</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="notch-page" data-page="messages">
+                      <div class="n-inbox-list">
+                        <div class="n-inbox-card">
+                          <div class="n-inbox-top">
+                            <span class="n-inbox-app"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Discord</span>
+                            <span class="n-inbox-time">now</span>
+                          </div>
+                          <div class="n-inbox-title">Alex</div>
+                          <div class="n-inbox-body">Linux build looks clean, shipping now</div>
+                        </div>
+                        <div class="n-inbox-card">
+                          <div class="n-inbox-top">
+                            <span class="n-inbox-app"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>Phone Link · KDE Connect</span>
+                            <span class="n-inbox-time">4m</span>
+                          </div>
+                          <div class="n-inbox-title">Sam · WhatsApp</div>
+                          <div class="n-inbox-body">Coffee at 3?</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="notch-page" data-page="mixer">
+                      <div class="n-mixer-list">
+                        <div class="n-mixer-row"><strong>Master</strong><input type="range" min="0" max="100" value="78" aria-label="Master volume" /><span class="n-mixer-val">78%</span></div>
+                        <div class="n-mixer-row"><span>Spotify</span><input type="range" min="0" max="100" value="62" aria-label="Spotify volume" /><span class="n-mixer-val">62%</span></div>
+                        <div class="n-mixer-row"><span>Browser</span><input type="range" min="0" max="100" value="85" aria-label="Browser volume" /><span class="n-mixer-val">85%</span></div>
+                        <div class="n-mixer-row"><span>Discord</span><input type="range" min="0" max="100" value="90" aria-label="Discord volume" /><span class="n-mixer-val">90%</span></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="notch-dots" role="tablist" aria-label="Notch pages">
+                    <button class="notch-dot active" type="button" role="tab" aria-selected="true" data-dot="clock" title="Clock" aria-label="Clock"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button>
+                    <button class="notch-dot" type="button" role="tab" aria-selected="false" data-dot="weather" title="Weather" aria-label="Weather"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a5 5 0 1 1 1.2-9.85A6 6 0 0 1 21 12.5a3.5 3.5 0 0 1-3.5 6.5Z"/></svg></button>
+                    <button class="notch-dot" type="button" role="tab" aria-selected="false" data-dot="media" title="Now Playing" aria-label="Now Playing"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button>
+                    <button class="notch-dot" type="button" role="tab" aria-selected="false" data-dot="focus" title="Focus" aria-label="Focus"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/></svg></button>
+                    <button class="notch-dot" type="button" role="tab" aria-selected="false" data-dot="notes" title="Notes" aria-label="Notes"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg></button>
+                    <button class="notch-dot" type="button" role="tab" aria-selected="false" data-dot="notifications" title="Notifications" aria-label="Notifications"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></button>
+                    <button class="notch-dot" type="button" role="tab" aria-selected="false" data-dot="messages" title="Messages" aria-label="Messages"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></button>
+                    <button class="notch-dot" type="button" role="tab" aria-selected="false" data-dot="mixer" title="Volume Mixer" aria-label="Volume Mixer"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="2" y1="14" x2="6" y2="14"/><line x1="10" y1="8" x2="14" y2="8"/><line x1="18" y1="16" x2="22" y2="16"/></svg></button>
+                  </div>
+                </div>
+              </div>
+              <div class="notch-auto-bar" aria-hidden="true"><div class="notch-auto-fill" id="notch-auto-fill"></div></div>
+            </div>
+
+            <div class="screen__read" aria-live="polite">
+              <div><small>Página</small><b id="read-page">Relógio</b></div>
+              <div><small>Tema</small><b id="read-theme">Midnight</b></div>
+              <div><small>Transparência</small><b id="read-alpha">0%</b></div>
+            </div>
+          </div>
+
+          <div class="monitor-dock" aria-label="Ir para uma página do notch">
+            <button class="dock-pill" type="button" data-dock="pill">Fechado</button>
+            <button class="dock-pill active" type="button" data-dock="clock">Relógio</button>
+            <button class="dock-pill" type="button" data-dock="weather">Clima</button>
+            <button class="dock-pill" type="button" data-dock="media">Mídia</button>
+            <button class="dock-pill" type="button" data-dock="focus">Foco</button>
+            <button class="dock-pill" type="button" data-dock="notes">Notas</button>
+            <button class="dock-pill" type="button" data-dock="notifications">Notificações</button>
+            <button class="dock-pill" type="button" data-dock="messages">Mensagens</button>
+            <button class="dock-pill" type="button" data-dock="mixer">Mixer</button>
+            <button class="dock-pill dock-auto active" id="auto-slide-btn" type="button" aria-pressed="true">Automático</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="vista wallpaper" aria-labelledby="vista-title">
+      <span class="vista__notch" aria-hidden="true"><i class="js-now">21:27</i><i>21°</i></span>
+      <div class="vista__say">
+        <h2 id="vista-title">O topo da sua tela ficou vazio por anos. Agora ele tem um <em>trabalho</em>.</h2>
+        <p class="mono">Tela 1 · notch fechado · hora, temperatura, o que está tocando</p>
+      </div>
+    </section>
+
+    <section class="about" id="about" aria-label="Sobre">
+      <span class="anchor-alias" id="reveal-story" aria-hidden="true"></span>
+      <div class="doors">
+        <div class="door door--a">
+          <h2>Dê um <em>propósito</em> ao topo da sua tela.</h2>
+          <span class="groove groove--a" aria-hidden="true"><i></i></span>
+        </div>
+        <div class="door door--b">
+          <span class="groove groove--b" aria-hidden="true"><i></i></span>
+          <div class="door__text">
+            <p class="lead">Fechado, mostra só a hora, a temperatura, um pequeno equalizador quando há música ou a contagem do foco. Quando sua janela cobre o lugar dele, ele vira uma linha fina até o cursor tocar a borda superior. Clique para abrir ou ative <b>Open on hover</b> para abrir sozinho.</p>
+            <a class="link" href="#pages">Ver as páginas</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="rail-section" id="pages" aria-labelledby="pages-title">
+      <div class="wrap rail-head">
+        <h2 id="pages-title">Dez páginas. <em>Um</em> notch.</h2>
+        <p class="lead">Cada página tem seu ícone na borda direita do notch. Ligue ou desligue, ordene como quiser e role sobre o notch para trocar. Clique em um cartão para abrir a página na demo ao vivo.</p>
+      </div>
+      <div class="rail" tabindex="0" aria-label="Páginas do notch, role para os lados">
+        <article class="page-card" data-page="clock" style="--c1:#162a1b;--c2:#0c140e">
+          <div class="page-card__top"><span>01 / Relógio</span><b>Ao vivo</b></div>
+          <div class="viz viz--clock" aria-hidden="true"><b class="js-now">21:27</b><ul><li>London<span class="js-now" data-tz="Europe/London">10:27</span></li><li>New York<span class="js-now" data-tz="America/New_York">05:27</span></li><li>Tokyo<span class="js-now" data-tz="Asia/Tokyo">19:27</span></li></ul></div>
+          <div class="page-card__text"><h3>Relógio</h3><p>Sua hora e data ao lado dos lugares fixados. Qualquer cidade do mundo.</p><p class="page-card__stat">London · New York · Tokyo</p></div>
+        </article>
+        <article class="page-card" data-page="weather" style="--c1:#122531;--c2:#0a1217">
+          <div class="page-card__top"><span>02 / Clima</span><b>Ao vivo</b></div>
+          <div class="viz viz--weather" aria-hidden="true">
+            <svg viewBox="0 0 120 80"><circle cx="44" cy="30" r="14" fill="#f0c35a"/><path d="M38 62h52a14 14 0 0 0 0-28 20 20 0 0 0-38-4 15 15 0 0 0-14 32Z" fill="#cfe3ee"/></svg>
+            <div class="viz__bars"><i style="--h:.5"></i><i style="--h:.7"></i><i style="--h:.9"></i><i style="--h:.75"></i><i style="--h:.55"></i><i style="--h:.4"></i></div>
+          </div>
+          <div class="page-card__text"><h3>Clima</h3><p>Agora, as próximas sete horas e seis dias, do Open-Meteo. Sem conta nem chave, guardado offline.</p><p class="page-card__stat">°C ou °F · chuva · vento</p></div>
+        </article>
+        <article class="page-card" data-page="media" style="--c1:#1c1f2a;--c2:#0c0d12">
+          <div class="page-card__top"><span>03 / Tocando agora</span><b>Ao vivo</b></div>
+          <div class="viz viz--media" aria-hidden="true"><span class="viz__art"></span><span class="viz__seek"><i></i></span><span class="viz__eq"><i></i><i></i><i></i><i></i><i></i></span></div>
+          <div class="page-card__text"><h3>Tocando agora</h3><p>Capa, avanço, aleatório, repetição e controles para o que estiver tocando.</p><p class="page-card__stat">Spotify · browsers · VLC · MPRIS</p></div>
+        </article>
+        <article class="page-card" data-page="focus" style="--c1:#2a2414;--c2:#13100a">
+          <div class="page-card__top"><span>04 / Foco</span><b>Ao vivo</b></div>
+          <div class="viz viz--focus" aria-hidden="true">
+            <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="46" fill="none" stroke="rgba(238,240,231,.12)" stroke-width="8"/><circle cx="60" cy="60" r="46" fill="none" stroke="#fdba74" stroke-width="8" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="96" transform="rotate(-90 60 60)"/><text x="60" y="66" text-anchor="middle">16:40</text></svg>
+          </div>
+          <div class="page-card__text"><h3>Foco</h3><p>Sessões Pomodoro ou Zen com ruído branco, rosa ou marrom gerado no seu PC e um toque no fim.</p><p class="page-card__stat">Pomodoro · Zen · 3 ruídos</p></div>
+        </article>
+        <article class="page-card" data-page="notes" style="--c1:#2b1c12;--c2:#140d08">
+          <div class="page-card__top"><span>05 / Notas</span><b>Ao vivo</b></div>
+          <div class="viz viz--notes" aria-hidden="true"><div class="viz__note"><b>Today</b><span class="on">Ship v0.2.8</span><span>Try Ocean theme</span><span>Pin world cities</span></div></div>
+          <div class="page-card__text"><h3>Notas</h3><p>Notas com busca e fixação. Comece uma linha com <code>[ ]</code> e ela vira caixa de seleção.</p><p class="page-card__stat">Fixar · buscar · listas</p></div>
+        </article>
+        <article class="page-card" style="--c1:#21131a;--c2:#100a0d">
+          <div class="page-card__top"><span>06 / Área de transferência</span><b>Ao vivo</b></div>
+          <div class="viz viz--clips" aria-hidden="true"><span>github.com/danny19862025</span><span>Meeting moved to 3 pm</span><span class="img"></span></div>
+          <div class="page-card__text"><h3>Área de transferência</h3><p>Histórico de textos, links, imagens e arquivos copiados. O que o gerenciador de senhas marca como privado é ignorado.</p><p class="page-card__stat">Texto · links · imagens · arquivos</p></div>
+        </article>
+        <article class="page-card" data-page="notifications" style="--c1:#18212b;--c2:#0b1016">
+          <div class="page-card__top"><span>07 / Notificações</span><b>Ao vivo</b></div>
+          <div class="viz viz--inbox" aria-hidden="true">
+            <div class="viz__notif"><div class="viz__notif-top"><span>Sistema</span><span>now</span></div><b>Backup complete</b><span>142 files synced to local archive</span></div>
+            <div class="viz__notif"><div class="viz__notif-top"><span>Calendário</span><span>10m</span></div><b>Design review</b><span>Starts in 15 minutes</span></div>
+          </div>
+          <div class="page-card__text"><h3>Notificações</h3><p>Alertas recentes do desktop e do sistema, guardados localmente no Windows e Linux. Busque, copie ou dispense sem substituir a central do sistema.</p><p class="page-card__stat">Caixa local · buscar · copiar</p></div>
+        </article>
+        <article class="page-card" data-page="messages" style="--c1:#142423;--c2:#0a1212">
+          <div class="page-card__top"><span>08 / Mensagens</span><b>Ao vivo</b></div>
+          <div class="viz viz--inbox" aria-hidden="true">
+            <div class="viz__notif"><div class="viz__notif-top"><span>Discord</span><span>now</span></div><b>Alex</b><span>Linux build looks clean, shipping now</span></div>
+            <div class="viz__notif"><div class="viz__notif-top"><span>KDE Connect · Phone Link</span><span>4m</span></div><b>Sam · WhatsApp</b><span>Coffee at 3?</span></div>
+          </div>
+          <div class="page-card__text"><h3>Mensagens</h3><p>Separa automaticamente conversas do Discord, WhatsApp, Telegram, Signal, Slack, Teams, Phone Link, KDE Connect e chats da web.</p><p class="page-card__stat">Desktop · celular · chats da web</p></div>
+        </article>
+        <article class="page-card" data-page="mixer" style="--c1:#1b1b1f;--c2:#0d0d10">
+          <div class="page-card__top"><span>09 / Mixer de volume</span><b>Ao vivo</b></div>
+          <div class="viz viz--mixer" aria-hidden="true"><span class="viz__knob"></span><span class="viz__faders"><i style="--v:.78"></i><i style="--v:.62"></i><i style="--v:.85"></i><i style="--v:.4"></i></span></div>
+          <div class="page-card__text"><h3>Mixer de volume</h3><p>Um controle geral e um por app, mudo de microfone e alto-falante e o dispositivo de saída ativo.</p><p class="page-card__stat">Geral · por app · mudo do microfone</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="themes light" id="themes" aria-labelledby="themes-title">
+      <span class="anchor-alias" id="features" aria-hidden="true"></span>
+      <span class="anchor-alias" id="bento" aria-hidden="true"></span>
+      <div class="wrap themes__grid">
+        <div class="themes__preview wallpaper" data-notch-theme-target>
+          <div class="themes__hud"><span>Ajustes → Look</span><span id="preview-alpha">0% transparente</span></div>
+          <div class="preview-notch" aria-hidden="true">
+            <span class="preview-notch__date">Sunday, November 30</span>
+            <span class="preview-notch__time">9:01</span>
+            <span class="preview-notch__icons"><i class="on"></i><i></i><i></i><i></i></span>
+          </div>
+          <div class="themes__now">
+            <p class="themes__name" id="preview-name">Midnight</p>
+            <p class="themes__note">Todas as cores mudam na hora, inclusive a janela de ajustes e a barra de título.</p>
+          </div>
+        </div>
+
+        <div class="themes__side">
+          <p class="eyebrow eyebrow--ink">Ajustes → Look</p>
+          <h2 id="themes-title">Seis temas, trocados <em>ao vivo</em>.</h2>
+          <p class="lead">Midnight, Graphite, Ocean, Forest, Rose e Light. Escolha um e o notch da demo acima muda também. Depois leve o fundo de sólido a 70% transparente.</p>
+          <div class="chips" role="radiogroup" aria-label="Tema de cor do notch">
+            <button class="chip theme-swatch active" type="button" role="radio" aria-checked="true" data-theme="midnight" style="--sw-bg:#0a0a0b;--sw-accent:#7dd3fc"><span class="chip__swatch"></span><span class="chip__name">Midnight</span></button>
+            <button class="chip theme-swatch" type="button" role="radio" aria-checked="false" data-theme="graphite" style="--sw-bg:#1b1b1f;--sw-accent:#a5b4fc"><span class="chip__swatch"></span><span class="chip__name">Graphite</span></button>
+            <button class="chip theme-swatch" type="button" role="radio" aria-checked="false" data-theme="ocean" style="--sw-bg:#07131f;--sw-accent:#38bdf8"><span class="chip__swatch"></span><span class="chip__name">Ocean</span></button>
+            <button class="chip theme-swatch" type="button" role="radio" aria-checked="false" data-theme="forest" style="--sw-bg:#0b1410;--sw-accent:#86efac"><span class="chip__swatch"></span><span class="chip__name">Forest</span></button>
+            <button class="chip theme-swatch" type="button" role="radio" aria-checked="false" data-theme="rose" style="--sw-bg:#160d12;--sw-accent:#f9a8d4"><span class="chip__swatch"></span><span class="chip__name">Rose</span></button>
+            <button class="chip theme-swatch" type="button" role="radio" aria-checked="false" data-theme="light" style="--sw-bg:#f6f6f8;--sw-accent:#2563eb"><span class="chip__swatch"></span><span class="chip__name">Claro</span></button>
+          </div>
+          <label class="slider-row" for="look-transparency-slider">
+            <span>Transparência <b id="look-transparency-val">0%</b></span>
+            <input id="look-transparency-slider" type="range" min="0" max="70" step="1" value="0" />
+          </label>
+          <p class="themes__current">Tema atual: <b id="look-theme-name">Midnight</b></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="process" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="process__head">
+          <div>
+            <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Windows</p>
+            <h2 id="how-title">Do download ao <em>notch</em> em um minuto.</h2>
+            <p class="lead">Sem instalador, sem conta e sem instalar o .NET à parte. O Linux tem instalação de uma linha mais abaixo.</p>
+          </div>
+          <div class="process__photo wallpaper" aria-hidden="true"><span class="process__notch"><i class="js-now">21:27</i><i>21°</i></span></div>
+        </div>
+        <ol class="steps">
+          <li class="step"><i class="step__notch" aria-hidden="true"></i><div class="step__head"><p class="step__when">Passo 1</p><h3>Baixar</h3></div><p class="step__text">Pegue o <b>EasyNotch.exe</b> na última versão do GitHub. Um só arquivo para Windows 10 de 64 bits (1809+) e Windows 11.</p></li>
+          <li class="step"><i class="step__notch" aria-hidden="true"></i><div class="step__head"><p class="step__when">Passo 2</p><h3>Mova</h3></div><p class="step__text">Coloque em uma pasta fixa, como <code>Documents\Easy Notch</code>, para iniciar com o Windows.</p></li>
+          <li class="step"><i class="step__notch" aria-hidden="true"></i><div class="step__head"><p class="step__when">Passo 3</p><h3>Execute</h3></div><p class="step__text">Clique duas vezes. O arquivo não é assinado; se o SmartScreen avisar, escolha <b>Mais informações → Executar assim mesmo</b>.</p></li>
+          <li class="step"><i class="step__notch" aria-hidden="true"></i><div class="step__head"><p class="step__when">Todos os dias depois</p><h3>Clique ou passe o cursor</h3></div><p class="step__text">O notch espera no topo da tela principal. Clique para abrir (ou ative <b>Open on hover</b> nos ajustes), Esc fecha, e <b>Start with Windows</b> pode ser desligado quando quiser.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="impact" aria-labelledby="impact-title">
+      <div class="wrap impact__grid">
+        <div class="impact__head">
+          <h2 id="impact-title">Em <em>números</em>.</h2>
+          <p class="lead">O que a versão 0.2.8 traz de verdade. Sem estimativas.</p>
+        </div>
+        <ul class="figures">
+          <li><b>10</b><span>páginas para ligar, desligar e ordenar</span></li>
+          <li><b>6</b><span>temas, incluindo o Light com barra de título combinando</span></li>
+          <li><b>70%</b><span>a transparência máxima do fundo</span></li>
+          <li><b>20 min</b><span>entre atualizações do clima, guardadas para uso offline</span></li>
+          <li><b>0</b><span>contas, telemetria ou cadastros</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="kit" id="platforms" aria-labelledby="platforms-title">
+      <div class="wrap">
+        <div class="kit__head">
+          <h2 id="platforms-title">Nativo no Windows <em>e</em> no Linux.</h2>
+          <p class="lead">Serviços compartilhados, com interface nativa em cada sistema.</p>
+        </div>
+        <div class="devices">
+          <article class="device">
+            <div class="device__stage wallpaper" aria-hidden="true"><span class="device__notch"></span></div>
+            <h3>Windows <small>WPF · .NET 10</small></h3>
+            <p>Windows 10 de 64 bits (1809+) e Windows 11, em um único executável portátil.</p>
+            <dl>
+              <div><dt>Áudio</dt><dd>Mixer Core Audio</dd></div>
+              <div><dt>Mídia</dt><dd>Sessões do Windows</dd></div>
+              <div><dt>Caixa</dt><dd>Avisos e Phone Link</dd></div>
+              <div><dt>Formato</dt><dd>Um .exe</dd></div>
+            </dl>
+          </article>
+          <article class="device">
+            <div class="device__stage wallpaper" aria-hidden="true"><span class="device__notch"></span></div>
+            <h3>Linux <small>Avalonia · X11 / Wayland</small></h3>
+            <p>Testado no KDE Plasma 6 (Wayland) e pronto para GNOME, Cinnamon, XFCE, Hyprland e Sway.</p>
+            <dl>
+              <div><dt>Áudio</dt><dd>PulseAudio / PipeWire</dd></div>
+              <div><dt>Mídia</dt><dd>MPRIS over D-Bus</dd></div>
+              <div><dt>Caixa</dt><dd>D-Bus e KDE Connect</dd></div>
+              <div><dt>Formato</dt><dd>.tar.gz, sem sudo</dd></div>
+            </dl>
+          </article>
+          <article class="device">
+            <div class="device__stage device__stage--code" aria-hidden="true"><pre>dotnet publish -c Release -o out
+dotnet run --project linux
+linux/publish.sh</pre></div>
+            <h3>Do código-fonte <small>.NET 10 SDK</small></h3>
+            <p>Notas, clima e atualizações compartilham código em <code>Services/</code>; cada plataforma tem sua interface.</p>
+            <dl>
+              <div><dt>Windows</dt><dd>Arquivo único WPF</dd></div>
+              <div><dt>Linux</dt><dd>Pacote Avalonia</dd></div>
+              <div><dt>Licença</dt><dd>Código aberto</dd></div>
+              <div><dt>Repo</dt><dd>GitHub</dd></div>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing" aria-labelledby="pricing-title">
+      <div class="wrap">
+        <div class="pricing__head">
+          <h2 id="pricing-title">Grátis. <em>De verdade</em>.</h2>
+          <p class="lead">Sem teste, sem chave e sem conta. Se ele ganhar um lugar na sua tela, há duas formas de agradecer.</p>
+        </div>
+        <div class="plans">
+          <article class="plan plan--main">
+            <span class="plan__rule" aria-hidden="true"></span>
+            <h3>Easy Notch</h3>
+            <div class="plan__price"><b>Grátis</b><span>Código aberto, Windows e Linux</span></div>
+            <ul class="plan__list">
+              <li>As dez páginas e os seis temas</li>
+              <li>Abrir ao passar o cursor, ocultação automática e transparência</li>
+              <li>Notificações e mensagens sem login</li>
+            </ul>
+            <a class="btn" href="https://github.com/danny19862025/easy-notch/releases/latest" target="_blank" rel="noopener noreferrer">Baixar v0.2.8</a>
+          </article>
+          <article class="plan">
+            <span class="plan__rule" aria-hidden="true"></span>
+            <h3>Me pague um café</h3>
+            <div class="plan__price"><b>Gorjeta</b><span>O valor que quiser, quando quiser</span></div>
+            <p class="plan__desc">Ajuda a manter o Easy Notch e os outros apps gratuitos.</p>
+            <a class="btn btn--dark" href="https://buymeacoffee.com/danny1986" target="_blank" rel="noopener noreferrer">Me pague um café</a>
+          </article>
+          <article class="plan">
+            <span class="plan__rule" aria-hidden="true"></span>
+            <h3>Estrela ou relato</h3>
+            <div class="plan__price"><b>GitHub</b><span>Estrelas, issues e pull requests</span></div>
+            <p class="plan__desc">Achou um erro ou quer uma página que ainda não existe? Abra uma issue.</p>
+            <a class="btn btn--dark" href="https://github.com/danny19862025/easy-notch/issues" target="_blank" rel="noopener noreferrer">Abrir uma issue</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="install" id="install" aria-labelledby="install-title">
+      <div class="wrap">
+        <div class="kit__head">
+          <h2 id="install-title">Instale a <em>v0.2.8</em>.</h2>
+          <p class="lead">Baixe a versão completa do seu sistema ou compile com o .NET 10 SDK.</p>
+        </div>
+        <div class="install-box">
+          <div class="install-tabs" role="tablist" aria-label="Métodos de instalação">
+            <button class="install-tab active" type="button" role="tab" aria-selected="true" data-install-tab="windows">Windows (.exe)</button>
+            <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="linux">Linux (.tar.gz)</button>
+            <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="distros">Dependências no Linux</button>
+            <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="source">Compilar do código</button>
+          </div>
+          <div class="install-body">
+            <div class="install-panel active" data-install-panel="windows" role="tabpanel">
+              <p class="install-note">Precisa de Windows 10 de 64 bits (1809+) ou Windows 11. Um só arquivo, sem instalar .NET.</p>
+              <ol class="install-steps">
+                <li>Baixe o <strong>EasyNotch.exe</strong> da última versão no GitHub.</li>
+                <li>Mova para uma pasta fixa (ex.: <code>Documents\Easy Notch</code>) para o início automático encontrá-lo.</li>
+                <li>Clique duas vezes. Se o SmartScreen avisar (arquivo não assinado), escolha <strong>Mais informações → Executar assim mesmo</strong>.</li>
+              </ol>
+              <div class="code-block">
+                <button class="copy-btn" type="button">Copiar</button>
+                <pre># Jump straight to any page from terminal or shortcut
+EasyNotch.exe --open messages
+EasyNotch.exe --open mixer
+
+# Preview a theme &amp; transparency (0-0.7) for one run without saving
+EasyNotch.exe --theme ocean --transparency 0.35</pre>
+              </div>
+              <div class="install-foot">
+                <span>Desligue <strong>Start with Windows</strong> nos ajustes quando quiser.</span>
+                <a class="btn btn-primary btn-sm" href="https://github.com/danny19862025/easy-notch/releases/latest" target="_blank" rel="noopener noreferrer">
+                  Baixar EasyNotch.exe →
+                </a>
+              </div>
+            </div>
+
+            <div class="install-panel" data-install-panel="linux" role="tabpanel" id="install-linux">
+              <p class="install-note">
+                Linux de 64 bits (x86-64) com X11, ou Wayland com XWayland (KDE Plasma, GNOME, Cinnamon, XFCE…). Completo: <strong>sem instalar .NET e sem <code>sudo</code></strong>. Tudo vai para sua pasta pessoal.
+              </p>
+
+              <h4 class="install-subhead">Instalação rápida <span>(baixa a última versão, instala e abre)</span></h4>
+              <div class="code-block">
+                <button class="copy-btn" type="button">Copiar</button>
+                <pre>cd "$(mktemp -d)" \
+  &amp;&amp; curl -fLO https://github.com/danny19862025/easy-notch/releases/latest/download/EasyNotch-linux-x64.tar.gz \
+  &amp;&amp; tar -xzf EasyNotch-linux-x64.tar.gz \
+  &amp;&amp; ./EasyNotch-linux-x64/install.sh</pre>
+              </div>
+
+              <h4 class="install-subhead">Ou passo a passo</h4>
+              <ol class="install-steps">
+                <li><strong>Baixe</strong> <a href="https://github.com/danny19862025/easy-notch/releases/latest/download/EasyNotch-linux-x64.tar.gz">EasyNotch-linux-x64.tar.gz</a> (cerca de 40 MB) da última versão.</li>
+                <li><em>Opcional:</em> confira com <code>sha256sum EasyNotch-linux-x64.tar.gz</code> e o SHA-256 das notas da versão.</li>
+                <li><strong>Extraia e rode o instalador</strong> em um terminal:</li>
+              </ol>
+              <div class="code-block">
+                <button class="copy-btn" type="button">Copiar</button>
+                <pre>cd ~/Downloads
+tar -xzf EasyNotch-linux-x64.tar.gz
+./EasyNotch-linux-x64/install.sh</pre>
+              </div>
+              <ol class="install-steps" start="4">
+                <li>O notch aparece no topo da tela principal. Abra depois pelo <strong>menu de apps</strong>, pelo <strong>ícone da bandeja</strong> ou com <code>easy-notch</code>.</li>
+                <li>Para o <strong>mixer</strong> e o <strong>ruído de foco</strong>, confira se as ferramentas de áudio estão instaladas (veja a aba <em>Dependências do Linux</em>, que também explica para que serve cada uma).</li>
+              </ol>
+
+              <table class="distro-table">
+                <thead><tr><th>Opção do instalador</th><th>O que faz</th></tr></thead>
+                <tbody>
+                  <tr><td><em>(nenhuma)</em></td><td>Instala ou atualiza, inicia no login e abre agora</td></tr>
+                  <tr><td><code>--no-autostart</code></td><td>Não iniciar no login (também nos ajustes)</td></tr>
+                  <tr><td><code>--no-start</code></td><td>Instalar sem abrir agora</td></tr>
+                </tbody>
+              </table>
+
+              <details class="install-details">
+                <summary>O que é instalado</summary>
+                <ul>
+                  <li><code>~/.local/opt/easy-notch/</code>: o app (um arquivo <code>easy-notch</code>), licenças, <code>uninstall.sh</code></li>
+                  <li><code>~/.local/bin/easy-notch</code>: comando de terminal</li>
+                  <li><code>~/.local/share/applications/easy-notch.desktop</code> e um ícone: item de menu</li>
+                  <li><code>~/.config/autostart/easy-notch.desktop</code>: início no login</li>
+                  <li><code>~/.local/share/easy-notch/</code>: suas notas, histórico e ajustes</li>
+                </ul>
+              </details>
+              <details class="install-details">
+                <summary>Atualizar e remover</summary>
+                <p>Para atualizar, rode a instalação rápida de novo ou baixe o novo pacote e rode o <code>install.sh</code> dele. A cópia aberta é fechada, e notas e ajustes ficam. A página About avisa quando há versão nova.</p>
+                <div class="code-block">
+                  <button class="copy-btn" type="button">Copiar</button>
+                  <pre># Remove the app, keep notes, clipboard and settings
+~/.local/opt/easy-notch/uninstall.sh
+
+# Also delete notes, clipboard and settings
+~/.local/opt/easy-notch/uninstall.sh --purge</pre>
+                </div>
+              </details>
+              <details class="install-details">
+                <summary>Solução de problemas</summary>
+                <ul>
+                  <li><strong>Nada aparece:</strong> rode <code>easy-notch</code> em um terminal para ver erros e confira se <code>echo $DISPLAY</code> mostra algo (no Wayland é preciso XWayland: <code>xorg-xwayland</code> no Arch, <code>xwayland</code> nos demais).</li>
+                  <li><strong><code>easy-notch</code> não encontrado:</strong> adicione <code>~/.local/bin</code> ao <code>PATH</code>, ou saia e entre de novo após a primeira instalação.</li>
+                  <li><strong>Falta uma biblioteca</strong> (<code>libicu</code>, <code>libssl</code>, <code>libX11</code>…): instale os pacotes da aba <em>Dependências do Linux</em>.</li>
+                  <li><strong>Sem ícone na bandeja no GNOME:</strong> ative a extensão AppIndicator ou use <code>easy-notch --open settings</code>.</li>
+                  <li><strong>Em mosaico no Sway / Hyprland / i3:</strong> crie uma regra flutuante para a classe <code>easy-notch</code>.</li>
+                  <li><strong>A ocultação ignora uma janela:</strong> no Wayland ela só vê janelas X11/XWayland (a maioria dos jogos, Steam, muitos apps Electron). Em uma sessão X11, vê todas.</li>
+                </ul>
+              </details>
+
+              <div class="install-foot">
+                <span>Guia completo para cada distribuição: <a href="https://github.com/danny19862025/easy-notch#linux" target="_blank" rel="noopener noreferrer">README → Linux</a></span>
+                <a class="btn btn-primary btn-sm" href="https://github.com/danny19862025/easy-notch/releases/latest/download/EasyNotch-linux-x64.tar.gz">
+                  Baixar o pacote Linux →
+                </a>
+              </div>
+            </div>
+
+            <div class="install-panel" data-install-panel="distros" role="tabpanel">
+              <p class="install-note">
+                O pacote é <strong>completo</strong>: traz .NET, Avalonia, SkiaSharp/HarfBuzz, a fonte Inter e Material Icons. Só usa algumas peças padrão do sistema, que um desktop normal já tem. Em geral faltam só as ferramentas de áudio.
+              </p>
+
+              <h4 class="install-subhead">Necessárias <span>(em qualquer desktop)</span></h4>
+              <table class="distro-table dep-table">
+                <thead><tr><th>Dependência</th><th>Para que serve</th></tr></thead>
+                <tbody>
+                  <tr><td><code>glibc</code> 2.27+, <code>libstdc++</code></td><td>O ambiente C/C++ usado por .NET e Skia.</td></tr>
+                  <tr><td>X11 ou XWayland</td><td>O sistema de janelas do Easy Notch. Desktops Wayland (KDE, GNOME, Cinnamon, XFCE) já trazem o XWayland.</td></tr>
+                  <tr><td><code>libX11</code>, <code>libXext</code>, <code>libXfixes</code>, <code>libXrandr</code>, <code>libXi</code>, <code>libXcursor</code></td><td>A janela, a área que deixa clicar, avisos da área de transferência, telas e escala, entrada e cursores.</td></tr>
+                  <tr><td><code>fontconfig</code></td><td>Fontes do sistema para caracteres que faltam (CJK, emoji).</td></tr>
+                  <tr><td>ICU (<code>libicu</code>)</td><td>Fusos horários, formatos de data e hora e texto.</td></tr>
+                  <tr><td>OpenSSL (<code>libssl</code>)</td><td>HTTPS para clima, busca de lugares, capas e atualizações. Sem ele, isso fica offline.</td></tr>
+                </tbody>
+              </table>
+
+              <h4 class="install-subhead">Opcionais <span>(cada uma soma um recurso)</span></h4>
+              <table class="distro-table dep-table">
+                <thead><tr><th>Dependência</th><th>O que traz</th></tr></thead>
+                <tbody>
+                  <tr><td><code>pactl</code> (pulseaudio-utils / libpulse)</td><td><strong>Mixer</strong>: controle geral, por app, mudo de alto-falante e microfone. Com PulseAudio e PipeWire.</td></tr>
+                  <tr><td><code>pacat</code> ou <code>pw-cat</code></td><td><strong>Ruído de foco</strong>: branco, rosa ou marrom.</td></tr>
+                  <tr><td><code>paplay</code> / <code>pw-play</code> + sound-theme-freedesktop</td><td>O toque ao fim do foco ou da pausa.</td></tr>
+                  <tr><td>Barramento de sessão D-Bus</td><td><strong>Tocando agora</strong> (MPRIS), <strong>Notificações e mensagens</strong> (apps, chats da web e KDE Connect) e o <strong>ícone da bandeja</strong> (já nos desktops).</td></tr>
+                  <tr><td>Extensão AppIndicator (só GNOME)</td><td>O ícone da bandeja no GNOME. Já vem no KDE, Cinnamon e XFCE.</td></tr>
+                  <tr><td><code>busctl</code> (systemd)</td><td>No KDE, mantém o notch em todos os desktops virtuais e acima das janelas.</td></tr>
+                  <tr><td><code>xdg-open</code> (xdg-utils)</td><td>Abrir links e o botão <strong>Data folder</strong>.</td></tr>
+                </tbody>
+              </table>
+
+              <h4 class="install-subhead">Em geral basta isto <span>(áudio; confira com <code>pactl info</code>)</span></h4>
+              <table class="distro-table">
+                <thead><tr><th>Distribuição</th><th>Comando</th></tr></thead>
+                <tbody>
+                  <tr><td>Ubuntu, Mint, Pop!_OS, Debian</td><td><code>sudo apt install pulseaudio-utils</code></td></tr>
+                  <tr><td>Fedora (Workstation, KDE)</td><td><code>sudo dnf install pulseaudio-utils</code></td></tr>
+                  <tr><td>Arch, Manjaro, EndeavourOS, CachyOS</td><td><code>sudo pacman -S --needed libpulse</code></td></tr>
+                  <tr><td>openSUSE (Tumbleweed, Leap)</td><td><code>sudo zypper install pulseaudio-utils</code></td></tr>
+                </tbody>
+              </table>
+
+              <details class="install-details">
+                <summary>Instalar tudo (necessárias + opcionais), ex.: em um sistema mínimo</summary>
+                <p>Ubuntu / Mint / Pop!_OS / Debian (<code>icu-devtools</code> traz o <code>libicuNN</code> certo):</p>
+                <div class="code-block">
+                  <button class="copy-btn" type="button">Copiar</button>
+                  <pre>sudo apt install pulseaudio-utils sound-theme-freedesktop xdg-utils xwayland fontconfig openssl icu-devtools libx11-6 libxext6 libxfixes3 libxrandr2 libxi6 libxcursor1</pre>
+                </div>
+                <p>Fedora:</p>
+                <div class="code-block">
+                  <button class="copy-btn" type="button">Copiar</button>
+                  <pre>sudo dnf install pulseaudio-utils sound-theme-freedesktop xdg-utils xorg-x11-server-Xwayland fontconfig openssl-libs libicu libX11 libXext libXfixes libXrandr libXi libXcursor</pre>
+                </div>
+                <p>Arch / Manjaro / EndeavourOS / CachyOS:</p>
+                <div class="code-block">
+                  <button class="copy-btn" type="button">Copiar</button>
+                  <pre>sudo pacman -S --needed libpulse sound-theme-freedesktop xdg-utils xorg-xwayland fontconfig openssl icu libx11 libxext libxfixes libxrandr libxi libxcursor</pre>
+                </div>
+                <p>openSUSE:</p>
+                <div class="code-block">
+                  <button class="copy-btn" type="button">Copiar</button>
+                  <pre>sudo zypper install pulseaudio-utils sound-theme-freedesktop xdg-utils xwayland fontconfig openssl icu libX11-6 libXext6 libXfixes3 libXrandr2 libXi6 libXcursor1</pre>
+                </div>
+              </details>
+
+              <p class="install-note">Só GNOME: o ícone precisa da extensão AppIndicator (ativa no Ubuntu). Nos demais, instale <code>gnome-shell-extension-appindicator</code>, saia e entre de novo e ative em <strong>Extensions</strong>.</p>
+              <div class="install-foot">
+                <span>No Sway, Hyprland ou i3: crie uma regra flutuante para a classe <code>easy-notch</code>.</span>
+                <a href="https://github.com/danny19862025/easy-notch#dependencies" target="_blank" rel="noopener noreferrer">Dependências no README →</a>
+              </div>
+            </div>
+
+            <div class="install-panel" data-install-panel="source" role="tabpanel">
+              <p class="install-note">Requer o <strong>.NET 10 SDK</strong>.</p>
+              <div class="code-block">
+                <button class="copy-btn" type="button">Copiar</button>
+                <pre># Windows single-file publish
+dotnet publish -c Release -o out
+
+# Linux Avalonia run &amp; self-contained tarball
+dotnet run --project linux
+linux/publish.sh</pre>
+              </div>
+              <div class="install-foot">
+                <span>Notas, clima e atualizações compartilham código em <code>Services/</code>.</span>
+                <a href="https://github.com/danny19862025/easy-notch" target="_blank" rel="noopener noreferrer">Ver o código →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq light" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq__grid">
+        <div class="faq__head">
+          <h2 id="faq-title">Boas <em>perguntas</em>.</h2>
+          <p class="lead">O resto está no README do GitHub.</p>
+        </div>
+        <div class="faq__list">
+          <details class="faq__item"><summary><span>Preciso instalar o .NET?</span><i class="faq__icon" aria-hidden="true"></i></summary><p class="faq__a">Não. As duas versões são completas. No Windows é um <code>EasyNotch.exe</code>; no Linux o pacote traz o ambiente, o Avalonia e as fontes.</p></details>
+          <details class="faq__item"><summary><span>Ele envia meus dados para algum lugar?</span><i class="faq__icon" aria-hidden="true"></i></summary><p class="faq__a">Notas, histórico, notificações e ajustes ficam no seu PC, em <code>%LOCALAPPDATA%\EasyNotch</code> ou <code>~/.local/share/easy-notch</code>. Só clima, busca de lugares, capas e atualizações usam a internet. Sem conta e sem telemetria.</p></details>
+          <details class="faq__item"><summary><span>Como funcionam notificações e mensagens?</span><i class="faq__icon" aria-hidden="true"></i></summary><p class="faq__a">Sem conta nem login em chats. O Easy Notch lê as notificações localmente (banco de avisos no Windows; D-Bus no Linux) sem substituir a central do sistema e leva chats, e-mail, Phone Link, KDE Connect e chats da web (WhatsApp Web, Discord, Messenger, Gmail…) para a aba <strong>Messages</strong>.</p></details>
+          <details class="faq__item"><summary><span>Atrapalha jogos ou vídeo em tela cheia?</span><i class="faq__icon" aria-hidden="true"></i></summary><p class="faq__a">Não. Quando uma janela maximizada, no topo ou em tela cheia cobre seu lugar, ele vira uma linha fina e volta ao tocar a borda superior. Com <strong>Open on hover</strong>, ele abre ao passar o cursor e fecha ao sair. Não aparece no Alt+Tab nem na barra de tarefas.</p></details>
+          <details class="faq__item"><summary><span>Funciona no Wayland?</span><i class="faq__icon" aria-hidden="true"></i></summary><p class="faq__a">Sim, com o XWayland, que KDE, GNOME, Cinnamon e XFCE já trazem. No Wayland a ocultação só vê janelas X11 e XWayland; em uma sessão X11, vê todas.</p></details>
+          <details class="faq__item"><summary><span>Como atualizo?</span><i class="faq__icon" aria-hidden="true"></i></summary><p class="faq__a">A página About avisa sobre versões novas. No Windows, troque o arquivo; no Linux, rode a instalação rápida de novo. Notas e ajustes ficam.</p></details>
+          <details class="faq__item"><summary><span>Posso ir direto para uma página?</span><i class="faq__icon" aria-hidden="true"></i></summary><p class="faq__a">Sim. Abra com <code>--open mixer</code> (ou clock, weather, media, focus, notes, clipboard, notifications, messages, settings) por um atalho, ou teste um visual uma vez com <code>--theme ocean --transparency 0.35</code>.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="more" id="more-apps" aria-labelledby="more-apps-title">
+      <div class="wrap">
+        <div class="kit__head">
+          <h2 id="more-apps-title">Mais apps <em>que eu criei</em>.</h2>
+          <p class="lead">Todos os projetos são gratuitos, de código aberto e têm site próprio, começando pelos que mais combinam com o Easy Notch.</p>
+        </div>
+
+        <h3 class="apps-group-title">Companheiros de desktop <span>Widgets que ficam bem ao lado do Easy Notch</span></h3>
+        <ul class="app-list">
+          <li class="app-row">
+            <a class="app-name" href="https://danny19862025.github.io/still-clock/" target="_blank" rel="noopener noreferrer">Still</a>
+            <p class="app-desc">Widget de relógio discreto e muito personalizável com 16 predefinições, sem telemetria e sem direitos de administrador.</p>
+            <span class="app-tags">Windows · Linux</span>
+            <a class="app-repo" href="https://github.com/danny19862025/still-clock" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </li>
+          <li class="app-row">
+            <a class="app-name" href="https://danny19862025.github.io/sidestage/" target="_blank" rel="noopener noreferrer">Sidestage</a>
+            <p class="app-desc">Apps favoritos e prévias de janelas minimizadas em uma barra lateral, inspirada no Stage Manager.</p>
+            <span class="app-tags">Windows · Linux</span>
+            <a class="app-repo" href="https://github.com/danny19862025/sidestage" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </li>
+          <li class="app-row">
+            <a class="app-name" href="https://danny19862025.github.io/prism-monitor/" target="_blank" rel="noopener noreferrer">Prism Monitor</a>
+            <p class="app-desc">Widget discreto sempre visível com FPS do jogo, temperatura de CPU e GPU, velocidade das ventoinhas e baterias Bluetooth.</p>
+            <span class="app-tags">Windows · Linux</span>
+            <a class="app-repo" href="https://github.com/danny19862025/prism-monitor" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </li>
+        </ul>
+
+        <h3 class="apps-group-title">Mais apps e sites <span>Arquivos, utilitários Linux e configurações</span></h3>
+        <ul class="app-list">
+          <li class="app-row">
+            <a class="app-name" href="https://danny19862025.github.io/orbit-file-manager/" target="_blank" rel="noopener noreferrer">Orbit File Manager</a>
+            <p class="app-desc">Gerenciador de arquivos rápido e moderno com abas, várias visualizações, busca aproximada instantânea, prévia rápida, temas e pastas trancadas.</p>
+            <span class="app-tags">Arquivos · Windows · Linux</span>
+            <a class="app-repo" href="https://github.com/danny19862025/orbit-file-manager" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </li>
+          <li class="app-row">
+            <a class="app-name" href="https://danny19862025.github.io/FileWheel/" target="_blank" rel="noopener noreferrer">FileWheel</a>
+            <p class="app-desc">Conversor de arquivos e roda de ferramentas nativa em Rust + GTK 4 com arrastar e soltar, para imagens, áudio, vídeo, documentos e arquivos compactados.</p>
+            <span class="app-tags">Conversor · Linux · Windows</span>
+            <a class="app-repo" href="https://github.com/danny19862025/FileWheel" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </li>
+          <li class="app-row">
+            <a class="app-name" href="https://danny19862025.github.io/spotlight/" target="_blank" rel="noopener noreferrer">Spotlight</a>
+            <p class="app-desc">Lançador nativo e rápido para Linux em Rust + GTK 4: apps, arquivos, cálculos, área de transferência e IA local com um só atalho.</p>
+            <span class="app-tags">Lançador · Linux</span>
+            <a class="app-repo" href="https://github.com/danny19862025/spotlight" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </li>
+          <li class="app-row">
+            <a class="app-name" href="https://danny19862025.github.io/ArchEasy/" target="_blank" rel="noopener noreferrer">ArchEasy</a>
+            <p class="app-desc">Navegador de software e gerenciador do sistema em Rust + GTK 4 para Arch Linux: Pacman, AUR, Flatpak, builds do GitHub e backups.</p>
+            <span class="app-tags">Sistema · Arch Linux</span>
+            <a class="app-repo" href="https://github.com/danny19862025/ArchEasy" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </li>
+          <li class="app-row">
+            <a class="app-name" href="https://danny19862025.github.io/fastfetch-studio/" target="_blank" rel="noopener noreferrer">Fastfetch Studio</a>
+            <p class="app-desc">Configure o Fastfetch com um clique: prévia PTY ao vivo, 5 coleções populares da comunidade, logo PNG/SVG próprio com redimensionamento e backups.</p>
+            <span class="app-tags">Terminal · Linux</span>
+            <a class="app-repo" href="https://github.com/danny19862025/fastfetch-studio" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </li>
+          <li class="app-row">
+            <a class="app-name" href="https://danny19862025.github.io/dotfiles/" target="_blank" rel="noopener noreferrer">NixOS e Dotfiles</a>
+            <p class="app-desc">Configuração declarativa com NixOS Flakes, Home Manager, desktops Hyprland e GNOME, backups automáticos e homelab k3s.</p>
+            <span class="app-tags">Dotfiles · NixOS · Linux</span>
+            <a class="app-repo" href="https://github.com/danny19862025/dotfiles" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </li>
+          <li class="app-row">
+            <a class="app-name" href="https://github.com/danny19862025" target="_blank" rel="noopener noreferrer">Todos os projetos no GitHub</a>
+            <p class="app-desc">Explore todos os repositórios, versões e próximos experimentos de código aberto no meu perfil do GitHub.</p>
+            <span class="app-tags">@danny19862025</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <span class="foot__word" style="--len:10" aria-hidden="true">Easy Notch</span>
+    <div class="foot__grid">
+      <div>
+        <h2>Easy Notch</h2>
+        <ul>
+          <li><a href="https://github.com/danny19862025/easy-notch/releases/latest" target="_blank" rel="noopener noreferrer">Versões</a></li>
+          <li><a href="#install">Instalar</a></li>
+          <li><a href="#faq">Perguntas</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Projeto</h2>
+        <ul>
+          <li><a href="https://github.com/danny19862025/easy-notch" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://github.com/danny19862025/easy-notch/issues" target="_blank" rel="noopener noreferrer">Issues</a></li>
+          <li><a href="https://buymeacoffee.com/danny1986" target="_blank" rel="noopener noreferrer">Me pague um café</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Mais</h2>
+        <ul>
+          <li><a href="#more-apps">Mais apps</a></li>
+          <li><a href="https://github.com/danny19862025" target="_blank" rel="noopener noreferrer">@danny19862025</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot__base">
+      <span>Notch de desktop de código aberto para Windows e Linux · Criado por danny19862025</span>
+      <span>Página adaptada de <a class="link link--bare" href="https://instalanding.ai/prompt/rowline-agronomy-ai-page" target="_blank" rel="noopener noreferrer">Rowline by InstaLanding.ai</a> (MIT)</span>
+    </div>
+  </footer>
+
+  <script type="application/json" id="js-text">{
+ "Close menu": "Fechar menu",
+ "Open menu": "Abrir menu",
+ "Copied": "Copiado",
+ "Select and copy": "Selecione e copie",
+ "Closed": "Fechado",
+ "Clock": "Relógio",
+ "Weather": "Clima",
+ "Now Playing": "Tocando agora",
+ "Focus Timer": "Timer de foco",
+ "Notes": "Notas",
+ "Notifications": "Notificações",
+ "Messages": "Mensagens",
+ "Volume Mixer": "Mixer de volume",
+ "Open {page} in the live demo": "Abrir {page} na demo ao vivo",
+ "{percent}% transparent": "{percent}% transparente"
+}</script>
+  <script src="../i18n.js"></script>
+  <script src="../notch-demo.js"></script>
+  <script src="../app.js"></script>
+</body>
+</html>

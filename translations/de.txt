@@ -1,0 +1,283 @@
+1 | Easy Notch — eine Notch für den oberen Bildschirmrand
+2 | Easy Notch ist eine kostenlose Open-Source-Notch für Windows und Linux: Uhr, Wetter, Musik, Fokus-Timer, Notizen, Zwischenablage, Mitteilungen, Nachrichten und Mixer pro App, mit sechs Themes, Öffnen beim Überfahren und einstellbarer Transparenz.
+3 | Uhr, Wetter, Musik, Fokus-Timer, Notizen, Zwischenablage, Mitteilungen, Nachrichten und Mixer pro App in einer Notch, die sich versteckt, bis du sie brauchst. Sechs Themes, Öffnen beim Überfahren, 0–70 % Transparenz, automatisches Ausblenden. Windows und Linux.
+4 | Zum Inhalt springen
+6 | Startseite von Easy Notch
+7 | Seiten
+8 | Themes
+9 | Plattformen
+10 | Installieren
+11 | Fragen
+12 | Weitere Apps
+13 | Hauptnavigation
+14 | Herunterladen
+15 | Menü öffnen
+16 | Menü
+17 | v0.2.8 laden
+19 | <1/>v0.2.8 · Windows und Linux · kostenlos und Open Source
+20 | Oben ganz ruhig. Beim Klick <1>lebendig</1>.
+21 | Eine Notch für Windows und Linux, die nicht stört, bis du klickst oder darüberfährst. Dann öffnet sie sich mit Uhr, Wetter, Musik, Fokus-Timer, Notizen, Zwischenablage, Mitteilungen, Nachrichten und einem Mixer pro App.
+22 | Unter Linux installieren
+23 | Seiten, per Scrollen oder Icon
+24 | Themes, live umgeschaltet
+25 | Transparenz der Notch
+26 | Datei unter Windows, ohne Installation
+28 | Seite
+29 | Uhr
+30 | Theme
+32 | Transparenz
+33 | Geschlossen
+34 | Wetter
+35 | Medien
+36 | Fokus
+37 | Notizen
+38 | Mitteilungen
+39 | Nachrichten
+40 | Mixer
+41 | Automatisch
+42 | Zu einer Notch-Seite springen
+43 | Der obere Bildschirmrand war jahrelang leer. Jetzt hat er eine <1>Aufgabe</1>.
+44 | Bildschirm 1 · Notch geschlossen · Uhrzeit, Temperatur, laufende Musik
+45 | Gib dem oberen Bildschirmrand einen <1>Zweck</1>.
+46 | Geschlossen zeigt sie nur Uhrzeit, Temperatur, einen kleinen Equalizer bei Musik oder deinen Countdown. Deckt dein Fenster ihren Platz ab, schrumpft sie zu einer feinen Linie, bis der Cursor den oberen Rand berührt. Klick zum Öffnen, oder schalte <1>Open on hover</1> ein.
+47 | Seiten ansehen
+48 | Über das Projekt
+49 | Zehn Seiten. <1>Eine</1> Notch.
+50 | Jede Seite hat ihr eigenes Icon am rechten Rand der Notch. Schalte sie an oder aus, ordne sie beliebig und wechsle durch Scrollen. Klick auf eine Karte, um die Seite in der Live-Demo zu öffnen.
+51 | 01 / Uhr
+52 | Live
+56 | Deine Uhrzeit und dein Datum, dazu angeheftete Orte. Jede Stadt der Welt.
+58 | 02 / Wetter
+59 | Jetzt, die nächsten sieben Stunden und sechs Tage, von Open-Meteo. Ohne Konto oder Schlüssel, offline gespeichert.
+60 | °C oder °F · Regen · Wind
+61 | 03 / Musik
+62 | Musik
+63 | Cover, Spulen, Zufall, Wiederholen und Steuerung für alles, was gerade läuft.
+65 | 04 / Fokus
+66 | Pomodoro- oder Zen-Sitzungen mit weißem, rosa oder braunem Rauschen vom eigenen PC und einem Ton am Ende.
+67 | Pomodoro · Zen · 3 Rauscharten
+68 | 05 / Notizen
+73 | Durchsuchbare Notizkarten zum Anheften. Beginn eine Zeile mit <1>[ ]</1>, und sie wird zum Kästchen.
+74 | Anheften · Suche · Listen
+75 | 06 / Zwischenablage
+78 | Zwischenablage
+79 | Verlauf der kopierten Texte, Links, Bilder und Dateien. Was dein Passwortmanager als privat markiert, wird übersprungen.
+80 | Text · Links · Bilder · Dateien
+81 | 07 / Mitteilungen
+82 | System
+86 | Kalender
+89 | Letzte Hinweise von Desktop und System, lokal erfasst unter Windows und Linux. Suchen, kopieren oder verwerfen, ohne das Systemzentrum zu ersetzen.
+90 | Lokaler Eingang · Suche · Kopieren
+91 | 08 / Nachrichten
+98 | Sortiert Chats aus Discord, WhatsApp, Telegram, Signal, Slack, Teams, Phone Link, KDE Connect und Webchats automatisch.
+99 | Desktop · Telefon · Webchats
+100 | 09 / Mixer
+101 | Mixer
+102 | Ein Hauptregler und einer pro App, Mikrofon und Lautsprecher stumm und das aktive Ausgabegerät.
+103 | Haupt · pro App · Mikro stumm
+104 | Notch-Seiten, seitlich scrollen
+105 | Einstellungen → Look
+106 | 0 % transparent
+108 | Alle Farben wechseln live, auch Einstellungsfenster und Titelleiste.
+109 | Sechs Themes, <1>live</1> umgeschaltet.
+110 | Midnight, Graphite, Ocean, Forest, Rose und Light. Wähl eins, und die Notch in der Demo oben wechselt mit. Dann zieh den Hintergrund von deckend auf 70 % durchsichtig.
+115 | Hell
+116 | Farbtheme der Notch
+117 | Transparenz <1>0%</1>
+118 | Aktuelles Theme: <1>Midnight</1>
+120 | Vom Download zur <1>Notch</1> in einer Minute.
+121 | Kein Installer, kein Konto, kein extra .NET. Für Linux gibt es weiter unten einen Einzeiler.
+122 | Schritt 1
+123 | Hol dir <1>EasyNotch.exe</1> aus der neuesten GitHub-Version. Eine Datei für Windows 10 mit 64 Bit (1809+) und Windows 11.
+124 | Schritt 2
+125 | Verschieben
+126 | Leg sie in einen festen Ordner wie <1>Documents\Easy Notch</1>, damit sie mit Windows starten kann.
+127 | Schritt 3
+128 | Starten
+129 | Doppelklick. Die Datei ist nicht signiert; warnt SmartScreen, wähl <1>Weitere Informationen → Trotzdem ausführen</1>.
+130 | Jeden Tag danach
+131 | Klicken oder überfahren
+132 | Die Notch wartet oben auf dem Hauptbildschirm. Klick zum Öffnen (oder aktivier <1>Open on hover</1>), Esc schließt sie, und <2>Start with Windows</2> kannst du jederzeit abschalten.
+133 | In <1>Zahlen</1>.
+134 | Was Version 0.2.8 wirklich mitbringt. Ohne Schätzungen.
+135 | Seiten zum Ein- und Ausschalten und Sortieren
+136 | Themes, auch Light mit passender Titelleiste
+137 | maximale Transparenz des Hintergrunds
+138 | 20 Min.
+139 | zwischen Wetterupdates, offline gespeichert
+140 | Konten, Telemetrie oder Anmeldungen
+141 | Nativ unter Windows <1>und</1> Linux.
+142 | Gemeinsame Dienste, native Oberfläche auf jedem System.
+143 | Windows <1>WPF · .NET 10</1>
+144 | Windows 10 mit 64 Bit (1809+) und Windows 11, als eine portable Programmdatei.
+145 | Ton
+146 | Core-Audio-Mixer
+147 | Windows-Sitzungen
+148 | Eingang
+149 | Toasts und Phone Link
+150 | Kommt als
+151 | Eine .exe
+152 | Linux <1>Avalonia · X11 / Wayland</1>
+153 | Getestet unter KDE Plasma 6 (Wayland), bereit für GNOME, Cinnamon, XFCE, Hyprland und Sway.
+154 | PulseAudio / PipeWire
+156 | D-Bus und KDE Connect
+157 | .tar.gz, ohne sudo
+158 | Aus dem Quellcode <1>.NET 10 SDK</1>
+159 | Notizen, Wetter und Updateprüfung teilen Code in <1>Services/</1>; jede Plattform hat ihre eigene Oberfläche.
+161 | WPF-Einzeldatei
+163 | Avalonia-Archiv
+164 | Lizenz
+165 | Open Source
+166 | Repo
+167 | Kostenlos. <1>Wirklich</1>.
+168 | Keine Testphase, kein Schlüssel, kein Konto. Wenn sie sich ihren Platz verdient, gibt es zwei Wege, Danke zu sagen.
+169 | Kostenlos
+170 | Open Source, Windows und Linux
+171 | Alle zehn Seiten und sechs Themes
+172 | Öffnen beim Überfahren, Ausblenden und Transparenz
+173 | Mitteilungen und Nachrichten ohne Anmeldung
+174 | Spendier mir einen Kaffee
+175 | Trinkgeld
+176 | Beliebiger Betrag, wann du willst
+177 | Hilft, Easy Notch und die anderen Apps kostenlos zu halten.
+178 | Stern oder Meldung
+179 | Sterne, Issues und Pull Requests
+180 | Fehler gefunden oder fehlt dir eine Seite? Öffne ein Issue.
+181 | Issue öffnen
+182 | <1>v0.2.8</1> installieren.
+183 | Lade die eigenständige Version für dein System oder bau sie mit dem .NET 10 SDK.
+184 | Windows (.exe)
+185 | Linux (.tar.gz)
+186 | Linux-Abhängigkeiten
+187 | Aus Quellcode bauen
+188 | Installationswege
+189 | Braucht Windows 10 mit 64 Bit (1809+) oder Windows 11. Eine Datei, kein .NET nötig.
+190 | Lade <1>EasyNotch.exe</1> aus der neuesten GitHub-Version.
+191 | Leg sie in einen festen Ordner (z. B. <1>Documents\Easy Notch</1>), damit der Autostart sie findet.
+192 | Doppelklick. Warnt SmartScreen (unsignierte Datei), wähl <1>Weitere Informationen → Trotzdem ausführen</1>.
+193 | Kopieren
+194 | <1>Start with Windows</1> lässt sich jederzeit in den Einstellungen abschalten.
+195 | EasyNotch.exe laden →
+196 | 64-Bit-Linux (x86-64) mit X11 oder Wayland mit XWayland (KDE Plasma, GNOME, Cinnamon, XFCE…). Eigenständig: <1>kein .NET und kein <2>sudo</2></1>. Alles landet in deinem Benutzerordner.
+197 | Schnellinstallation <1>(lädt, installiert und startet die neueste Version)</1>
+198 | Oder Schritt für Schritt
+199 | <1>Lade</1> <2>EasyNotch-linux-x64.tar.gz</2> (etwa 40 MB) aus der neuesten Version.
+200 | <1>Optional:</1> prüf mit <2>sha256sum EasyNotch-linux-x64.tar.gz</2> gegen die SHA-256 in den Versionshinweisen.
+201 | <1>Entpacken und Installer starten</1>, im Terminal:
+202 | Die Notch erscheint oben auf dem Hauptbildschirm. Später öffnest du sie über das <1>App-Menü</1>, das <2>Infobereichssymbol</2> oder mit <3>easy-notch</3>.
+203 | Für <1>Mixer</1> und <2>Fokusrauschen</2> brauchst du die Audiowerkzeuge (siehe Tab <3>Linux-Abhängigkeiten</3>, dort steht auch, wozu jede dient).
+204 | Installer-Option
+205 | Wirkung
+206 | (keine)
+207 | Installieren oder aktualisieren, bei Anmeldung und sofort starten
+208 | Nicht bei Anmeldung starten (auch in den Einstellungen)
+209 | Installieren, ohne jetzt zu starten
+210 | Was installiert wird
+211 | <1>~/.local/opt/easy-notch/</1>: die App (eine Datei <2>easy-notch</2>), Lizenzen, <3>uninstall.sh</3>
+212 | <1>~/.local/bin/easy-notch</1>: Terminalbefehl
+213 | <1>~/.local/share/applications/easy-notch.desktop</1> und ein Symbol: Menüeintrag
+214 | <1>~/.config/autostart/easy-notch.desktop</1>: Start bei Anmeldung
+215 | <1>~/.local/share/easy-notch/</1>: deine Notizen, Verlauf und Einstellungen
+216 | Aktualisieren, entfernen
+217 | Zum Aktualisieren wiederhol die Schnellinstallation oder lade das neue Archiv und starte dessen <1>install.sh</1>. Die laufende Kopie wird beendet, Notizen und Einstellungen bleiben. Die Seite About meldet neue Versionen.
+218 | Problemlösung
+219 | <1>Nichts erscheint:</1> starte <2>easy-notch</2> im Terminal, um Fehler zu sehen, und prüf, ob <3>echo $DISPLAY</3> etwas ausgibt (unter Wayland ist XWayland nötig: <4>xorg-xwayland</4> bei Arch, sonst <5>xwayland</5>).
+220 | <1><2>easy-notch</2> nicht gefunden:</1> füg <3>~/.local/bin</3> zum <4>PATH</4> hinzu oder melde dich nach der ersten Installation neu an.
+221 | <1>Fehlende Bibliothek</1> (<2>libicu</2>, <3>libssl</3>, <4>libX11</4>…): installier die nötigen Pakete aus dem Tab <5>Linux-Abhängigkeiten</5>.
+222 | <1>Kein Symbol unter GNOME:</1> aktivier die Erweiterung AppIndicator oder nutz <2>easy-notch --open settings</2>.
+223 | <1>Gekachelt unter Sway / Hyprland / i3:</1> leg eine Float-Regel für die Klasse <2>easy-notch</2> an.
+224 | <1>Ausblenden übersieht ein Fenster:</1> unter Wayland sieht es nur X11/XWayland-Fenster (die meisten Spiele, Steam, viele Electron-Apps). In einer X11-Sitzung sieht es alle.
+225 | Ganze Anleitung für jede Distribution: <1>README → Linux</1>
+226 | Linux-Archiv laden →
+227 | Das Archiv ist <1>eigenständig</1>: .NET, Avalonia, SkiaSharp/HarfBuzz, die Schrift Inter und Material Icons sind dabei. Es nutzt nur wenige Standardteile, die ein normaler Desktop schon hat. Meist fehlen nur die Audiowerkzeuge.
+228 | Nötig <1>(auf jedem Desktop vorhanden)</1>
+229 | Abhängigkeit
+230 | Wofür
+231 | Die C/C++-Laufzeit für .NET und Skia.
+232 | X11 oder XWayland
+233 | Das Fenstersystem, über das Easy Notch zeichnet. Wayland-Desktops (KDE, GNOME, Cinnamon, XFCE) bringen XWayland mit.
+234 | Fenster, durchklickbare Form, Hinweise der Zwischenablage, Bildschirme und Skalierung, Eingabe und Cursor.
+235 | Systemschriften für Zeichen, die den eigenen fehlen (CJK, Emoji).
+236 | ICU (<1>libicu</1>)
+237 | Zeitzonen, Datums- und Zeitformate, Text.
+238 | OpenSSL (<1>libssl</1>)
+239 | HTTPS für Wetter, Ortssuche, Cover und Updates. Ohne bleiben sie offline.
+240 | Optional <1>(jede bringt eine Funktion)</1>
+241 | Bringt dir
+242 | <1>pactl</1> (pulseaudio-utils / libpulse)
+243 | <1>Mixer</1>: Hauptregler, Regler pro App, Lautsprecher und Mikro stumm. Mit PulseAudio und PipeWire.
+244 | <1>pacat</1> oder <2>pw-cat</2>
+245 | <1>Fokusrauschen</1>: weiß, rosa oder braun.
+246 | <1>paplay</1> / <2>pw-play</2> + sound-theme-freedesktop
+247 | Der Ton am Ende von Fokus oder Pause.
+248 | D-Bus-Sitzungsbus
+249 | <1>Musik</1> (MPRIS), <2>Mitteilungen und Nachrichten</2> (Apps, Webchats und KDE Connect) und das <3>Infobereichssymbol</3> (auf Desktops vorhanden).
+250 | Erweiterung AppIndicator (nur GNOME)
+251 | Das Symbol unter GNOME. In KDE, Cinnamon und XFCE eingebaut.
+252 | <1>busctl</1> (systemd)
+253 | Hält die Notch unter KDE auf jedem virtuellen Desktop und über den Fenstern.
+254 | <1>xdg-open</1> (xdg-utils)
+255 | Öffnet Links und die Taste <1>Data folder</1>.
+256 | Meist reicht das <1>(Audiowerkzeuge; prüf mit <2>pactl info</2>)</1>
+257 | Distribution
+258 | Befehl
+259 | Ubuntu, Mint, Pop!_OS, Debian
+263 | Alles installieren (nötig + optional), etwa auf einem Minimalsystem
+264 | Ubuntu / Mint / Pop!_OS / Debian (<1>icu-devtools</1> holt das passende <2>libicuNN</2>):
+268 | Nur GNOME: das Symbol braucht die Erweiterung AppIndicator (bei Ubuntu aktiv). Sonst installier <1>gnome-shell-extension-appindicator</1>, melde dich neu an und aktivier sie in <2>Extensions</2>.
+269 | Unter Sway, Hyprland oder i3: leg eine Float-Regel für die Klasse <1>easy-notch</1> an.
+270 | Abhängigkeiten im README →
+271 | Braucht das <1>.NET 10 SDK</1>.
+272 | Notizen, Wetter und Updateprüfung teilen Code in <1>Services/</1>.
+273 | Quellcode ansehen →
+274 | Gute <1>Fragen</1>.
+275 | Alles Weitere steht im README auf GitHub.
+276 | Muss ich .NET installieren?
+277 | Nein. Beide Versionen sind eigenständig. Unter Windows ist es eine <1>EasyNotch.exe</1>; unter Linux enthält das Archiv Laufzeit, Avalonia und Schriften.
+278 | Werden meine Daten irgendwohin gesendet?
+279 | Notizen, Verlauf, Mitteilungen und Einstellungen bleiben auf deinem PC, in <1>%LOCALAPPDATA%\EasyNotch</1> oder <2>~/.local/share/easy-notch</2>. Online gehen nur Wetter, Ortssuche, Cover und Updateprüfung. Kein Konto, keine Telemetrie.
+280 | Wie funktionieren Mitteilungen und Nachrichten?
+281 | Ohne Konto und ohne Anmeldung bei Chats. Easy Notch liest Desktop-Mitteilungen lokal (Toast-Datenbank unter Windows; D-Bus unter Linux), ersetzt das Systemzentrum nicht und sortiert Chats, Mail, Phone Link, KDE Connect und Webchats (WhatsApp Web, Discord, Messenger, Gmail…) in den Tab <1>Messages</1>.
+282 | Stört sie bei Spielen oder Vollbildvideo?
+283 | Nein. Deckt ein maximiertes, oben anliegendes oder Vollbildfenster ihren Platz ab, wird sie zur feinen Linie und kommt zurück, wenn du den oberen Rand berührst. Mit <1>Open on hover</1> öffnet sie sich beim Überfahren und schließt danach wieder. In Alt+Tab und Taskleiste taucht sie nicht auf.
+284 | Läuft sie unter Wayland?
+285 | Ja, über XWayland, das KDE, GNOME, Cinnamon und XFCE mitbringen. Unter Wayland sieht das Ausblenden nur X11- und XWayland-Fenster; in einer X11-Sitzung alle.
+286 | Wie aktualisiere ich?
+287 | Die Seite About meldet neue Versionen. Unter Windows ersetzt du die alte Datei; unter Linux wiederholst du die Schnellinstallation. Notizen und Einstellungen bleiben.
+288 | Kann ich direkt zu einer Seite springen?
+289 | Ja. Starte sie mit <1>--open mixer</1> (oder clock, weather, media, focus, notes, clipboard, notifications, messages, settings) über ein Kürzel, oder teste ein Aussehen einmalig mit <2>--theme ocean --transparency 0.35</2>.
+290 | Weitere Apps <1>von mir</1>.
+291 | Alle Projekte sind kostenlos, Open Source und haben eine eigene Website; zuerst die, die am besten zu Easy Notch passen.
+292 | Begleiter für den Desktop <1>Widgets, die gut neben Easy Notch passen</1>
+294 | Ruhiges, weitgehend anpassbares Uhren-Widget mit 16 Voreinstellungen, ohne Telemetrie und ohne Administratorrechte.
+297 | Lieblings-Apps und Vorschauen minimierter Fenster in einer Randleiste, inspiriert von Stage Manager.
+299 | Dezentes Widget im Vordergrund für Spiel-FPS, CPU- und GPU-Temperatur, Lüfterdrehzahl und Bluetooth-Akkus.
+300 | Weitere Apps und Websites <1>Dateiwerkzeuge, Linux-Programme und Konfigurationen</1>
+302 | Schneller, moderner Dateimanager mit Tabs, mehreren Ansichten, sofortiger unscharfer Suche, Schnellvorschau, Themes und gesperrten Ordnern.
+303 | Dateien · Windows · Linux
+305 | Nativer radialer Konverter und Werkzeugrad mit Rust + GTK 4 per Drag-and-drop für Bilder, Audio, Video, Dokumente und Archive.
+306 | Konverter · Linux · Windows
+308 | Schneller nativer Linux-Launcher mit Rust + GTK 4 für Apps, Dateien, Berechnungen, Zwischenablage und lokale KI über ein Kürzel.
+309 | Launcher · Linux
+311 | Softwarebrowser und Systemverwaltung mit Rust + GTK 4 für Arch Linux: Pacman, AUR, Flatpak, GitHub-Builds und Backups.
+312 | System · Arch Linux
+314 | Fastfetch mit einem Klick einrichten: Live-PTY-Vorschau, 5 beliebte Community-Sammlungen, eigenes PNG/SVG-Logo mit Größenanpassung und Backups.
+315 | Terminal · Linux
+316 | NixOS und Dotfiles
+317 | Deklarative Konfiguration mit NixOS Flakes, Home Manager, Hyprland- und GNOME-Desktop, automatischen Backups und k3s-Homelab.
+318 | Dotfiles · NixOS · Linux
+319 | Alle Projekte auf GitHub
+320 | Alle Repositorys, Versionen und kommenden Open-Source-Experimente findest du in meinem GitHub-Profil.
+322 | Versionen
+323 | Projekt
+324 | Issues
+325 | Mehr
+326 | Weitere Apps
+327 | Open-Source-Notch für Windows und Linux · Von danny19862025
+328 | Seitendesign nach <1>Rowline by InstaLanding.ai</1> (MIT)
+329 | Menü schließen
+330 | Kopiert
+331 | Markieren und kopieren
+332 | Fokus-Timer
+333 | {page} in der Live-Demo öffnen
+334 | {percent} % transparent

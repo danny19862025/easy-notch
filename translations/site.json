@@ -1,0 +1,11 @@
+{
+  "url": "https://danny19862025.github.io/easy-notch/",
+  "root": "docs",
+  "pages": [
+    "index.html"
+  ],
+  "scripts": [
+    "app.js",
+    "notch-demo.js"
+  ]
+}

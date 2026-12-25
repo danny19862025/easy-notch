@@ -1,0 +1,904 @@
+<!doctype html>
+<!-- Rowline Agronomy AI Page · INSTALANDING.AI (MIT) · https://instalanding.ai/prompt/rowline-agronomy-ai-page
+     Layout, design values and type system adapted from that page; all names, copy and numbers are Easy Notch's own. -->
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Easy Notch — 屏幕顶部的刘海</title>
+  <meta name="description" content="Easy Notch 是一款免费开源的刘海应用，支持 Windows 和 Linux：时钟、天气、正在播放、专注计时、笔记、剪贴板历史、通知、消息和分应用音量混合器，带六款主题、悬停打开和可调透明度。" />
+  <meta property="og:title" content="Easy Notch — 屏幕顶部的刘海" />
+  <meta property="og:description" content="时钟、天气、正在播放、专注计时、笔记、剪贴板历史、通知、消息和分应用音量混合器，都在一个需要时才出现的刘海里。六款主题、悬停打开、0–70% 透明度、自动隐藏。支持 Windows 和 Linux。" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0a0e0b" />
+  <link rel="icon" type="image/png" href="../assets/easynotch.png" />
+  <link rel="canonical" href="https://danny19862025.github.io/easy-notch/zh/">
+  <!-- hreflang -->
+  <link rel="alternate" hreflang="en" href="https://danny19862025.github.io/easy-notch/">
+  <link rel="alternate" hreflang="fa" href="https://danny19862025.github.io/easy-notch/fa/">
+  <link rel="alternate" hreflang="es" href="https://danny19862025.github.io/easy-notch/es/">
+  <link rel="alternate" hreflang="fr" href="https://danny19862025.github.io/easy-notch/fr/">
+  <link rel="alternate" hreflang="de" href="https://danny19862025.github.io/easy-notch/de/">
+  <link rel="alternate" hreflang="pt-BR" href="https://danny19862025.github.io/easy-notch/pt/">
+  <link rel="alternate" hreflang="ar" href="https://danny19862025.github.io/easy-notch/ar/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://danny19862025.github.io/easy-notch/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://danny19862025.github.io/easy-notch/">
+  <!-- /hreflang -->
+  <link rel="stylesheet" href="../base.css" />
+  <link rel="stylesheet" href="../notch.css" />
+  <link rel="stylesheet" href="../sections.css" />
+  <link rel="stylesheet" href="../sections-more.css" />
+  <link rel="stylesheet" href="../lang.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-head" id="site-head">
+    <a class="brand" href="#top" aria-label="Easy Notch 首页">
+      <img src="../assets/easynotch.png" alt="" width="26" height="26" />
+      <span>Easy Notch</span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="#pages">页面</a>
+      <a href="#themes">主题</a>
+      <a href="#platforms">平台</a>
+      <a href="#install">安装</a>
+      <a href="#faq">常见问题</a>
+      <a href="#more-apps">更多应用</a>
+    </nav>
+    <a class="btn btn--sm head__cta" href="#install">下载</a>
+    <!-- languages --><details class="lang" translate="no"><summary aria-label="Language: 简体中文"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17"/></svg><span class="lang-name">简体中文</span></summary><ul><li><a href="../" lang="en" hreflang="en">English</a></li><li><a href="../fa/" lang="fa" hreflang="fa">فارسی</a></li><li><a href="../es/" lang="es" hreflang="es">Español</a></li><li><a href="../fr/" lang="fr" hreflang="fr">Français</a></li><li><a href="../de/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../pt/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li><li><a href="../ar/" lang="ar" hreflang="ar">العربية</a></li><li><a href="../zh/" lang="zh-Hans" hreflang="zh-Hans" aria-current="true">简体中文</a></li></ul></details><!-- /languages -->
+    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+    <div class="menu" id="menu">
+      <nav class="menu__links" aria-label="菜单">
+        <a href="#pages">页面</a>
+        <a href="#themes">主题</a>
+        <a href="#platforms">平台</a>
+        <a href="#install">安装</a>
+        <a href="#faq">常见问题</a>
+        <a href="#more-apps">更多应用</a>
+      </nav>
+      <div class="menu__foot">
+        <a class="btn" href="https://github.com/danny19862025/easy-notch/releases/latest" target="_blank" rel="noopener noreferrer">下载 v0.2.8</a>
+        <a class="link" href="https://github.com/danny19862025/easy-notch" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="top" class="hero" aria-labelledby="hero-title">
+      <div class="hero__stage">
+        <div class="hero__copy">
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>v0.2.8 · Windows 和 Linux · 免费开源</p>
+          <h1 class="hero__title" id="hero-title">顶部安安静静，一点就<em>活</em>。</h1>
+          <div class="hero__lead">
+            <p class="lead">适用于 Windows 和 Linux 的刘海，在你点击或悬停之前绝不打扰。打开后就是时钟、天气、音乐、专注计时、笔记、剪贴板、通知、消息和分应用音量混合器。</p>
+            <div class="hero__actions">
+              <a class="btn" href="https://github.com/danny19862025/easy-notch/releases/latest" target="_blank" rel="noopener noreferrer"><span>下载 v0.2.8</span>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 2v9m0 0L4.5 7.5M8 11l3.5-3.5M3 14h10"/></svg></a>
+              <a class="link" href="#install-linux">在 Linux 上安装</a>
+            </div>
+          </div>
+          <ul class="hero__facts">
+            <li><b>10</b><span>个页面，滚动或点图标打开</span></li>
+            <li><b>6</b><span>款主题，实时切换</span></li>
+            <li><b>0–70%</b><span>刘海透明度</span></li>
+            <li><b>1</b><span>个文件即可在 Windows 上使用，无需安装</span></li>
+          </ul>
+        </div>
+
+        <div class="hero__visual">
+          <div class="screen wallpaper" id="monitor-stage">
+            <span class="screen__corner" aria-hidden="true"></span>
+            <span class="screen__corner" aria-hidden="true"></span>
+            <span class="screen__corner" aria-hidden="true"></span>
+            <span class="screen__corner" aria-hidden="true"></span>
+            <div class="screen__hud" aria-hidden="true"><span>Display 1 · 2560 × 1440</span><span class="js-now">21:27</span></div>
+            <div class="screen__windows" aria-hidden="true">
+              <div class="mock-window w1"><span></span><span></span><span></span></div>
+              <div class="mock-window w2"><span></span><span></span></div>
+            </div>
+
+            <div class="notch-shell" id="live-notch" translate="no" data-notch-theme-target role="region" aria-label="Live Easy Notch demo" aria-expanded="false">
+              <div class="notch-closed">
+                <div class="notch-closed-left">
+                  <span id="notch-closed-time">16:14</span>
+                  <span class="notch-temp" id="notch-closed-temp">21°</span>
+                </div>
+                <div class="eq-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+              </div>
+
+              <div class="notch-open">
+                <div class="notch-handle-row">
+                  <span class="notch-page-label" id="notch-page-label">Clock</span>
+                  <button class="notch-handle-btn" id="notch-handle-btn" type="button" aria-label="Close notch"><span></span></button>
+                  <span class="notch-close-hint">Esc</span>
+                </div>
+                <div class="notch-body-row">
+                  <div class="notch-pages-viewport">
+                    <div class="notch-page active" data-page="clock">
+                      <div class="n-clock-grid">
+                        <div>
+                          <div class="n-date" id="n-date">Tuesday, Nov 24</div>
+                          <div class="n-big-time" id="n-big-time">16:14</div>
+                          <div class="n-city-badge" id="n-city-label">Local Time</div>
+                        </div>
+                        <div class="n-cities">
+                          <button class="n-city-btn active" type="button" data-tz="" data-city="Local Time"><span>Local</span><span class="city-time">--:--</span></button>
+                          <button class="n-city-btn" type="button" data-tz="Europe/London" data-city="London"><span>London</span><span class="city-time">--:--</span></button>
+                          <button class="n-city-btn" type="button" data-tz="America/New_York" data-city="New York"><span>New York</span><span class="city-time">--:--</span></button>
+                          <button class="n-city-btn" type="button" data-tz="Asia/Tokyo" data-city="Tokyo"><span>Tokyo</span><span class="city-time">--:--</span></button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="notch-page" data-page="weather">
+                      <div class="n-weather-top">
+                        <div class="n-weather-main">
+                          <span class="n-weather-temp" id="n-weather-temp">21°</span>
+                          <button class="n-unit-btn" id="n-unit-btn" type="button" title="Switch between °C and °F">°C</button>
+                        </div>
+                        <div class="n-weather-meta"><strong>Partly cloudy</strong><span>Feels 20° · H 24° L 14° · 12 km/h</span></div>
+                      </div>
+                      <div class="n-weather-strip">
+                        <div class="n-hour-card"><div class="h-t">Now</div><div class="h-v" data-temp-c="21">21°</div><div class="h-r">5%</div></div>
+                        <div class="n-hour-card"><div class="h-t">+1h</div><div class="h-v" data-temp-c="22">22°</div><div class="h-r">10%</div></div>
+                        <div class="n-hour-card"><div class="h-t">+2h</div><div class="h-v" data-temp-c="23">23°</div><div class="h-r">15%</div></div>
+                        <div class="n-hour-card"><div class="h-t">+3h</div><div class="h-v" data-temp-c="22">22°</div><div class="h-r">20%</div></div>
+                        <div class="n-hour-card"><div class="h-t">+4h</div><div class="h-v" data-temp-c="19">19°</div><div class="h-r">10%</div></div>
+                        <div class="n-hour-card"><div class="h-t">+5h</div><div class="h-v" data-temp-c="17">17°</div><div class="h-r">5%</div></div>
+                      </div>
+                    </div>
+
+                    <div class="notch-page" data-page="media">
+                      <div class="n-media-wrap">
+                        <div class="n-album-art" aria-hidden="true">
+                          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+                        </div>
+                        <div class="n-media-info">
+                          <div class="n-track-title">Midnight City Lights</div>
+                          <div class="n-track-artist">Synthwave Focus · Spotify / MPRIS</div>
+                          <div class="n-seek-bar"><div class="n-seek-fill" id="n-seek-fill"></div></div>
+                          <div class="n-seek-times"><span>1:52</span><span>-2:14</span></div>
+                          <div class="n-media-controls">
+                            <button class="n-ctrl-btn" type="button" aria-label="Previous"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="19,20 9,12 19,4"/><rect x="5" y="4" width="2.5" height="16"/></svg></button>
+                            <button class="n-ctrl-btn primary" id="n-play-btn" type="button" aria-label="Play or pause"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg></button>
+                            <button class="n-ctrl-btn" type="button" aria-label="Next"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5,4 15,12 5,20"/><rect x="16.5" y="4" width="2.5" height="16"/></svg></button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="notch-page" data-page="focus">
+                      <div class="n-focus-grid">
+                        <div>
+                          <div class="n-focus-timer" id="n-focus-timer">25:00</div>
+                          <div class="n-focus-sub">Pomodoro · white, pink or brown noise</div>
+                        </div>
+                        <div class="n-focus-actions">
+                          <div class="n-pill-group">
+                            <button class="n-mini-pill active" type="button" data-noise="off">Silent</button>
+                            <button class="n-mini-pill" type="button" data-noise="white">White</button>
+                            <button class="n-mini-pill" type="button" data-noise="pink">Pink</button>
+                            <button class="n-mini-pill" type="button" data-noise="brown">Brown</button>
+                          </div>
+                          <button class="n-start-btn" id="n-focus-toggle" type="button">Start focus</button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="notch-page" data-page="notes">
+                      <div class="n-notes-grid">
+                        <div class="n-note-card">
+                          <div class="n-note-title"><span>Today’s tasks</span><span class="n-note-pin">Pinned</span></div>
+                          <label class="n-check-row"><input type="checkbox" checked /><span>Ship Easy Notch v0.2.8</span></label>
+                          <label class="n-check-row"><input type="checkbox" /><span>Try Ocean theme at 30% transparency</span></label>
+                          <label class="n-check-row"><input type="checkbox" /><span>Pin favourite world cities</span></label>
+                        </div>
+                        <div class="n-note-card">
+                          <div class="n-note-title"><span>Checkboxes</span></div>
+                          <p class="n-note-text">Start any line with <code>[ ]</code> and it becomes a checkbox you can tick. Notes are stored on your PC.</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="notch-page" data-page="notifications">
+                      <div class="n-inbox-list">
+                        <div class="n-inbox-card">
+                          <div class="n-inbox-top">
+                            <span class="n-inbox-app"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>System</span>
+                            <span class="n-inbox-time">now</span>
+                          </div>
+                          <div class="n-inbox-title">Backup complete</div>
+                          <div class="n-inbox-body">142 files synced to local archive</div>
+                        </div>
+                        <div class="n-inbox-card">
+                          <div class="n-inbox-top">
+                            <span class="n-inbox-app"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Calendar</span>
+                            <span class="n-inbox-time">10m</span>
+                          </div>
+                          <div class="n-inbox-title">Design review in 15 minutes</div>
+                          <div class="n-inbox-body">Click any card to copy or dismiss</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="notch-page" data-page="messages">
+                      <div class="n-inbox-list">
+                        <div class="n-inbox-card">
+                          <div class="n-inbox-top">
+                            <span class="n-inbox-app"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Discord</span>
+                            <span class="n-inbox-time">now</span>
+                          </div>
+                          <div class="n-inbox-title">Alex</div>
+                          <div class="n-inbox-body">Linux build looks clean, shipping now</div>
+                        </div>
+                        <div class="n-inbox-card">
+                          <div class="n-inbox-top">
+                            <span class="n-inbox-app"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>Phone Link · KDE Connect</span>
+                            <span class="n-inbox-time">4m</span>
+                          </div>
+                          <div class="n-inbox-title">Sam · WhatsApp</div>
+                          <div class="n-inbox-body">Coffee at 3?</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="notch-page" data-page="mixer">
+                      <div class="n-mixer-list">
+                        <div class="n-mixer-row"><strong>Master</strong><input type="range" min="0" max="100" value="78" aria-label="Master volume" /><span class="n-mixer-val">78%</span></div>
+                        <div class="n-mixer-row"><span>Spotify</span><input type="range" min="0" max="100" value="62" aria-label="Spotify volume" /><span class="n-mixer-val">62%</span></div>
+                        <div class="n-mixer-row"><span>Browser</span><input type="range" min="0" max="100" value="85" aria-label="Browser volume" /><span class="n-mixer-val">85%</span></div>
+                        <div class="n-mixer-row"><span>Discord</span><input type="range" min="0" max="100" value="90" aria-label="Discord volume" /><span class="n-mixer-val">90%</span></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="notch-dots" role="tablist" aria-label="Notch pages">
+                    <button class="notch-dot active" type="button" role="tab" aria-selected="true" data-dot="clock" title="Clock" aria-label="Clock"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button>
+                    <button class="notch-dot" type="button" role="tab" aria-selected="false" data-dot="weather" title="Weather" aria-label="Weather"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a5 5 0 1 1 1.2-9.85A6 6 0 0 1 21 12.5a3.5 3.5 0 0 1-3.5 6.5Z"/></svg></button>
+                    <button class="notch-dot" type="button" role="tab" aria-selected="false" data-dot="media" title="Now Playing" aria-label="Now Playing"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button>
+                    <button class="notch-dot" type="button" role="tab" aria-selected="false" data-dot="focus" title="Focus" aria-label="Focus"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/></svg></button>
+                    <button class="notch-dot" type="button" role="tab" aria-selected="false" data-dot="notes" title="Notes" aria-label="Notes"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg></button>
+                    <button class="notch-dot" type="button" role="tab" aria-selected="false" data-dot="notifications" title="Notifications" aria-label="Notifications"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></button>
+                    <button class="notch-dot" type="button" role="tab" aria-selected="false" data-dot="messages" title="Messages" aria-label="Messages"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></button>
+                    <button class="notch-dot" type="button" role="tab" aria-selected="false" data-dot="mixer" title="Volume Mixer" aria-label="Volume Mixer"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="2" y1="14" x2="6" y2="14"/><line x1="10" y1="8" x2="14" y2="8"/><line x1="18" y1="16" x2="22" y2="16"/></svg></button>
+                  </div>
+                </div>
+              </div>
+              <div class="notch-auto-bar" aria-hidden="true"><div class="notch-auto-fill" id="notch-auto-fill"></div></div>
+            </div>
+
+            <div class="screen__read" aria-live="polite">
+              <div><small>页面</small><b id="read-page">时钟</b></div>
+              <div><small>主题</small><b id="read-theme">Midnight</b></div>
+              <div><small>透明度</small><b id="read-alpha">0%</b></div>
+            </div>
+          </div>
+
+          <div class="monitor-dock" aria-label="跳到刘海的某个页面">
+            <button class="dock-pill" type="button" data-dock="pill">已关闭</button>
+            <button class="dock-pill active" type="button" data-dock="clock">时钟</button>
+            <button class="dock-pill" type="button" data-dock="weather">天气</button>
+            <button class="dock-pill" type="button" data-dock="media">媒体</button>
+            <button class="dock-pill" type="button" data-dock="focus">专注</button>
+            <button class="dock-pill" type="button" data-dock="notes">笔记</button>
+            <button class="dock-pill" type="button" data-dock="notifications">通知</button>
+            <button class="dock-pill" type="button" data-dock="messages">消息</button>
+            <button class="dock-pill" type="button" data-dock="mixer">混合器</button>
+            <button class="dock-pill dock-auto active" id="auto-slide-btn" type="button" aria-pressed="true">自动播放</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="vista wallpaper" aria-labelledby="vista-title">
+      <span class="vista__notch" aria-hidden="true"><i class="js-now">21:27</i><i>21°</i></span>
+      <div class="vista__say">
+        <h2 id="vista-title">屏幕顶部空了很多年，现在它有了<em>用处</em>。</h2>
+        <p class="mono">显示器 1 · 刘海关闭 · 时间、温度、正在播放</p>
+      </div>
+    </section>
+
+    <section class="about" id="about" aria-label="关于">
+      <span class="anchor-alias" id="reveal-story" aria-hidden="true"></span>
+      <div class="doors">
+        <div class="door door--a">
+          <h2>给屏幕顶部一个<em>用途</em>。</h2>
+          <span class="groove groove--a" aria-hidden="true"><i></i></span>
+        </div>
+        <div class="door door--b">
+          <span class="groove groove--b" aria-hidden="true"><i></i></span>
+          <div class="door__text">
+            <p class="lead">关闭时只显示时间、温度、播放音乐时的小均衡器，或专注倒计时。当你使用的窗口盖住它的位置时，它会收成一条细线，直到光标碰到顶边。点击即可打开，或开启 <b>Open on hover</b> 自动展开。</p>
+            <a class="link" href="#pages">查看页面</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="rail-section" id="pages" aria-labelledby="pages-title">
+      <div class="wrap rail-head">
+        <h2 id="pages-title">十个页面，<em>一个</em>刘海。</h2>
+        <p class="lead">每个页面在刘海右侧都有自己的单色图标。可开关、任意排序，在刘海上滚动即可切换。点击卡片可在实时演示中打开该页面。</p>
+      </div>
+      <div class="rail" tabindex="0" aria-label="刘海页面，可横向滚动">
+        <article class="page-card" data-page="clock" style="--c1:#162a1b;--c2:#0c140e">
+          <div class="page-card__top"><span>01 / 时钟</span><b>实时</b></div>
+          <div class="viz viz--clock" aria-hidden="true"><b class="js-now">21:27</b><ul><li>London<span class="js-now" data-tz="Europe/London">10:27</span></li><li>New York<span class="js-now" data-tz="America/New_York">05:27</span></li><li>Tokyo<span class="js-now" data-tz="Asia/Tokyo">19:27</span></li></ul></div>
+          <div class="page-card__text"><h3>时钟</h3><p>你的时间和日期，旁边是固定的地点。支持全球任意城市。</p><p class="page-card__stat">London · New York · Tokyo</p></div>
+        </article>
+        <article class="page-card" data-page="weather" style="--c1:#122531;--c2:#0a1217">
+          <div class="page-card__top"><span>02 / 天气</span><b>实时</b></div>
+          <div class="viz viz--weather" aria-hidden="true">
+            <svg viewBox="0 0 120 80"><circle cx="44" cy="30" r="14" fill="#f0c35a"/><path d="M38 62h52a14 14 0 0 0 0-28 20 20 0 0 0-38-4 15 15 0 0 0-14 32Z" fill="#cfe3ee"/></svg>
+            <div class="viz__bars"><i style="--h:.5"></i><i style="--h:.7"></i><i style="--h:.9"></i><i style="--h:.75"></i><i style="--h:.55"></i><i style="--h:.4"></i></div>
+          </div>
+          <div class="page-card__text"><h3>天气</h3><p>当前、未来七小时和六天，数据来自 Open-Meteo。无需账号或密钥，并离线缓存。</p><p class="page-card__stat">°C 或 °F · 降雨概率 · 风</p></div>
+        </article>
+        <article class="page-card" data-page="media" style="--c1:#1c1f2a;--c2:#0c0d12">
+          <div class="page-card__top"><span>03 / 正在播放</span><b>实时</b></div>
+          <div class="viz viz--media" aria-hidden="true"><span class="viz__art"></span><span class="viz__seek"><i></i></span><span class="viz__eq"><i></i><i></i><i></i><i></i><i></i></span></div>
+          <div class="page-card__text"><h3>正在播放</h3><p>专辑封面、进度、随机、循环和播放控制，适用于任何正在播放的内容。</p><p class="page-card__stat">Spotify · browsers · VLC · MPRIS</p></div>
+        </article>
+        <article class="page-card" data-page="focus" style="--c1:#2a2414;--c2:#13100a">
+          <div class="page-card__top"><span>04 / 专注</span><b>实时</b></div>
+          <div class="viz viz--focus" aria-hidden="true">
+            <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="46" fill="none" stroke="rgba(238,240,231,.12)" stroke-width="8"/><circle cx="60" cy="60" r="46" fill="none" stroke="#fdba74" stroke-width="8" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="96" transform="rotate(-90 60 60)"/><text x="60" y="66" text-anchor="middle">16:40</text></svg>
+          </div>
+          <div class="page-card__text"><h3>专注</h3><p>番茄钟或 Zen 专注，配有在你电脑上生成的白、粉或棕噪音，结束时有提示音。</p><p class="page-card__stat">番茄钟 · Zen · 3 种噪音</p></div>
+        </article>
+        <article class="page-card" data-page="notes" style="--c1:#2b1c12;--c2:#140d08">
+          <div class="page-card__top"><span>05 / 笔记</span><b>实时</b></div>
+          <div class="viz viz--notes" aria-hidden="true"><div class="viz__note"><b>Today</b><span class="on">Ship v0.2.8</span><span>Try Ocean theme</span><span>Pin world cities</span></div></div>
+          <div class="page-card__text"><h3>笔记</h3><p>可搜索、可置顶的笔记卡片。行首输入 <code>[ ]</code> 就会变成复选框。</p><p class="page-card__stat">置顶 · 搜索 · 清单</p></div>
+        </article>
+        <article class="page-card" style="--c1:#21131a;--c2:#100a0d">
+          <div class="page-card__top"><span>06 / 剪贴板</span><b>实时</b></div>
+          <div class="viz viz--clips" aria-hidden="true"><span>github.com/danny19862025</span><span>Meeting moved to 3 pm</span><span class="img"></span></div>
+          <div class="page-card__text"><h3>剪贴板</h3><p>你复制过的文本、链接、图片和文件的历史记录。密码管理器标记为私密的条目会跳过。</p><p class="page-card__stat">文本 · 链接 · 图片 · 文件</p></div>
+        </article>
+        <article class="page-card" data-page="notifications" style="--c1:#18212b;--c2:#0b1016">
+          <div class="page-card__top"><span>07 / 通知</span><b>实时</b></div>
+          <div class="viz viz--inbox" aria-hidden="true">
+            <div class="viz__notif"><div class="viz__notif-top"><span>系统</span><span>now</span></div><b>Backup complete</b><span>142 files synced to local archive</span></div>
+            <div class="viz__notif"><div class="viz__notif-top"><span>日历</span><span>10m</span></div><b>Design review</b><span>Starts in 15 minutes</span></div>
+          </div>
+          <div class="page-card__text"><h3>通知</h3><p>在 Windows 和 Linux 上本地捕获最近的桌面和系统提醒。可搜索、复制或忽略，不会取代系统通知中心。</p><p class="page-card__stat">本地收件箱 · 搜索 · 复制</p></div>
+        </article>
+        <article class="page-card" data-page="messages" style="--c1:#142423;--c2:#0a1212">
+          <div class="page-card__top"><span>08 / 消息</span><b>实时</b></div>
+          <div class="viz viz--inbox" aria-hidden="true">
+            <div class="viz__notif"><div class="viz__notif-top"><span>Discord</span><span>now</span></div><b>Alex</b><span>Linux build looks clean, shipping now</span></div>
+            <div class="viz__notif"><div class="viz__notif-top"><span>KDE Connect · Phone Link</span><span>4m</span></div><b>Sam · WhatsApp</b><span>Coffee at 3?</span></div>
+          </div>
+          <div class="page-card__text"><h3>消息</h3><p>自动归类来自 Discord、WhatsApp、Telegram、Signal、Slack、Teams、Phone Link、KDE Connect 和浏览器网页聊天的消息。</p><p class="page-card__stat">桌面 · 手机 · 网页聊天</p></div>
+        </article>
+        <article class="page-card" data-page="mixer" style="--c1:#1b1b1f;--c2:#0d0d10">
+          <div class="page-card__top"><span>09 / 音量混合器</span><b>实时</b></div>
+          <div class="viz viz--mixer" aria-hidden="true"><span class="viz__knob"></span><span class="viz__faders"><i style="--v:.78"></i><i style="--v:.62"></i><i style="--v:.85"></i><i style="--v:.4"></i></span></div>
+          <div class="page-card__text"><h3>音量混合器</h3><p>一个主旋钮，每个应用一个推子，还有麦克风和扬声器静音以及当前输出设备。</p><p class="page-card__stat">主音量 · 分应用 · 麦克风静音</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="themes light" id="themes" aria-labelledby="themes-title">
+      <span class="anchor-alias" id="features" aria-hidden="true"></span>
+      <span class="anchor-alias" id="bento" aria-hidden="true"></span>
+      <div class="wrap themes__grid">
+        <div class="themes__preview wallpaper" data-notch-theme-target>
+          <div class="themes__hud"><span>设置 → Look</span><span id="preview-alpha">0% 透明</span></div>
+          <div class="preview-notch" aria-hidden="true">
+            <span class="preview-notch__date">Sunday, November 30</span>
+            <span class="preview-notch__time">9:01</span>
+            <span class="preview-notch__icons"><i class="on"></i><i></i><i></i><i></i></span>
+          </div>
+          <div class="themes__now">
+            <p class="themes__name" id="preview-name">Midnight</p>
+            <p class="themes__note">所有颜色实时切换，包括设置窗口及其标题栏。</p>
+          </div>
+        </div>
+
+        <div class="themes__side">
+          <p class="eyebrow eyebrow--ink">设置 → Look</p>
+          <h2 id="themes-title">六款主题，<em>实时</em>切换。</h2>
+          <p class="lead">Midnight、Graphite、Ocean、Forest、Rose 和 Light。选择一款，上方演示中的刘海也会改变。再把背景从不透明滑到 70% 透明。</p>
+          <div class="chips" role="radiogroup" aria-label="刘海颜色主题">
+            <button class="chip theme-swatch active" type="button" role="radio" aria-checked="true" data-theme="midnight" style="--sw-bg:#0a0a0b;--sw-accent:#7dd3fc"><span class="chip__swatch"></span><span class="chip__name">Midnight</span></button>
+            <button class="chip theme-swatch" type="button" role="radio" aria-checked="false" data-theme="graphite" style="--sw-bg:#1b1b1f;--sw-accent:#a5b4fc"><span class="chip__swatch"></span><span class="chip__name">Graphite</span></button>
+            <button class="chip theme-swatch" type="button" role="radio" aria-checked="false" data-theme="ocean" style="--sw-bg:#07131f;--sw-accent:#38bdf8"><span class="chip__swatch"></span><span class="chip__name">Ocean</span></button>
+            <button class="chip theme-swatch" type="button" role="radio" aria-checked="false" data-theme="forest" style="--sw-bg:#0b1410;--sw-accent:#86efac"><span class="chip__swatch"></span><span class="chip__name">Forest</span></button>
+            <button class="chip theme-swatch" type="button" role="radio" aria-checked="false" data-theme="rose" style="--sw-bg:#160d12;--sw-accent:#f9a8d4"><span class="chip__swatch"></span><span class="chip__name">Rose</span></button>
+            <button class="chip theme-swatch" type="button" role="radio" aria-checked="false" data-theme="light" style="--sw-bg:#f6f6f8;--sw-accent:#2563eb"><span class="chip__swatch"></span><span class="chip__name">浅色</span></button>
+          </div>
+          <label class="slider-row" for="look-transparency-slider">
+            <span>透明度 <b id="look-transparency-val">0%</b></span>
+            <input id="look-transparency-slider" type="range" min="0" max="70" step="1" value="0" />
+          </label>
+          <p class="themes__current">当前主题：<b id="look-theme-name">Midnight</b></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="process" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="process__head">
+          <div>
+            <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Windows</p>
+            <h2 id="how-title">从下载到<em>刘海</em>，只要一分钟。</h2>
+            <p class="lead">没有安装程序，没有账号，也不用单独安装 .NET。Linux 的一行安装在下方。</p>
+          </div>
+          <div class="process__photo wallpaper" aria-hidden="true"><span class="process__notch"><i class="js-now">21:27</i><i>21°</i></span></div>
+        </div>
+        <ol class="steps">
+          <li class="step"><i class="step__notch" aria-hidden="true"></i><div class="step__head"><p class="step__when">第 1 步</p><h3>下载</h3></div><p class="step__text">从 GitHub 最新版本获取 <b>EasyNotch.exe</b>。单个文件，适用于 64 位 Windows 10 (1809+) 和 Windows 11。</p></li>
+          <li class="step"><i class="step__notch" aria-hidden="true"></i><div class="step__head"><p class="step__when">第 2 步</p><h3>移动它</h3></div><p class="step__text">放到固定文件夹，例如 <code>Documents\Easy Notch</code>，这样登录时可随 Windows 启动。</p></li>
+          <li class="step"><i class="step__notch" aria-hidden="true"></i><div class="step__head"><p class="step__when">第 3 步</p><h3>运行它</h3></div><p class="step__text">双击运行。文件未签名，如果 SmartScreen 提示，请选择<b>更多信息 → 仍要运行</b>。</p></li>
+          <li class="step"><i class="step__notch" aria-hidden="true"></i><div class="step__head"><p class="step__when">此后的每一天</p><h3>点击或悬停</h3></div><p class="step__text">刘海在主屏幕顶部等着你。点击打开（或在设置中启用 <b>Open on hover</b>），按 Esc 关闭，随时可关闭 <b>Start with Windows</b>。</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="impact" aria-labelledby="impact-title">
+      <div class="wrap impact__grid">
+        <div class="impact__head">
+          <h2 id="impact-title">用<em>数字</em>说话。</h2>
+          <p class="lead">0.2.8 版实际包含的内容，没有估算。</p>
+        </div>
+        <ul class="figures">
+          <li><b>10</b><span>个页面，可开关和排序</span></li>
+          <li><b>6</b><span>款主题，包括带匹配标题栏的 Light 主题</span></li>
+          <li><b>70%</b><span>刘海背景的最高透明度</span></li>
+          <li><b>20 分钟</b><span>天气更新间隔，离线时使用缓存</span></li>
+          <li><b>0</b><span>个账号、遥测或注册</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="kit" id="platforms" aria-labelledby="platforms-title">
+      <div class="wrap">
+        <div class="kit__head">
+          <h2 id="platforms-title">在 Windows <em>和</em> Linux 上都是原生。</h2>
+          <p class="lead">共用核心服务，各系统使用原生界面。</p>
+        </div>
+        <div class="devices">
+          <article class="device">
+            <div class="device__stage wallpaper" aria-hidden="true"><span class="device__notch"></span></div>
+            <h3>Windows <small>WPF · .NET 10</small></h3>
+            <p>64 位 Windows 10 (1809+) 和 Windows 11，单个便携可执行文件。</p>
+            <dl>
+              <div><dt>音频</dt><dd>Core Audio 混合器</dd></div>
+              <div><dt>媒体</dt><dd>Windows 会话</dd></div>
+              <div><dt>收件箱</dt><dd>Toast 通知与 Phone Link</dd></div>
+              <div><dt>发布形式</dt><dd>一个 .exe</dd></div>
+            </dl>
+          </article>
+          <article class="device">
+            <div class="device__stage wallpaper" aria-hidden="true"><span class="device__notch"></span></div>
+            <h3>Linux <small>Avalonia · X11 / Wayland</small></h3>
+            <p>已在 KDE Plasma 6 (Wayland) 上测试，也支持 GNOME、Cinnamon、XFCE、Hyprland 和 Sway。</p>
+            <dl>
+              <div><dt>音频</dt><dd>PulseAudio / PipeWire</dd></div>
+              <div><dt>媒体</dt><dd>MPRIS over D-Bus</dd></div>
+              <div><dt>收件箱</dt><dd>D-Bus 与 KDE Connect</dd></div>
+              <div><dt>发布形式</dt><dd>.tar.gz，无需 sudo</dd></div>
+            </dl>
+          </article>
+          <article class="device">
+            <div class="device__stage device__stage--code" aria-hidden="true"><pre>dotnet publish -c Release -o out
+dotnet run --project linux
+linux/publish.sh</pre></div>
+            <h3>从源码构建 <small>.NET 10 SDK</small></h3>
+            <p>笔记、天气和更新检查共用 <code>Services/</code> 中的代码；各平台有自己的界面。</p>
+            <dl>
+              <div><dt>Windows</dt><dd>WPF 单文件</dd></div>
+              <div><dt>Linux</dt><dd>Avalonia 压缩包</dd></div>
+              <div><dt>许可证</dt><dd>开源</dd></div>
+              <div><dt>仓库</dt><dd>GitHub</dd></div>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing" aria-labelledby="pricing-title">
+      <div class="wrap">
+        <div class="pricing__head">
+          <h2 id="pricing-title">免费，<em>真的</em>。</h2>
+          <p class="lead">没有试用期，没有密钥，没有账号。如果它在你的屏幕顶部赢得了一席之地，有两种方式可以表示感谢。</p>
+        </div>
+        <div class="plans">
+          <article class="plan plan--main">
+            <span class="plan__rule" aria-hidden="true"></span>
+            <h3>Easy Notch</h3>
+            <div class="plan__price"><b>免费</b><span>开源，支持 Windows 和 Linux</span></div>
+            <ul class="plan__list">
+              <li>全部十个页面和六款主题</li>
+              <li>悬停打开、自动隐藏和透明度</li>
+              <li>无需登录的通知与消息收件箱</li>
+            </ul>
+            <a class="btn" href="https://github.com/danny19862025/easy-notch/releases/latest" target="_blank" rel="noopener noreferrer">下载 v0.2.8</a>
+          </article>
+          <article class="plan">
+            <span class="plan__rule" aria-hidden="true"></span>
+            <h3>请我喝杯咖啡</h3>
+            <div class="plan__price"><b>打赏</b><span>金额随意，时间随意</span></div>
+            <p class="plan__desc">帮助 Easy Notch 和下面的其他应用保持免费。</p>
+            <a class="btn btn--dark" href="https://buymeacoffee.com/danny1986" target="_blank" rel="noopener noreferrer">请我喝杯咖啡</a>
+          </article>
+          <article class="plan">
+            <span class="plan__rule" aria-hidden="true"></span>
+            <h3>加星或反馈</h3>
+            <div class="plan__price"><b>GitHub</b><span>加星、issue 和 pull request</span></div>
+            <p class="plan__desc">发现问题，或想要一个还没有的页面？请提交 issue。</p>
+            <a class="btn btn--dark" href="https://github.com/danny19862025/easy-notch/issues" target="_blank" rel="noopener noreferrer">提交 issue</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="install" id="install" aria-labelledby="install-title">
+      <div class="wrap">
+        <div class="kit__head">
+          <h2 id="install-title">安装 <em>v0.2.8</em>。</h2>
+          <p class="lead">下载适合你系统的完整版本，或用 .NET 10 SDK 从源码构建。</p>
+        </div>
+        <div class="install-box">
+          <div class="install-tabs" role="tablist" aria-label="安装方式">
+            <button class="install-tab active" type="button" role="tab" aria-selected="true" data-install-tab="windows">Windows (.exe)</button>
+            <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="linux">Linux (.tar.gz)</button>
+            <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="distros">Linux 依赖</button>
+            <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="source">从源代码构建</button>
+          </div>
+          <div class="install-body">
+            <div class="install-panel active" data-install-panel="windows" role="tabpanel">
+              <p class="install-note">需要 64 位 Windows 10 (1809+) 或 Windows 11。单个文件，无需安装 .NET。</p>
+              <ol class="install-steps">
+                <li>从 GitHub 最新版本下载 <strong>EasyNotch.exe</strong>。</li>
+                <li>移到固定文件夹（例如 <code>Documents\Easy Notch</code>），以便登录时自启动能找到它。</li>
+                <li>双击运行。如果 SmartScreen 提示（文件未签名），请选择<strong>更多信息 → 仍要运行</strong>。</li>
+              </ol>
+              <div class="code-block">
+                <button class="copy-btn" type="button">复制</button>
+                <pre># Jump straight to any page from terminal or shortcut
+EasyNotch.exe --open messages
+EasyNotch.exe --open mixer
+
+# Preview a theme &amp; transparency (0-0.7) for one run without saving
+EasyNotch.exe --theme ocean --transparency 0.35</pre>
+              </div>
+              <div class="install-foot">
+                <span>可随时在设置中关闭 <strong>Start with Windows</strong>。</span>
+                <a class="btn btn-primary btn-sm" href="https://github.com/danny19862025/easy-notch/releases/latest" target="_blank" rel="noopener noreferrer">
+                  下载 EasyNotch.exe →
+                </a>
+              </div>
+            </div>
+
+            <div class="install-panel" data-install-panel="linux" role="tabpanel" id="install-linux">
+              <p class="install-note">
+                64 位 (x86-64) Linux，使用 X11，或带 XWayland 的 Wayland（KDE Plasma、GNOME、Cinnamon、XFCE…）。完整打包：<strong>无需安装 .NET，也不用 <code>sudo</code></strong>。所有内容都放在主目录中。
+              </p>
+
+              <h4 class="install-subhead">快速安装 <span>（下载最新版本，安装并启动）</span></h4>
+              <div class="code-block">
+                <button class="copy-btn" type="button">复制</button>
+                <pre>cd "$(mktemp -d)" \
+  &amp;&amp; curl -fLO https://github.com/danny19862025/easy-notch/releases/latest/download/EasyNotch-linux-x64.tar.gz \
+  &amp;&amp; tar -xzf EasyNotch-linux-x64.tar.gz \
+  &amp;&amp; ./EasyNotch-linux-x64/install.sh</pre>
+              </div>
+
+              <h4 class="install-subhead">或逐步操作</h4>
+              <ol class="install-steps">
+                <li>从最新版本<strong>下载</strong> <a href="https://github.com/danny19862025/easy-notch/releases/latest/download/EasyNotch-linux-x64.tar.gz">EasyNotch-linux-x64.tar.gz</a>（约 40 MB）。</li>
+                <li><em>可选：</em>用 <code>sha256sum EasyNotch-linux-x64.tar.gz</code> 与版本说明中的 SHA-256 比对。</li>
+                <li>在终端中<strong>解压并运行安装脚本</strong>：</li>
+              </ol>
+              <div class="code-block">
+                <button class="copy-btn" type="button">复制</button>
+                <pre>cd ~/Downloads
+tar -xzf EasyNotch-linux-x64.tar.gz
+./EasyNotch-linux-x64/install.sh</pre>
+              </div>
+              <ol class="install-steps" start="4">
+                <li>刘海会出现在主屏幕顶部。以后可从<strong>应用菜单</strong>、<strong>托盘图标</strong>打开，或运行 <code>easy-notch</code>。</li>
+                <li>要使用<strong>音量混合器</strong>和<strong>专注噪音</strong>，请确保已安装音频工具（见 <em>Linux 依赖</em>标签页，其中也说明了各依赖的用途）。</li>
+              </ol>
+
+              <table class="distro-table">
+                <thead><tr><th>安装选项</th><th>作用</th></tr></thead>
+                <tbody>
+                  <tr><td><em>（无）</em></td><td>安装或升级，登录时启动，并立即启动</td></tr>
+                  <tr><td><code>--no-autostart</code></td><td>登录时不启动（设置中也有开关）</td></tr>
+                  <tr><td><code>--no-start</code></td><td>安装但不立即启动</td></tr>
+                </tbody>
+              </table>
+
+              <details class="install-details">
+                <summary>会安装哪些内容</summary>
+                <ul>
+                  <li><code>~/.local/opt/easy-notch/</code>：应用（一个 <code>easy-notch</code> 文件）、许可证、<code>uninstall.sh</code></li>
+                  <li><code>~/.local/bin/easy-notch</code>：终端命令</li>
+                  <li><code>~/.local/share/applications/easy-notch.desktop</code> 和图标：应用菜单项</li>
+                  <li><code>~/.config/autostart/easy-notch.desktop</code>：登录时启动</li>
+                  <li><code>~/.local/share/easy-notch/</code>：你的笔记、剪贴板历史和设置</li>
+                </ul>
+              </details>
+              <details class="install-details">
+                <summary>更新与卸载</summary>
+                <p>要更新，请再次运行快速安装，或下载新压缩包并运行其中的 <code>install.sh</code>。它会关闭正在运行的程序，并保留笔记和设置。About 页面会提示新版本。</p>
+                <div class="code-block">
+                  <button class="copy-btn" type="button">复制</button>
+                  <pre># Remove the app, keep notes, clipboard and settings
+~/.local/opt/easy-notch/uninstall.sh
+
+# Also delete notes, clipboard and settings
+~/.local/opt/easy-notch/uninstall.sh --purge</pre>
+                </div>
+              </details>
+              <details class="install-details">
+                <summary>疑难解答</summary>
+                <ul>
+                  <li><strong>什么都没出现：</strong>在终端运行 <code>easy-notch</code> 查看错误，并确认 <code>echo $DISPLAY</code> 有输出（Wayland 需要 XWayland：Arch 上是 <code>xorg-xwayland</code>，其他发行版是 <code>xwayland</code>）。</li>
+                  <li><strong>找不到 <code>easy-notch</code>：</strong>把 <code>~/.local/bin</code> 加入 <code>PATH</code>，或在首次安装后注销并重新登录。</li>
+                  <li><strong>缺少库</strong>（<code>libicu</code>、<code>libssl</code>、<code>libX11</code>…）：请从 <em>Linux 依赖</em>标签页安装所需软件包。</li>
+                  <li><strong>GNOME 上没有托盘图标：</strong>启用 AppIndicator 扩展，或使用 <code>easy-notch --open settings</code>。</li>
+                  <li><strong>在 Sway / Hyprland / i3 上被平铺：</strong>为窗口类 <code>easy-notch</code> 添加浮动规则。</li>
+                  <li><strong>自动隐藏忽略了某个窗口：</strong>在 Wayland 上它只能看到 X11/XWayland 窗口（多数游戏、Steam、许多 Electron 应用）。在 X11 会话中能看到所有窗口。</li>
+                </ul>
+              </details>
+
+              <div class="install-foot">
+                <span>各发行版的完整指南：<a href="https://github.com/danny19862025/easy-notch#linux" target="_blank" rel="noopener noreferrer">README → Linux</a></span>
+                <a class="btn btn-primary btn-sm" href="https://github.com/danny19862025/easy-notch/releases/latest/download/EasyNotch-linux-x64.tar.gz">
+                  下载 Linux 压缩包 →
+                </a>
+              </div>
+            </div>
+
+            <div class="install-panel" data-install-panel="distros" role="tabpanel">
+              <p class="install-note">
+                压缩包是<strong>完整打包</strong>的：内含 .NET 运行时、Avalonia、SkiaSharp/HarfBuzz、Inter 字体和 Material Icons。只借用系统中的几个标准组件，普通桌面已经全部具备。通常只缺音频工具。
+              </p>
+
+              <h4 class="install-subhead">必需 <span>（所有桌面都有）</span></h4>
+              <table class="distro-table dep-table">
+                <thead><tr><th>依赖</th><th>用途</th></tr></thead>
+                <tbody>
+                  <tr><td><code>glibc</code> 2.27+, <code>libstdc++</code></td><td>内置 .NET 和 Skia 所依赖的 C/C++ 运行时。</td></tr>
+                  <tr><td>X11 或 XWayland</td><td>Easy Notch 绘制所用的窗口系统。Wayland 桌面（KDE、GNOME、Cinnamon、XFCE）默认带有 XWayland。</td></tr>
+                  <tr><td><code>libX11</code>, <code>libXext</code>, <code>libXfixes</code>, <code>libXrandr</code>, <code>libXi</code>, <code>libXcursor</code></td><td>窗口、点击穿透区域、剪贴板通知、屏幕布局与缩放、输入和光标。</td></tr>
+                  <tr><td><code>fontconfig</code></td><td>为内置字体缺少的字符提供系统字体（中日韩文字、标题和笔记中的表情）。</td></tr>
+                  <tr><td>ICU（<code>libicu</code>）</td><td>时区、本地日期时间格式和文本处理。</td></tr>
+                  <tr><td>OpenSSL（<code>libssl</code>）</td><td>用于天气、地点搜索、专辑封面和更新检查的 HTTPS。没有它，这些功能将离线。</td></tr>
+                </tbody>
+              </table>
+
+              <h4 class="install-subhead">可选 <span>（每项增加一个功能）</span></h4>
+              <table class="distro-table dep-table">
+                <thead><tr><th>依赖</th><th>带来的功能</th></tr></thead>
+                <tbody>
+                  <tr><td><code>pactl</code>（pulseaudio-utils / libpulse）</td><td><strong>音量混合器</strong>：主旋钮、分应用推子、扬声器和麦克风静音。支持 PulseAudio 和 PipeWire。</td></tr>
+                  <tr><td><code>pacat</code> 或 <code>pw-cat</code></td><td><strong>专注噪音</strong>：白、粉或棕噪音。</td></tr>
+                  <tr><td><code>paplay</code> / <code>pw-play</code> + sound-theme-freedesktop</td><td>专注或休息阶段结束时的提示音。</td></tr>
+                  <tr><td>D-Bus 会话总线</td><td><strong>正在播放</strong>（MPRIS）、<strong>通知与消息</strong>（桌面应用、网页聊天和 KDE Connect）以及<strong>托盘图标</strong>（桌面环境自带）。</td></tr>
+                  <tr><td>AppIndicator 扩展（仅 GNOME）</td><td>GNOME 上的托盘图标。KDE、Cinnamon 和 XFCE 已内置。</td></tr>
+                  <tr><td><code>busctl</code>（systemd）</td><td>在 KDE 上，让刘海出现在每个虚拟桌面并保持在窗口之上。</td></tr>
+                  <tr><td><code>xdg-open</code>（xdg-utils）</td><td>打开链接和 <strong>Data folder</strong> 按钮。</td></tr>
+                </tbody>
+              </table>
+
+              <h4 class="install-subhead">通常只需要这些 <span>（音频工具；用 <code>pactl info</code> 检查）</span></h4>
+              <table class="distro-table">
+                <thead><tr><th>发行版</th><th>命令</th></tr></thead>
+                <tbody>
+                  <tr><td>Ubuntu、Mint、Pop!_OS、Debian</td><td><code>sudo apt install pulseaudio-utils</code></td></tr>
+                  <tr><td>Fedora (Workstation, KDE)</td><td><code>sudo dnf install pulseaudio-utils</code></td></tr>
+                  <tr><td>Arch, Manjaro, EndeavourOS, CachyOS</td><td><code>sudo pacman -S --needed libpulse</code></td></tr>
+                  <tr><td>openSUSE (Tumbleweed, Leap)</td><td><code>sudo zypper install pulseaudio-utils</code></td></tr>
+                </tbody>
+              </table>
+
+              <details class="install-details">
+                <summary>安装全部（必需 + 可选），例如在最小化系统上</summary>
+                <p>Ubuntu / Mint / Pop!_OS / Debian（<code>icu-devtools</code> 会带来正确的 <code>libicuNN</code>）：</p>
+                <div class="code-block">
+                  <button class="copy-btn" type="button">复制</button>
+                  <pre>sudo apt install pulseaudio-utils sound-theme-freedesktop xdg-utils xwayland fontconfig openssl icu-devtools libx11-6 libxext6 libxfixes3 libxrandr2 libxi6 libxcursor1</pre>
+                </div>
+                <p>Fedora:</p>
+                <div class="code-block">
+                  <button class="copy-btn" type="button">复制</button>
+                  <pre>sudo dnf install pulseaudio-utils sound-theme-freedesktop xdg-utils xorg-x11-server-Xwayland fontconfig openssl-libs libicu libX11 libXext libXfixes libXrandr libXi libXcursor</pre>
+                </div>
+                <p>Arch / Manjaro / EndeavourOS / CachyOS:</p>
+                <div class="code-block">
+                  <button class="copy-btn" type="button">复制</button>
+                  <pre>sudo pacman -S --needed libpulse sound-theme-freedesktop xdg-utils xorg-xwayland fontconfig openssl icu libx11 libxext libxfixes libxrandr libxi libxcursor</pre>
+                </div>
+                <p>openSUSE:</p>
+                <div class="code-block">
+                  <button class="copy-btn" type="button">复制</button>
+                  <pre>sudo zypper install pulseaudio-utils sound-theme-freedesktop xdg-utils xwayland fontconfig openssl icu libX11-6 libXext6 libXfixes3 libXrandr2 libXi6 libXcursor1</pre>
+                </div>
+              </details>
+
+              <p class="install-note">仅 GNOME：托盘图标需要 AppIndicator 扩展（Ubuntu 默认启用）。其他发行版请用软件包管理器安装 <code>gnome-shell-extension-appindicator</code>，注销并重新登录，然后在 <strong>Extensions</strong> 中启用。</p>
+              <div class="install-foot">
+                <span>在 Sway、Hyprland 或 i3 上：为窗口类 <code>easy-notch</code> 添加浮动规则。</span>
+                <a href="https://github.com/danny19862025/easy-notch#dependencies" target="_blank" rel="noopener noreferrer">README 中的依赖说明 →</a>
+              </div>
+            </div>
+
+            <div class="install-panel" data-install-panel="source" role="tabpanel">
+              <p class="install-note">需要 <strong>.NET 10 SDK</strong>。</p>
+              <div class="code-block">
+                <button class="copy-btn" type="button">复制</button>
+                <pre># Windows single-file publish
+dotnet publish -c Release -o out
+
+# Linux Avalonia run &amp; self-contained tarball
+dotnet run --project linux
+linux/publish.sh</pre>
+              </div>
+              <div class="install-foot">
+                <span>笔记、天气和更新检查共用 <code>Services/</code> 中的代码。</span>
+                <a href="https://github.com/danny19862025/easy-notch" target="_blank" rel="noopener noreferrer">浏览源码 →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq light" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq__grid">
+        <div class="faq__head">
+          <h2 id="faq-title">好<em>问题</em>。</h2>
+          <p class="lead">其他内容见 GitHub 上的 README。</p>
+        </div>
+        <div class="faq__list">
+          <details class="faq__item"><summary><span>需要安装 .NET 吗？</span><i class="faq__icon" aria-hidden="true"></i></summary><p class="faq__a">不需要。两个版本都是完整打包的。Windows 上是一个 <code>EasyNotch.exe</code>；Linux 上的压缩包包含运行时、Avalonia 及其字体。</p></details>
+          <details class="faq__item"><summary><span>它会把我的数据发送到别处吗？</span><i class="faq__icon" aria-hidden="true"></i></summary><p class="faq__a">笔记、剪贴板历史、通知和设置都留在你的电脑上，位于 <code>%LOCALAPPDATA%\EasyNotch</code> 或 <code>~/.local/share/easy-notch</code>。只有天气、地点搜索、专辑封面和更新检查会联网。没有账号，没有遥测。</p></details>
+          <details class="faq__item"><summary><span>通知和消息是如何工作的？</span><i class="faq__icon" aria-hidden="true"></i></summary><p class="faq__a">无需账号或登录聊天应用。Easy Notch 在本地读取桌面通知（Windows 上是 toast 数据库，Linux 上是 D-Bus），不取代系统通知中心，并自动把聊天应用、邮件、Phone Link、KDE Connect 和浏览器网页聊天（WhatsApp Web、Discord、Messenger、Gmail…）归入 <strong>Messages</strong> 标签页。</p></details>
+          <details class="faq__item"><summary><span>会妨碍游戏或全屏视频吗？</span><i class="faq__icon" aria-hidden="true"></i></summary><p class="faq__a">不会。当最大化、贴顶或全屏窗口盖住它的位置时，它会收成一条细线，碰一下顶边就会回来。也可以在设置中开启 <strong>Open on hover</strong>，悬停时展开，光标离开后自动关闭。它不会出现在 Alt+Tab 和任务栏中。</p></details>
+          <details class="faq__item"><summary><span>支持 Wayland 吗？</span><i class="faq__icon" aria-hidden="true"></i></summary><p class="faq__a">支持，通过 KDE、GNOME、Cinnamon 和 XFCE 默认自带的 XWayland。在 Wayland 上，自动隐藏只能看到 X11 和 XWayland 窗口；在 X11 会话中能看到所有窗口。</p></details>
+          <details class="faq__item"><summary><span>如何更新？</span><i class="faq__icon" aria-hidden="true"></i></summary><p class="faq__a">About 页面会提示新版本。Windows 上替换旧文件即可；Linux 上再次运行快速安装。笔记和设置都会保留。</p></details>
+          <details class="faq__item"><summary><span>可以直接跳到某个页面吗？</span><i class="faq__icon" aria-hidden="true"></i></summary><p class="faq__a">可以。通过快捷方式或热键用 <code>--open mixer</code>（或 clock、weather、media、focus、notes、clipboard、notifications、messages、settings）运行，或用 <code>--theme ocean --transparency 0.35</code> 单次预览外观。</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="more" id="more-apps" aria-labelledby="more-apps-title">
+      <div class="wrap">
+        <div class="kit__head">
+          <h2 id="more-apps-title">我做的<em>更多应用</em>。</h2>
+          <p class="lead">下面的项目全部免费开源，各有独立网站，先从最适合搭配 Easy Notch 的桌面伙伴开始。</p>
+        </div>
+
+        <h3 class="apps-group-title">桌面伙伴 <span>适合放在 Easy Notch 旁边的小组件</span></h3>
+        <ul class="app-list">
+          <li class="app-row">
+            <a class="app-name" href="https://danny19862025.github.io/still-clock/" target="_blank" rel="noopener noreferrer">Still</a>
+            <p class="app-desc">安静、可深度定制的桌面时钟小组件，16 个预设，无遥测，无需管理员权限。</p>
+            <span class="app-tags">Windows · Linux</span>
+            <a class="app-repo" href="https://github.com/danny19862025/still-clock" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </li>
+          <li class="app-row">
+            <a class="app-name" href="https://danny19862025.github.io/sidestage/" target="_blank" rel="noopener noreferrer">Sidestage</a>
+            <p class="app-desc">常用应用和最小化窗口预览收在一个边缘侧边栏里，灵感来自 Stage Manager。</p>
+            <span class="app-tags">Windows · Linux</span>
+            <a class="app-repo" href="https://github.com/danny19862025/sidestage" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </li>
+          <li class="app-row">
+            <a class="app-name" href="https://danny19862025.github.io/prism-monitor/" target="_blank" rel="noopener noreferrer">Prism Monitor</a>
+            <p class="app-desc">始终置顶的安静监测小组件，显示游戏 FPS、CPU 和 GPU 温度、风扇转速和蓝牙电量。</p>
+            <span class="app-tags">Windows · Linux</span>
+            <a class="app-repo" href="https://github.com/danny19862025/prism-monitor" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </li>
+        </ul>
+
+        <h3 class="apps-group-title">更多应用与网站 <span>文件工具、Linux 实用程序和系统配置</span></h3>
+        <ul class="app-list">
+          <li class="app-row">
+            <a class="app-name" href="https://danny19862025.github.io/orbit-file-manager/" target="_blank" rel="noopener noreferrer">Orbit File Manager</a>
+            <p class="app-desc">快速现代的文件管理器，带标签页、多种视图、即时模糊搜索、快速预览、主题和加锁文件夹。</p>
+            <span class="app-tags">文件 · Windows · Linux</span>
+            <a class="app-repo" href="https://github.com/danny19862025/orbit-file-manager" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </li>
+          <li class="app-row">
+            <a class="app-name" href="https://danny19862025.github.io/FileWheel/" target="_blank" rel="noopener noreferrer">FileWheel</a>
+            <p class="app-desc">基于 Rust + GTK 4 的原生径向拖放文件转换器和工具转盘，支持图片、音频、视频、文档和压缩包。</p>
+            <span class="app-tags">转换器 · Linux · Windows</span>
+            <a class="app-repo" href="https://github.com/danny19862025/FileWheel" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </li>
+          <li class="app-row">
+            <a class="app-name" href="https://danny19862025.github.io/spotlight/" target="_blank" rel="noopener noreferrer">Spotlight</a>
+            <p class="app-desc">基于 Rust + GTK 4 的快速原生 Linux 启动器，一个快捷键即可使用应用、文件、计算、剪贴板和本地 AI。</p>
+            <span class="app-tags">启动器 · Linux</span>
+            <a class="app-repo" href="https://github.com/danny19862025/spotlight" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </li>
+          <li class="app-row">
+            <a class="app-name" href="https://danny19862025.github.io/ArchEasy/" target="_blank" rel="noopener noreferrer">ArchEasy</a>
+            <p class="app-desc">面向 Arch Linux 的 Rust + GTK 4 软件浏览器和系统管理器，涵盖 Pacman、AUR、Flatpak、GitHub 构建和备份。</p>
+            <span class="app-tags">系统 · Arch Linux</span>
+            <a class="app-repo" href="https://github.com/danny19862025/ArchEasy" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </li>
+          <li class="app-row">
+            <a class="app-name" href="https://danny19862025.github.io/fastfetch-studio/" target="_blank" rel="noopener noreferrer">Fastfetch Studio</a>
+            <p class="app-desc">一键配置 Fastfetch：实时 PTY 预览、5 个热门社区合集、自定义 PNG/SVG 标志上传与缩放，以及备份。</p>
+            <span class="app-tags">终端 · Linux</span>
+            <a class="app-repo" href="https://github.com/danny19862025/fastfetch-studio" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </li>
+          <li class="app-row">
+            <a class="app-name" href="https://danny19862025.github.io/dotfiles/" target="_blank" rel="noopener noreferrer">NixOS 与 Dotfiles</a>
+            <p class="app-desc">声明式 NixOS Flakes、Home Manager、Hyprland 和 GNOME 桌面配置、自动备份以及 k3s 家庭实验室。</p>
+            <span class="app-tags">Dotfiles · NixOS · Linux</span>
+            <a class="app-repo" href="https://github.com/danny19862025/dotfiles" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </li>
+          <li class="app-row">
+            <a class="app-name" href="https://github.com/danny19862025" target="_blank" rel="noopener noreferrer">GitHub 上的所有项目</a>
+            <p class="app-desc">在我的 GitHub 主页浏览所有仓库、发布版本和即将推出的开源实验。</p>
+            <span class="app-tags">@danny19862025</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <span class="foot__word" style="--len:10" aria-hidden="true">Easy Notch</span>
+    <div class="foot__grid">
+      <div>
+        <h2>Easy Notch</h2>
+        <ul>
+          <li><a href="https://github.com/danny19862025/easy-notch/releases/latest" target="_blank" rel="noopener noreferrer">版本发布</a></li>
+          <li><a href="#install">安装</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>项目</h2>
+        <ul>
+          <li><a href="https://github.com/danny19862025/easy-notch" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://github.com/danny19862025/easy-notch/issues" target="_blank" rel="noopener noreferrer">问题反馈</a></li>
+          <li><a href="https://buymeacoffee.com/danny1986" target="_blank" rel="noopener noreferrer">请我喝杯咖啡</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>更多</h2>
+        <ul>
+          <li><a href="#more-apps">更多应用</a></li>
+          <li><a href="https://github.com/danny19862025" target="_blank" rel="noopener noreferrer">@danny19862025</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot__base">
+      <span>适用于 Windows 和 Linux 的开源桌面刘海 · 由 danny19862025 制作</span>
+      <span>页面设计改编自 <a class="link link--bare" href="https://instalanding.ai/prompt/rowline-agronomy-ai-page" target="_blank" rel="noopener noreferrer">Rowline by InstaLanding.ai</a>（MIT）</span>
+    </div>
+  </footer>
+
+  <script type="application/json" id="js-text">{
+ "Close menu": "关闭菜单",
+ "Open menu": "打开菜单",
+ "Copied": "已复制",
+ "Select and copy": "请选中并复制",
+ "Closed": "已关闭",
+ "Clock": "时钟",
+ "Weather": "天气",
+ "Now Playing": "正在播放",
+ "Focus Timer": "专注计时",
+ "Notes": "笔记",
+ "Notifications": "通知",
+ "Messages": "消息",
+ "Volume Mixer": "音量混合器",
+ "Open {page} in the live demo": "在实时演示中打开{page}",
+ "{percent}% transparent": "{percent}% 透明"
+}</script>
+  <script src="../i18n.js"></script>
+  <script src="../notch-demo.js"></script>
+  <script src="../app.js"></script>
+</body>
+</html>

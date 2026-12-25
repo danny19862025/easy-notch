@@ -12,7 +12,7 @@
     const setOpen = (open) => {
       head.classList.toggle("is-open", open);
       menuBtn.setAttribute("aria-expanded", String(open));
-      menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      menuBtn.setAttribute("aria-label", open ? tr("Close menu") : tr("Open menu"));
       document.body.style.overflow = open ? "hidden" : "";
     };
     menuBtn.addEventListener("click", () => setOpen(!head.classList.contains("is-open")));
@@ -88,11 +88,11 @@
       if (!code) return;
       try {
         await navigator.clipboard.writeText(code);
-        btn.textContent = "Copied";
+        btn.textContent = tr("Copied");
         btn.classList.add("copied");
       } catch (err) {
         console.warn("Clipboard write was blocked:", err);
-        btn.textContent = "Select and copy";
+        btn.textContent = tr("Select and copy");
       }
       setTimeout(() => {
         btn.textContent = label;
