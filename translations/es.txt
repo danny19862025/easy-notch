@@ -281,3 +281,119 @@
 332 | Temporizador
 333 | Abrir {page} en la demo en vivo
 334 | {percent} % transparente
+335 | Reloj, clima, reproducción, temporizador, notas, portapapeles, notificaciones, mensajes y mezclador de volumen en un notch que se oculta hasta que lo necesitas. Disponible en Microsoft Store, Windows .exe y Linux.
+337 | Windows .exe y Linux
+338 | v0.2.8 · Windows y Linux · Gratis y código abierto
+339 | Discreto arriba.<1/><2>Vivo</2> al hacer clic.
+340 | Un notch estilo Dynamic Island para Windows y Linux que no estorba hasta que haces clic o pasas el cursor: reloj, clima, música, temporizador, notas, portapapeles, notificaciones, mensajes y mezclador por app.
+341 | Estado cerrado
+342 | Ocultado magnético
+343 | Hecho para enfocarte
+344 | Páginas incluidas
+345 | Temas en vivo
+346 | Abrir al pasar el cursor
+347 | Pantalla 1 · Notch interactivo en vivo
+348 | Ver las 10 páginas
+349 | Compilaciones nativas
+350 | Microsoft Store<1>Windows 10 y 11</1>
+351 | Windows .exe<1>Archivo único portable</1>
+352 | Linux .tar.gz<1>Wayland y X11</1>
+353 | Cero telemetría
+354 | Potencia de escritorio
+355 | Diez herramientas, <1>un notch discreto</1>
+356 | El borde superior de tu pantalla estuvo vacío durante años. Ahora guarda lo esencial del día y se pliega en una línea fina cuando una ventana necesita el espacio.
+357 | Hora y clima
+358 | Relojes mundiales y pronósticos de Open-Meteo en caché local.
+359 | Música y enfoque
+360 | Controles con carátula, Pomodoro y generador de ruido.
+361 | Notas y portapapeles
+362 | Listas locales e historial de copiado con búsqueda.
+363 | Bandeja y mezclador
+364 | Notificaciones locales, filtro de chats y volumen por app.
+365 | Tu escritorio
+366 | Páginas integradas
+367 | Cada herramienta, <1>a un desplazamiento</1>
+368 | Activa, desactiva y ordena las páginas como quieras, y desliza la rueda sobre el notch para cambiar. Haz clic en cualquier tarjeta para abrirla en la demo.
+369 | Interactivo
+370 | London <1>10:27</1>
+371 | New York <1>05:27</1>
+372 | Tokyo <1>19:27</1>
+373 | Reloj <1/>
+375 | Clima <1/>
+376 | Now, the next seven hours and six days from Open-Meteo. No account or key, cached offline.
+380 | En reproducción <1/>
+381 | Pomodoro
+382 | White noise
+383 | Pink noise
+384 | Brown noise
+385 | Local
+386 | Today's tasks
+387 | ✓ Ship v0.2.8 · Try Ocean theme
+388 | Private
+389 | Copied history
+390 | A history of the text, links, images and files you copy. Entries marked private by password managers are skipped.
+391 | Local Inbox
+392 | Recent desktop and system alerts captured locally on Windows and Linux without replacing your system tray.
+393 | Auto-Filtered
+395 | Phone Link · KDE Connect · Web chats
+396 | Filters chats from Discord, WhatsApp, Telegram, Signal, Slack, Teams, Phone Link, KDE Connect and web chats.
+397 | Per-App
+398 | A master knob and a fader for every app, mic and speaker mute, and active output device switching.
+400 | Seis temas, <1>en vivo</1>
+401 | Elige una paleta y desliza la transparencia de sólido a 70% translúcido. El notch en vivo de arriba se actualiza al instante.
+402 | La barra de título y Ajustes combinan automáticamente.
+403 | En cifras
+404 | Números que <1>tienen sentido</1>
+405 | páginas integradas
+406 | Clock, weather, media, focus, notes, clipboard, notifications, messages, mixer and settings.
+407 | transparencia máxima
+408 | Six live themes with smooth real-time opacity control from solid obsidian to frosted glass.
+409 | cuentas ni telemetría
+410 | Free and open source forever. Notes, clipboard history and settings stay on your PC.
+411 | Instala Easy Notch en <1>tu escritorio</1>
+412 | Instálalo desde Microsoft Store en Windows, descarga el <1>.exe</1> portable o usa la versión nativa para Linux.
+413 | <1/>Recomendado
+414 | App oficial de Microsoft Store para Windows 10 y 11. Instalación en un clic, actualizaciones automáticas y sin avisos de SmartScreen.
+416 | Actualizaciones auto.
+417 | Obtener en Microsoft Store
+419 | Windows Portable (.exe)
+420 | Ejecutable único autocontenido para Windows 10 (1809+) y Windows 11 de 64 bits. Sin instalador ni .NET aparte.
+423 | Portable
+424 | Descargar EasyNotch.exe
+426 | Linux (x86-64)
+427 | Compilación nativa Avalonia para KDE Plasma, GNOME, Cinnamon, XFCE, Hyprland y Sway. Autocontenido, sin <1>sudo</1>.
+430 | Sin sudo
+431 | Descargar Linux .tar.gz
+432 | Prefer automatic updates with zero SmartScreen prompts? Install from the <1>Microsoft Store</1>. For the portable build, you need 64-bit Windows 10 (1809+) or Windows 11 — single file, no .NET install needed.
+433 | Double-click it. If SmartScreen warns (unsigned portable binary), pick <1>More info → Run anyway</1>.
+434 | For the <1>Volume Mixer</1> and <2>Focus noise</2>, make sure the audio tools are installed (see the <3>Linux dependencies</3> tab).
+435 | To update, run the quick install again, or download the new archive and run its <1>install.sh</1>. It closes the running copy and keeps your notes and settings.
+436 | <1>Nothing appears:</1> run <2>easy-notch</2> in a terminal to see errors, and check <3>echo $DISPLAY</3> prints something (XWayland is needed on Wayland).
+437 | <1>Missing library</1> (<2>libicu</2>, <3>libssl</3>, <4>libX11</4>…): install the required packages from the <5>Linux dependencies</5> tab.
+438 | Descargar archivo Linux
+439 | The tarball is <1>self-contained</1>: it bundles the .NET runtime, Avalonia, SkiaSharp/HarfBuzz, the Inter font and Material Icons. Usually only the audio tools are missing.
+441 | Buenas preguntas, <1>respuestas claras</1>
+442 | ¿Uso Microsoft Store o el .exe portable?
+443 | Se recomienda Microsoft Store en Windows 10 y 11 porque se instala en un clic, se actualiza solo y evita avisos de SmartScreen. Elige el <1>EasyNotch.exe</1> portable si prefieres un archivo único sin tienda.
+444 | No. Every release is self-contained. On Windows it ships via the Microsoft Store or a single <1>EasyNotch.exe</1>; on Linux the tarball bundles the runtime, Avalonia and its fonts.
+445 | Notes, clipboard history, notifications and settings stay on your PC, in <1>%LOCALAPPDATA%\EasyNotch</1> or <2>~/.local/share/easy-notch</2>. Only weather, place search, album art and the update check go online. There is no account and no telemetry.
+446 | No account or chat login is needed. Easy Notch reads desktop notifications locally (Windows toast database on Windows; D-Bus on Linux) without replacing your system notification centre, and automatically routes chat apps, mail, Phone Link, KDE Connect and web chats into the <1>Messages</1> tab.
+447 | No. When a maximized, top-edge or full-screen window covers its spot, it tucks into a thin line, and touching the top edge brings it back. You can also turn on <1>Open on hover</1> in Settings. It stays out of Alt+Tab and the taskbar.
+448 | Yes. Run it with <1>--open mixer</1> (or clock, weather, media, focus, notes, clipboard, notifications, messages, settings) from a shortcut or hotkey, or preview a look with <2>--theme ocean --transparency 0.35</2>.
+449 | Gratis y código abierto
+450 | ¿Listo para darle un uso<1/><2>al borde superior?</2>
+451 | Obtener Easy Notch en Microsoft Store
+454 | Estrella en GitHub →
+455 | Reportar un problema →
+456 | Invítame un café →
+458 | Microsoft Store · .exe portable
+459 | Escritorio Linux
+461 | Más apps que <1>he creado</1>
+462 | Every project below is free, open source and has its own website, starting with desktop companions that pair with Easy Notch.
+463 | Files · Win · Linux
+464 | Converter · Linux · Win
+465 | One-click Fastfetch config studio with live PTY preview, 5 top community packs, custom PNG/SVG logo upload & resize.
+466 | Dotfiles · NixOS
+467 | A Dynamic Island-style notch for Windows and Linux. Free, open source, and built to stay out of your way until you need it.
+468 | Todas las versiones
+469 | Navegar
