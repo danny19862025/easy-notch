@@ -25,6 +25,41 @@
     });
   }
 
+  // Hero headline word-by-word reveal (Dialedweb-style; skipped on RTL & reduced motion)
+  const heroTitle = document.getElementById("hero-title");
+  if (
+    heroTitle &&
+    document.documentElement.dir !== "rtl" &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    let idx = 0;
+    const wrapWords = (parent) => {
+      Array.from(parent.childNodes).forEach((node) => {
+        if (node.nodeType === 3) {
+          const parts = node.textContent.split(/(\s+)/);
+          const frag = document.createDocumentFragment();
+          parts.forEach((part) => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) {
+              frag.appendChild(document.createTextNode(part));
+            } else {
+              const span = document.createElement("span");
+              span.className = "hero-word";
+              span.style.setProperty("--wi", String(idx++));
+              span.textContent = part;
+              frag.appendChild(span);
+            }
+          });
+          parent.replaceChild(frag, node);
+        } else if (node.nodeType === 1 && node.tagName !== "BR") {
+          wrapWords(node);
+        }
+      });
+    };
+    wrapWords(heroTitle);
+    heroTitle.classList.add("is-split");
+  }
+
   // Smooth scroll-reveal for sections and bento grids
   const reveals = document.querySelectorAll(".reveal");
   if (reveals.length && "IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
