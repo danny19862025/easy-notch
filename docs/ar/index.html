@@ -32,7 +32,10 @@
 
   <header class="site-head" id="site-head">
     <a class="brand" href="#top" aria-label="الصفحة الرئيسية لـ Easy Notch">
-      <img src="../assets/easynotch.png" alt="" width="26" height="26" />
+      <span class="brand-cubes" translate="no" aria-hidden="true">
+        <span class="brand-cube brand-cube--e">E</span>
+        <span class="brand-cube brand-cube--n">N</span>
+      </span>
       <span>Easy Notch</span>
     </a>
     <nav class="nav" aria-label="التنقل الرئيسي">
@@ -390,39 +393,43 @@
           <p class="lead">The top edge of your screen sat empty for years. Now it holds your daily essentials and tucks cleanly into a thin line whenever a window needs the space.</p>
         </div>
 
-        <div class="glass-card powerhouse__stage reveal">
+        <div class="glass-card powerhouse__stage reveal" id="powerhouse-circuit">
           <div class="circuit-nodes">
-            <article class="circuit-node">
-              <span class="circuit-node__ring circuit-node__ring--ok" aria-hidden="true">
-                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3.5 8.5 6.5 11.5 12.5 5"/></svg>
-              </span>
+            <article class="circuit-node" data-circuit-node="0">
+              <div class="circuit-status" aria-hidden="true">
+                <svg class="circuit-ring-svg" viewBox="0 0 30 30"><circle class="circuit-ring-track" cx="15" cy="15" r="12"/><circle class="circuit-ring-prog" cx="15" cy="15" r="12"/></svg>
+                <span class="circuit-check"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M3.2 8.4 6.6 11.6 12.8 4.8"/></svg></span>
+              </div>
               <div>
                 <span class="circuit-node__tag">Time &amp; Weather</span>
                 <p>World clocks and Open-Meteo forecasts cached offline.</p>
               </div>
             </article>
-            <article class="circuit-node">
-              <span class="circuit-node__ring" aria-hidden="true">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-              </span>
+            <article class="circuit-node" data-circuit-node="1">
+              <div class="circuit-status" aria-hidden="true">
+                <svg class="circuit-ring-svg" viewBox="0 0 30 30"><circle class="circuit-ring-track" cx="15" cy="15" r="12"/><circle class="circuit-ring-prog" cx="15" cy="15" r="12"/></svg>
+                <span class="circuit-check"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M3.2 8.4 6.6 11.6 12.8 4.8"/></svg></span>
+              </div>
               <div>
                 <span class="circuit-node__tag">Media &amp; Focus</span>
                 <p>Album art controls, Pomodoro timer and noise generator.</p>
               </div>
             </article>
-            <article class="circuit-node">
-              <span class="circuit-node__ring" aria-hidden="true">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/></svg>
-              </span>
+            <article class="circuit-node" data-circuit-node="2">
+              <div class="circuit-status" aria-hidden="true">
+                <svg class="circuit-ring-svg" viewBox="0 0 30 30"><circle class="circuit-ring-track" cx="15" cy="15" r="12"/><circle class="circuit-ring-prog" cx="15" cy="15" r="12"/></svg>
+                <span class="circuit-check"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M3.2 8.4 6.6 11.6 12.8 4.8"/></svg></span>
+              </div>
               <div>
                 <span class="circuit-node__tag">Notes &amp; Clipboard</span>
                 <p>Local checklists and searchable copy history.</p>
               </div>
             </article>
-            <article class="circuit-node">
-              <span class="circuit-node__ring" aria-hidden="true">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-              </span>
+            <article class="circuit-node" data-circuit-node="3">
+              <div class="circuit-status" aria-hidden="true">
+                <svg class="circuit-ring-svg" viewBox="0 0 30 30"><circle class="circuit-ring-track" cx="15" cy="15" r="12"/><circle class="circuit-ring-prog" cx="15" cy="15" r="12"/></svg>
+                <span class="circuit-check"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M3.2 8.4 6.6 11.6 12.8 4.8"/></svg></span>
+              </div>
               <div>
                 <span class="circuit-node__tag">Inbox &amp; Mixer</span>
                 <p>Local notifications, chat filter and per-app faders.</p>
@@ -430,25 +437,30 @@
             </article>
           </div>
 
-          <svg class="circuit-wires" viewBox="0 0 920 86" fill="none" aria-hidden="true">
-            <path d="M115 0 V36 L150 62 H460 V86" stroke="url(#wireL)" stroke-width="1.4"/>
-            <path d="M345 0 V36 L375 62 H460" stroke="url(#wireL)" stroke-width="1.4"/>
-            <path d="M575 0 V36 L545 62 H460" stroke="url(#wireR)" stroke-width="1.4"/>
-            <path d="M805 0 V36 L770 62 H460" stroke="url(#wireR)" stroke-width="1.4"/>
-            <circle cx="460" cy="62" r="4.5" fill="#ffffff"/>
+          <svg class="circuit-wires" viewBox="0 0 920 102" fill="none" aria-hidden="true">
             <defs>
-              <linearGradient id="wireL" x1="115" y1="0" x2="460" y2="62" gradientUnits="userSpaceOnUse">
-                <stop stop-color="rgba(255,255,255,0.14)"/>
-                <stop offset="1" stop-color="rgba(255,255,255,0.72)"/>
-              </linearGradient>
-              <linearGradient id="wireR" x1="805" y1="0" x2="460" y2="62" gradientUnits="userSpaceOnUse">
-                <stop stop-color="rgba(255,255,255,0.14)"/>
-                <stop offset="1" stop-color="rgba(255,255,255,0.72)"/>
+              <linearGradient id="pulseGrad" x1="0" y1="0" x2="920" y2="102" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#ffffff"/>
+                <stop offset="0.5" stop-color="#c4beff"/>
+                <stop offset="1" stop-color="#ffffff"/>
               </linearGradient>
             </defs>
+            <path class="circuit-base" d="M104 0 V42 L144 70 H460"/>
+            <path class="circuit-base" d="M342 0 V42 L374 70 H460"/>
+            <path class="circuit-base" d="M578 0 V42 L546 70 H460"/>
+            <path class="circuit-base" d="M816 0 V42 L776 70 H460"/>
+            <path class="circuit-base" d="M460 70 V102"/>
+
+            <path class="circuit-pulse" data-circuit-pulse="0" d="M104 0 V42 L144 70 H460"/>
+            <path class="circuit-pulse" data-circuit-pulse="1" d="M342 0 V42 L374 70 H460"/>
+            <path class="circuit-pulse" data-circuit-pulse="2" d="M578 0 V42 L546 70 H460"/>
+            <path class="circuit-pulse" data-circuit-pulse="3" d="M816 0 V42 L776 70 H460"/>
+            <path class="circuit-drop-pulse" id="circuit-drop-pulse" d="M460 70 V102"/>
+
+            <rect class="circuit-junction" id="circuit-junction" x="453" y="63" width="14" height="14" rx="4"/>
           </svg>
 
-          <div class="circuit-hub">
+          <div class="circuit-hub" id="circuit-hub">
             <span class="circuit-hub__icon" aria-hidden="true">+</span>
             <span>Your Desktop</span>
           </div>

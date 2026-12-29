@@ -80,4 +80,6 @@
 [dir="rtl"] .kpi-card__icon { left: auto; right: 22px; }
 [dir="rtl"] .code-block { padding: 16px 18px 16px 76px; }
 [dir="rtl"] .copy-btn { right: auto; left: 10px; }
+[dir="rtl"] .btn-white { padding: 5px 48px 5px 22px; }
+[dir="rtl"] .btn-white__cap { left: auto; right: 3px; justify-content: flex-end; padding-left: 0; padding-right: 10px; }
 html:lang(zh) :is(h1, h2) { line-height: 1.25; }
