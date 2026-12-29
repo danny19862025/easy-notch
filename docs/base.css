@@ -405,41 +405,42 @@ pre {
     inset 0 0 0 1px hsla(0, 0%, 100%, 0.05),
     inset 0 0 36px hsla(0, 0%, 100%, 0.04);
   overflow: visible;
-  animation: nav-drop-in 0.85s var(--ease) 0.04s both;
+  animation: nav-extend-wide 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.06s both;
   transition: background-color 0.3s var(--ease), border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
 }
 
-@keyframes nav-drop-in {
+@keyframes nav-extend-wide {
   0% {
     opacity: 0;
-    transform: translate(-50%, -28px) scale(0.95);
+    transform: translateX(-50%) translateY(-14vh) scaleX(0.52) scaleY(0.75);
+  }
+  45% {
+    opacity: 1;
   }
   100% {
     opacity: 1;
-    transform: translate(-50%, 0) scale(1);
+    transform: translateX(-50%) translateY(0) scaleX(1) scaleY(1);
   }
 }
 
 @keyframes nav-item-in {
   0% {
     opacity: 0;
-    transform: translateY(-8px);
-    filter: blur(5px);
+    transform: translateY(-6px);
   }
   100% {
     opacity: 1;
     transform: translateY(0);
-    filter: blur(0);
   }
 }
 
-.site-head .brand { animation: nav-item-in 0.65s var(--ease) 0.16s both; }
-.site-head .nav a:nth-child(1) { animation: nav-item-in 0.55s var(--ease) 0.22s both; }
-.site-head .nav a:nth-child(2) { animation: nav-item-in 0.55s var(--ease) 0.27s both; }
-.site-head .nav a:nth-child(3) { animation: nav-item-in 0.55s var(--ease) 0.32s both; }
-.site-head .nav a:nth-child(4) { animation: nav-item-in 0.55s var(--ease) 0.37s both; }
-.site-head .nav a:nth-child(5) { animation: nav-item-in 0.55s var(--ease) 0.42s both; }
-.site-head .head__right { animation: nav-item-in 0.65s var(--ease) 0.34s both; }
+.site-head .brand { animation: nav-item-in 0.55s var(--ease) 0.28s both; }
+.site-head .nav a:nth-child(1) { animation: nav-item-in 0.45s var(--ease) 0.34s both; }
+.site-head .nav a:nth-child(2) { animation: nav-item-in 0.45s var(--ease) 0.39s both; }
+.site-head .nav a:nth-child(3) { animation: nav-item-in 0.45s var(--ease) 0.44s both; }
+.site-head .nav a:nth-child(4) { animation: nav-item-in 0.45s var(--ease) 0.49s both; }
+.site-head .nav a:nth-child(5) { animation: nav-item-in 0.45s var(--ease) 0.54s both; }
+.site-head .head__right { animation: nav-item-in 0.55s var(--ease) 0.38s both; }
 
 .site-head::before {
   content: "";
