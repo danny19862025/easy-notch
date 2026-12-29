@@ -403,7 +403,23 @@
   font-size: 0.74rem;
   font-weight: 500;
   cursor: pointer;
+  animation: hero-rise 0.55s var(--ease) calc(0.62s + var(--di, 0) * 0.035s) both;
   transition: background-color 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+.dock-pill:nth-child(1) { --di: 0; }
+.dock-pill:nth-child(2) { --di: 1; }
+.dock-pill:nth-child(3) { --di: 2; }
+.dock-pill:nth-child(4) { --di: 3; }
+.dock-pill:nth-child(5) { --di: 4; }
+.dock-pill:nth-child(6) { --di: 5; }
+.dock-pill:nth-child(7) { --di: 6; }
+.dock-pill:nth-child(8) { --di: 7; }
+.dock-pill:nth-child(9) { --di: 8; }
+.dock-pill:nth-child(10) { --di: 9; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dock-pill { animation: none; }
 }
 
 .dock-pill:hover {
