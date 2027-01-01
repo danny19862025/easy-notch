@@ -1300,6 +1300,25 @@
 
 .distro-table td { color: var(--ink-soft); }
 
+.distro-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.distro-icon {
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+.distro-cell[data-distro="ubuntu"] .distro-icon { color: #e95420; }
+.distro-cell[data-distro="fedora"] .distro-icon { color: #51a2da; }
+.distro-cell[data-distro="arch"] .distro-icon { color: #1793d1; }
+.distro-cell[data-distro="opensuse"] .distro-icon { color: #73ba25; }
+.distro-cell[data-distro="gentoo"] .distro-icon { color: #9f92e8; }
+
 .install-details {
   border: 1px solid hsla(0, 0%, 100%, 0.08);
   border-radius: 14px;
